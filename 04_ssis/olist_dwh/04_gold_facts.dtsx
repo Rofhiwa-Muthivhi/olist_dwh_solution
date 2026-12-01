@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="45"
-  DTS:VersionGUID="{A9A14ADB-E005-45E1-A7AB-DAE8C545CF83}">
+  DTS:VersionBuild="48"
+  DTS:VersionGUID="{48A016D9-583B-42C3-92C2-E334AF488E9E}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -1633,7 +1633,7 @@ WHERE oi.order_id IS NOT NULL;</property>
                   name="SqlCommand"
                   UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
     date_key,
-    full_date
+    full_date 
 FROM [gold].[dim_date];</property>
                 <property
                   dataType="System.String"
@@ -1642,7 +1642,7 @@ FROM [gold].[dim_date];</property>
                   name="SqlCommandParam"
                   UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT
     date_key,
-    full_date
+    full_date 
 FROM [gold].[dim_date];) [refTable]
 where [refTable].[full_date] = ?</property>
                 <property
@@ -3236,21 +3236,25 @@ LEFT JOIN [gold].[dim_customer] dc
           Id="Package\01_create_fact_sales"
           TopLeft="49.4139167140621,39.1666663943065" />
         <NodeLayout
-          Size="184,51.2"
-          Id="Package\05_load_fact_sales"
-          TopLeft="46.854393044384,216.880950872789" />
-        <NodeLayout
           Size="188,48.8"
           Id="Package\02_create_fact_reviews"
           TopLeft="294.166650594109,42.3428568484106" />
         <NodeLayout
-          Size="179.2,51.2"
-          Id="Package\06_load_fact_reviews"
-          TopLeft="285.714270103546,211.714284242051" />
-        <NodeLayout
           Size="197.6,48.8"
           Id="Package\03_create_fact_payments"
           TopLeft="520.833304876256,43.3333330319989" />
+        <NodeLayout
+          Size="184,50.4"
+          Id="Package\04_clear_fact_tables"
+          TopLeft="51.214282884839,123.809522948568" />
+        <NodeLayout
+          Size="184,51.2"
+          Id="Package\05_load_fact_sales"
+          TopLeft="46.854393044384,216.880950872789" />
+        <NodeLayout
+          Size="179.2,51.2"
+          Id="Package\06_load_fact_reviews"
+          TopLeft="285.714270103546,211.714284242051" />
         <NodeLayout
           Size="188.8,52.8"
           Id="Package\07_load_fact_payments"
@@ -3300,6 +3304,62 @@ LEFT JOIN [gold].[dim_customer] dc
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="619.633304876256,92.1333330319989">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-476.419021991417,31.676189916569"
+              Start="0,0"
+              End="-476.419021991417,24.176189916569">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.8380949582845" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.8380949582845"
+                    Point2="0,15.8380949582845"
+                    Point3="-4,15.8380949582845" />
+                  <mssgle:LineSegment
+                    End="-472.419021991417,15.8380949582845" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-472.419021991417,15.8380949582845"
+                    Point2="-476.419021991417,15.8380949582845"
+                    Point3="-476.419021991417,19.8380949582845" />
+                  <mssgle:LineSegment
+                    End="-476.419021991417,24.176189916569" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="141.034337964611,174.209522948568">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42.6714279242215"
+              Start="0,0"
+              End="0,35.1714279242215">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.1714279242215" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
           TopLeft="230.854393044384,239.89761755742">
           <EdgeLayout.Curve>
@@ -3335,66 +3395,6 @@ LEFT JOIN [gold].[dim_customer] dc
                   Capacity="5">
                   <mssgle:LineSegment
                     End="50.2047489608579,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="184,50.4"
-          Id="Package\04_clear_fact_tables"
-          TopLeft="51.214282884839,123.809522948568" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 3]"
-          TopLeft="141.034337964611,174.209522948568">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,42.6714279242215"
-              Start="0,0"
-              End="0,35.1714279242215">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,35.1714279242215" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="619.633304876256,92.1333330319989">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-476.419021991417,31.676189916569"
-              Start="0,0"
-              End="-476.419021991417,24.176189916569">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,11.8380949582845" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,11.8380949582845"
-                    Point2="0,15.8380949582845"
-                    Point3="-4,15.8380949582845" />
-                  <mssgle:LineSegment
-                    End="-472.419021991417,15.8380949582845" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-472.419021991417,15.8380949582845"
-                    Point2="-476.419021991417,15.8380949582845"
-                    Point3="-476.419021991417,19.8380949582845" />
-                  <mssgle:LineSegment
-                    End="-476.419021991417,24.176189916569" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3705,9 +3705,7 @@ LEFT JOIN [gold].[dim_customer] dc
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -3756,7 +3754,7 @@ LEFT JOIN [gold].[dim_customer] dc
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:string">false</Value>
+          type="q2:boolean">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -3766,7 +3764,7 @@ LEFT JOIN [gold].[dim_customer] dc
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:string">0</Value>
+          type="q4:int">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
