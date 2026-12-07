@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="203"
-  DTS:VersionGUID="{366BA05A-EE26-4CA1-BDB1-B3DE3B20334D}">
+  DTS:VersionBuild="204"
+  DTS:VersionGUID="{B357F7AB-085C-491B-B1B6-3D40D9398325}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -62,14 +62,14 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\02_prepare_silver_tables"
+      DTS:refId="Package\02_truncate_silver_tables"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:DelayValidation="True"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{9FED12EE-4265-41D8-974D-F449ED92D833}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
-      DTS:ObjectName="02_prepare_silver_tables"
+      DTS:ObjectName="02_truncate_silver_tables"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
       DTS:ThreadHint="0">
       <DTS:Variables />
@@ -11851,7 +11851,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
       DTS:refId="Package.PrecedenceConstraints[Constraint]"
       DTS:CreationName=""
       DTS:DTSID="{2298DBF2-88DF-4786-BA47-F02DF4BEBB42}"
-      DTS:From="Package\02_prepare_silver_tables"
+      DTS:From="Package\02_truncate_silver_tables"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint"
       DTS:To="Package\03_create_clean_customer_view" />
@@ -11934,7 +11934,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
       DTS:From="Package\01_create_silver_tables"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 18"
-      DTS:To="Package\02_prepare_silver_tables" />
+      DTS:To="Package\02_truncate_silver_tables" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
       DTS:CreationName=""
@@ -12017,8 +12017,8 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
           Id="Package\01_create_silver_tables"
           TopLeft="89.3939345096702,41.7575754671988" />
         <NodeLayout
-          Size="195.2,62.4"
-          Id="Package\02_prepare_silver_tables"
+          Size="196.8,50.4"
+          Id="Package\02_truncate_silver_tables"
           TopLeft="385.69442337103,39.0525249809589" />
         <NodeLayout
           Size="230.4,59.2"
@@ -12094,30 +12094,30 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
           TopLeft="538.636334206572,614.781813906702" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="483.29442337103,101.452524980959">
+          TopLeft="484.09442337103,89.4525249809589">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-276.503519284427,62.9777769059161"
+              EndConnector="-277.303519284427,74.9777769059161"
               Start="0,0"
-              End="-276.503519284427,55.4777769059161">
+              End="-277.303519284427,67.4777769059161">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,27.488888452958" />
+                    End="0,33.488888452958" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,27.488888452958"
-                    Point2="0,31.488888452958"
-                    Point3="-4,31.488888452958" />
+                    Point1="0,33.488888452958"
+                    Point2="0,37.488888452958"
+                    Point3="-4,37.488888452958" />
                   <mssgle:LineSegment
-                    End="-272.503519284427,31.488888452958" />
+                    End="-273.303519284427,37.488888452958" />
                   <mssgle:CubicBezierSegment
-                    Point1="-272.503519284427,31.488888452958"
-                    Point2="-276.503519284427,31.488888452958"
-                    Point3="-276.503519284427,35.488888452958" />
+                    Point1="-273.303519284427,37.488888452958"
+                    Point2="-277.303519284427,37.488888452958"
+                    Point3="-277.303519284427,41.488888452958" />
                   <mssgle:LineSegment
-                    End="-276.503519284427,55.4777769059161" />
+                    End="-277.303519284427,67.4777769059161" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -12350,7 +12350,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 18]"
-          TopLeft="277.39393450967,71.2050502240789">
+          TopLeft="277.39393450967,68.2050502240789">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"

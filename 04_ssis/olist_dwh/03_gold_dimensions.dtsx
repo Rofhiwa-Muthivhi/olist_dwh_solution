@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="64"
-  DTS:VersionGUID="{DB593560-A2AD-4C86-8E6D-F888E158C1D1}">
+  DTS:VersionBuild="65"
+  DTS:VersionGUID="{BE4A8DD0-7A95-41A9-87C8-3DF5D602AEC4}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -3539,7 +3539,7 @@ WHERE payment_type IS NOT NULL
         <NodeLayout
           Size="210.4,59.2"
           Id="Package\11_create_dim_order_status"
-          TopLeft="488.630925683336,235.299998363753" />
+          TopLeft="489.464258971138,235.299998363753" />
         <NodeLayout
           Size="201.6,70.4"
           Id="Package\12_load_dim_order_status"
@@ -3598,18 +3598,18 @@ WHERE payment_type IS NOT NULL
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 10]"
-          TopLeft="699.030925683336,268.834918990781">
+          TopLeft="699.864258971138,268.834918990781">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="36.69125659057,0"
+              EndConnector="35.8579233027681,0"
               Start="0,0"
-              End="29.19125659057,0">
+              End="28.3579233027681,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="29.19125659057,0" />
+                    End="28.3579233027681,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3858,14 +3858,14 @@ WHERE payment_type IS NOT NULL
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="33.965739050338,0"
+              EndConnector="34.7990723381399,0"
               Start="0,0"
-              End="26.465739050338,0">
+              End="27.2990723381399,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="26.465739050338,0" />
+                    End="27.2990723381399,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4224,13 +4224,41 @@ WHERE payment_type IS NOT NULL
           Id="Package\10_load_dim_products\Lookup"
           TopLeft="209.999996870756,203.076920050841" />
         <NodeLayout
+          Size="152,41.6"
+          Id="Package\10_load_dim_products\OLE DB Source"
+          TopLeft="207.692304597451,46.769230072315" />
+        <NodeLayout
           Size="152.8,41.6"
           Id="Package\10_load_dim_products\Derived Column"
           TopLeft="209.230766112988,131.538459578386" />
         <NodeLayout
-          Size="152,41.6"
-          Id="Package\10_load_dim_products\OLE DB Source"
-          TopLeft="207.692304597451,46.769230072315" />
+          Size="167.2,41.6"
+          Id="Package\10_load_dim_products\OLE DB Command"
+          TopLeft="493.333306378789,262.599998173912" />
+        <EdgeLayout
+          Id="Package\10_load_dim_products.Paths[Derived Column Output]"
+          TopLeft="285.015381491872,173.138459578386">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29.9384604724554"
+              Start="0,0"
+              End="0,22.4384604724554">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.4384604724554" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\10_load_dim_products.Paths[OLE DB Source Output]"
           TopLeft="284.661535355219,88.369230072315">
@@ -4250,7 +4278,9 @@ WHERE payment_type IS NOT NULL
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -4277,32 +4307,6 @@ WHERE payment_type IS NOT NULL
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout
-          Id="Package\10_load_dim_products.Paths[Derived Column Output]"
-          TopLeft="285.015381491872,173.138459578386">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,29.9384604724554"
-              Start="0,0"
-              End="0,22.4384604724554">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,22.4384604724554" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="167.2,41.6"
-          Id="Package\10_load_dim_products\OLE DB Command"
-          TopLeft="493.333306378789,262.599998173912" />
         <EdgeLayout
           Id="Package\10_load_dim_products.Paths[Lookup Match Output]"
           TopLeft="358.799996870756,223.876920050841">
@@ -4343,19 +4347,6 @@ WHERE payment_type IS NOT NULL
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\10_load_dim_products\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\10_load_dim_products\Lookup">
     <Properties>
       <Property>
@@ -4383,6 +4374,19 @@ WHERE payment_type IS NOT NULL
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\10_load_dim_products\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
