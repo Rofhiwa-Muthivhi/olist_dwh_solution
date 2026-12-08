@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="49"
-  DTS:VersionGUID="{8D573D88-0282-4FC4-B2E9-956538F06DBE}">
+  DTS:VersionBuild="62"
+  DTS:VersionGUID="{2399C607-C88A-4FB4-92CD-5F7B76A0BD51}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -37,6 +37,15 @@
       DTS:IncludeInDebugDump="2345"
       DTS:Namespace="User"
       DTS:ObjectName="BatchId">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F497CCF2-DB2C-4E6F-92C7-14D4221D234A}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ReviewRowsMatched">
       <DTS:VariableValue
         DTS:DataType="3">0</DTS:VariableValue>
     </DTS:Variable>
@@ -1605,9 +1614,8 @@ WHERE oi.order_id IS NOT NULL;</property>
     <DTS:Executable
       DTS:refId="Package\06_load_fact_reviews"
       DTS:CreationName="Microsoft.Pipeline"
-      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
-      DTS:DTSID="{12C9D178-F041-45E0-A150-65BDA6266731}"
+      DTS:DTSID="{CCBCCB21-7F5E-44FA-9454-C246BDC93C91}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="06_load_fact_reviews"
@@ -1633,8 +1641,8 @@ WHERE oi.order_id IS NOT NULL;</property>
                   name="SqlCommand"
                   UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
     date_key,
-    full_date 
-FROM [gold].[dim_date];</property>
+    full_date
+ FROM [gold].[dim_date];</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
@@ -1642,8 +1650,8 @@ FROM [gold].[dim_date];</property>
                   name="SqlCommandParam"
                   UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT
     date_key,
-    full_date 
-FROM [gold].[dim_date];) [refTable]
+    full_date
+ FROM [gold].[dim_date];) [refTable]
 where [refTable].[full_date] = ?</property>
                 <property
                   dataType="System.Int32"
@@ -1680,7 +1688,7 @@ where [refTable].[full_date] = ?</property>
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_creation_date]};</property>
+                  name="ParameterMap">#{Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_purchase_date]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -1704,11 +1712,11 @@ where [refTable].[full_date] = ?</property>
                   name="Lookup Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\06_load_fact_reviews\Lookup.Inputs[Lookup Input].Columns[review_creation_date]"
+                      refId="Package\06_load_fact_reviews\Lookup.Inputs[Lookup Input].Columns[order_purchase_date]"
                       cachedDataType="wstr"
-                      cachedLength="27"
-                      cachedName="review_creation_date"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_creation_date]">
+                      cachedLength="10"
+                      cachedName="order_purchase_date"
+                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_purchase_date]">
                       <properties>
                         <property
                           dataType="System.String"
@@ -1854,6 +1862,14 @@ where [refTable].[full_date] = ?</property>
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
+                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[review_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="review_id"
+                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[review_id]"
+                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_id]" />
+                    <inputColumn
                       refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[order_id]"
                       cachedCodepage="1252"
                       cachedDataType="str"
@@ -1861,6 +1877,12 @@ where [refTable].[full_date] = ?</property>
                       cachedName="order_id"
                       externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[order_id]"
                       lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_id]" />
+                    <inputColumn
+                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[customer_key]"
+                      cachedDataType="i4"
+                      cachedName="customer_key"
+                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_key]"
+                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[customer_key]" />
                     <inputColumn
                       refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[review_score]"
                       cachedDataType="ui1"
@@ -1894,25 +1916,11 @@ where [refTable].[full_date] = ?</property>
                       externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[review_answer_timestamp]"
                       lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_answer_timestamp]" />
                     <inputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[customer_key]"
-                      cachedDataType="i4"
-                      cachedName="customer_key"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_key]"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[customer_key]" />
-                    <inputColumn
                       refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[date_key]"
                       cachedDataType="i4"
                       cachedName="date_key"
                       externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[date_key]"
                       lineageId="Package\06_load_fact_reviews\Lookup.Outputs[Lookup Match Output].Columns[date_key]" />
-                    <inputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[review_id]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="50"
-                      cachedName="review_id"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[review_id]"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_id]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -2020,9 +2028,11 @@ where [refTable].[full_date] = ?</property>
     r.order_id,
 
     c.customer_unique_id,
+
     o.order_purchase_timestamp,
 
-    -- i am retrieving the correct historical customer key
+    CAST(o.order_purchase_timestamp AS DATE) AS order_purchase_date,
+
     COALESCE(dc.customer_key, -1) AS customer_key,
 
     r.review_score,
@@ -2032,15 +2042,15 @@ where [refTable].[full_date] = ?</property>
     r.review_creation_date,
     r.review_answer_timestamp
 
-FROM [silver].[order_reviews] r
+FROM [silver].[order_reviews] AS r
 
-INNER JOIN [silver].[orders] o
+INNER JOIN [silver].[orders] AS o
     ON r.order_id = o.order_id
 
-INNER JOIN [silver].[customers] c
+INNER JOIN [silver].[customers] AS c
     ON o.customer_id = c.customer_id
 
-LEFT JOIN [gold].[dim_customer] dc
+LEFT JOIN [gold].[dim_customer] AS dc
     ON c.customer_unique_id = dc.customer_unique_id
     AND o.order_purchase_timestamp &gt;= dc.valid_from
     AND (
@@ -2126,6 +2136,25 @@ LEFT JOIN [gold].[dim_customer] dc
                       name="order_purchase_timestamp"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
+                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_purchase_date]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[order_purchase_date]"
+                      length="10"
+                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_purchase_date]"
+                      name="order_purchase_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[customer_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[customer_key]"
+                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[customer_key]"
+                      name="customer_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
                       refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_score]"
                       dataType="ui1"
                       errorOrTruncationOperation="Conversion"
@@ -2172,15 +2201,6 @@ LEFT JOIN [gold].[dim_customer] dc
                       lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_answer_timestamp]"
                       name="review_answer_timestamp"
                       truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[customer_key]"
-                      dataType="i4"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[customer_key]"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[customer_key]"
-                      name="customer_key"
-                      truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -2208,6 +2228,15 @@ LEFT JOIN [gold].[dim_customer] dc
                       length="27"
                       name="order_purchase_timestamp" />
                     <externalMetadataColumn
+                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[order_purchase_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="order_purchase_date" />
+                    <externalMetadataColumn
+                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[customer_key]"
+                      dataType="i4"
+                      name="customer_key" />
+                    <externalMetadataColumn
                       refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[review_score]"
                       dataType="ui1"
                       name="review_score" />
@@ -2229,10 +2258,6 @@ LEFT JOIN [gold].[dim_customer] dc
                       dataType="wstr"
                       length="27"
                       name="review_answer_timestamp" />
-                    <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[customer_key]"
-                      dataType="i4"
-                      name="customer_key" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -2267,6 +2292,12 @@ LEFT JOIN [gold].[dim_customer] dc
                       length="27"
                       lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[order_purchase_timestamp]"
                       name="order_purchase_timestamp" />
+                    <outputColumn
+                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[order_purchase_date]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[order_purchase_date]"
+                      name="order_purchase_date" />
                     <outputColumn
                       refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[customer_key]"
                       dataType="i4"
@@ -2316,11 +2347,40 @@ LEFT JOIN [gold].[dim_customer] dc
                 </output>
               </outputs>
             </component>
+            <component
+              refId="Package\06_load_fact_reviews\Row Count"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="Row Count">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::ReviewRowsMatched</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\06_load_fact_reviews\Row Count.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\06_load_fact_reviews\Row Count.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\06_load_fact_reviews\Row Count.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
           </components>
           <paths>
             <path
               refId="Package\06_load_fact_reviews.Paths[Lookup Match Output]"
-              endId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              endId="Package\06_load_fact_reviews\Row Count.Inputs[Row Count Input 1]"
               name="Lookup Match Output"
               startId="Package\06_load_fact_reviews\Lookup.Outputs[Lookup Match Output]" />
             <path
@@ -2328,6 +2388,11 @@ LEFT JOIN [gold].[dim_customer] dc
               endId="Package\06_load_fact_reviews\Lookup.Inputs[Lookup Input]"
               name="OLE DB Source Output"
               startId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\06_load_fact_reviews.Paths[Row Count Output 1]"
+              endId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\06_load_fact_reviews\Row Count.Outputs[Row Count Output 1]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -3205,7 +3270,7 @@ LEFT JOIN [gold].[dim_customer] dc
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
       DTS:CreationName=""
-      DTS:DTSID="{C777C4C3-0B07-4237-9E14-03A427CDD758}"
+      DTS:DTSID="{F860822B-45DD-407B-B850-D0DA3772722C}"
       DTS:From="Package\05_load_fact_sales"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 4"
@@ -3213,7 +3278,7 @@ LEFT JOIN [gold].[dim_customer] dc
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
       DTS:CreationName=""
-      DTS:DTSID="{3246219F-29F6-4007-8F01-518A6FC80E5F}"
+      DTS:DTSID="{722CEFC5-00B9-49F4-BE7F-026B3BD3BC7D}"
       DTS:From="Package\06_load_fact_reviews"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 5"
@@ -3251,10 +3316,6 @@ LEFT JOIN [gold].[dim_customer] dc
           Size="184,51.2"
           Id="Package\05_load_fact_sales"
           TopLeft="46.854393044384,216.880950872789" />
-        <NodeLayout
-          Size="179.2,51.2"
-          Id="Package\06_load_fact_reviews"
-          TopLeft="285.714270103546,211.714284242051" />
         <NodeLayout
           Size="188.8,52.8"
           Id="Package\07_load_fact_payments"
@@ -3359,20 +3420,24 @@ LEFT JOIN [gold].[dim_customer] dc
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="179.2,58.4"
+          Id="Package\06_load_fact_reviews"
+          TopLeft="301.602547623727,211.933331859576" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-          TopLeft="230.854393044384,239.89761755742">
+          TopLeft="230.854393044384,241.807141366182">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="54.8598770591618,0"
+              EndConnector="70.7481545793429,0"
               Start="0,0"
-              End="47.3598770591618,0">
+              End="63.2481545793429,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="47.3598770591618,0" />
+                    End="63.2481545793429,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3383,18 +3448,18 @@ LEFT JOIN [gold].[dim_customer] dc
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 5]"
-          TopLeft="464.914270103546,237.095236627308">
+          TopLeft="480.802547623727,239.00476043607">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="57.7047489608579,0"
+              EndConnector="41.8164714406772,0"
               Start="0,0"
-              End="50.2047489608579,0">
+              End="34.3164714406772,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="50.2047489608579,0" />
+                    End="34.3164714406772,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3454,7 +3519,9 @@ LEFT JOIN [gold].[dim_customer] dc
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -3670,116 +3737,6 @@ LEFT JOIN [gold].[dim_customer] dc
     </Properties>
   </PipelineComponentMetadata>
   <TaskHost
-    design-time-name="Package\06_load_fact_reviews">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
-        <NodeLayout
-          Size="171.2,41.6"
-          Id="Package\06_load_fact_reviews\OLE DB Destination"
-          TopLeft="358.333313754864,245.999998289347" />
-        <NodeLayout
-          Size="149.6,41.6"
-          Id="Package\06_load_fact_reviews\Lookup"
-          TopLeft="370.512800268893,133.999999068181" />
-        <NodeLayout
-          Size="152,41.6"
-          Id="Package\06_load_fact_reviews\OLE DB Source"
-          TopLeft="370.641005390094,45.2666663518879" />
-        <EdgeLayout
-          Id="Package\06_load_fact_reviews.Paths[OLE DB Source Output]"
-          TopLeft="445.976902829493,86.8666663518879">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,47.1333327162928"
-              Start="0,0"
-              End="0,39.6333327162928">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,39.6333327162928" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\06_load_fact_reviews.Paths[Lookup Match Output]"
-          TopLeft="444.623057011879,175.599999068181">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,70.399999221166"
-              Start="0,0"
-              End="0,62.899999221166">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,62.899999221166" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,25.645312110583,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\06_load_fact_reviews\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\06_load_fact_reviews\Lookup">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\06_load_fact_reviews\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
     design-time-name="Package\07_load_fact_payments">
     <LayoutInfo>
       <GraphLayout
@@ -3939,6 +3896,166 @@ LEFT JOIN [gold].[dim_customer] dc
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\06_load_fact_reviews">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\06_load_fact_reviews\OLE DB Source"
+          TopLeft="247.071424889777,46.3571421663676" />
+        <NodeLayout
+          Size="151.2,41.6"
+          Id="Package\06_load_fact_reviews\Lookup"
+          TopLeft="246.999996319413,135.599997973442" />
+        <EdgeLayout
+          Id="Package\06_load_fact_reviews.Paths[OLE DB Source Output]"
+          TopLeft="322.835710604595,87.9571421663676">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47.6428558070745"
+              Start="0,0"
+              End="0,40.1428558070745">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.1428558070745" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\06_load_fact_reviews\OLE DB Destination"
+          TopLeft="241.499996401369,253.599996215105" />
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\06_load_fact_reviews\Row Count"
+          TopLeft="543.499991901219,213.499996818602" />
+        <EdgeLayout
+          Id="Package\06_load_fact_reviews.Paths[Lookup Match Output]"
+          TopLeft="322.599996319413,177.199997973442">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="285.699995581806,36.29999884516"
+              Start="0,0"
+              End="285.699995581806,28.79999884516">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.14999942258" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.14999942258"
+                    Point2="0,18.14999942258"
+                    Point3="4,18.14999942258" />
+                  <mssgle:LineSegment
+                    End="281.699995581806,18.14999942258" />
+                  <mssgle:CubicBezierSegment
+                    Point1="281.699995581806,18.14999942258"
+                    Point2="285.699995581806,18.14999942258"
+                    Point3="285.699995581806,22.14999942258" />
+                  <mssgle:LineSegment
+                    End="285.699995581806,28.79999884516" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="94.6586110721529,23.14999942258,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\06_load_fact_reviews.Paths[Row Count Output 1]"
+          TopLeft="543.499991901219,234.299996818602">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-130.79999549985,40.099999396503"
+              Start="0,0"
+              End="-123.29999549985,40.099999396503">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-61.3999977499248,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-61.3999977499248,0"
+                    Point2="-65.3999977499248,0"
+                    Point3="-65.3999977499248,4" />
+                  <mssgle:LineSegment
+                    End="-65.3999977499248,36.099999396503" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-65.3999977499248,36.099999396503"
+                    Point2="-65.3999977499248,40.099999396503"
+                    Point3="-69.3999977499248,40.099999396503" />
+                  <mssgle:LineSegment
+                    End="-123.29999549985,40.099999396503" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\06_load_fact_reviews\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\06_load_fact_reviews\Lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\06_load_fact_reviews\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
