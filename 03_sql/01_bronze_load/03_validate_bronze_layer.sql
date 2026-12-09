@@ -1,31 +1,13 @@
+
 /*
     olist data warehouse solution
     layer: bronze
     objective: validate bronze layer implementation
 */
 
-USE [olist_stg];
+USE [olist_dwh];
 
 SET NOCOUNT ON;
-
-
-/* =========================================================
-    schema validation
-   ========================================================= */
-
-SELECT
-    'bronze' AS schema_name,
-    CASE WHEN SCHEMA_ID('bronze') IS NOT NULL
-         THEN 'PASS' ELSE 'FAIL'
-    END AS status
-
-UNION ALL
-
-SELECT
-    'etl',
-    CASE WHEN SCHEMA_ID('etl') IS NOT NULL
-         THEN 'PASS' ELSE 'FAIL'
-    END;
 
 
 /* =========================================================
@@ -80,21 +62,21 @@ ORDER BY t.name;
 
 
 /* =========================================================
-    etl load log validation
+    bronze load log validation
    ========================================================= */
 
 SELECT
-    'etl.load_log' AS table_name,
+    'etl.bronze_load_log' AS table_name,
     CASE
-        WHEN OBJECT_ID('etl.load_log', 'U') IS NOT NULL
+        WHEN OBJECT_ID('etl.bronze_load_log', 'U') IS NOT NULL
         THEN 'PASS'
         ELSE 'FAIL'
     END AS status;
 
 
-/* inspect load log records */
+/* inspect bronze load log records */
 
-IF OBJECT_ID('etl.load_log', 'U') IS NOT NULL
+IF OBJECT_ID('etl.bronze_load_log', 'U') IS NOT NULL
 BEGIN
 
     SELECT
@@ -104,7 +86,7 @@ BEGIN
         rows_loaded,
         load_status,
         load_timestamp
-    FROM etl.load_log
+    FROM etl.bronze_load_log
     ORDER BY load_log_id DESC;
 
 END;

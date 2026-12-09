@@ -2,7 +2,7 @@
 /*
     olist data warehouse solution
     layer: bronze
-    database: olist_stg
+    database: olist_dwh
     schema: bronze
 
     my objective here is to create the nine bronze tables
@@ -20,7 +20,7 @@
     to capture the load timestamp, source file and batch id.
 */
 
-USE [olist_stg];
+USE [olist_dwh];
 
 
 /* =========================================================
