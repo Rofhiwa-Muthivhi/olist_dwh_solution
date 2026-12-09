@@ -1,6 +1,7 @@
 
--- create central etl load log table
-
+/* =============================================
+   create central etl load log table
+   ============================================= */
 
 USE [olist_dwh];
 GO

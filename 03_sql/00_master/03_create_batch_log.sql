@@ -1,5 +1,7 @@
 
--- create master batch log table
+/* =============================================
+   create master batch log table
+   ============================================= */
 
 USE [olist_dwh];
 GO
