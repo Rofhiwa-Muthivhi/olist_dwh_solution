@@ -356,3 +356,48 @@ The SQL view handles the main geographical preparation by aggregating latitude a
 SSIS performs additional data type conversion, separates valid from invalid records, and manages the loading and error-routing processes.
 
 Valid records proceed to the Silver geolocation table, while invalid records are routed to etl.error_rows instead of being silently discarded.
+
+
+## 9. Product Category Name Translation
+
+### Hybrid Transformation Approach
+
+The product category translation dataset uses a hybrid approach combining SQL prepared views and SSIS Data Flow transformations. The prepared view handles initial cleansing, duplicate removal, and the addition of missing translations, while SSIS performs validation, error routing, and loading.
+
+### 1. SQL Prepared View
+
+**View:** [silver].[vw_product_category_name_translation_prepared]  
+**Source:** [olist_dwh].[bronze].[product_category_name_translation]
+
+The prepared view performs the following operations:
+
+- Trims unnecessary spaces from Portuguese and English category names.
+- Excludes records with missing or empty category names or translations.
+- Groups identical category translation combinations and retains the latest source load timestamp.
+- Adds two missing category translations:
+  - pc_gamer → PC Gamer
+  - portateis_cozinha_e_preparadores_de_alimentos → Kitchen and Food Preparation Appliances
+- Uses NOT EXISTS to prevent the manually added translations from duplicating existing categories.
+- Preserves dwh_load_ts for data lineage.
+
+### 2. SSIS Data Flow
+
+**Data Flow Task:** 20_load_silver_product_category_name_translation
+
+The Data Flow reads from [silver].[vw_product_category_name_translation_prepared] and performs the following operations:
+
+| Component | Responsibility |
+|---|---|
+| ole_src_category_translation_prepared_view | Reads prepared category translation records from the SQL view in olist_dwh. |
+| conditional_split_category_translation_validity | Separates valid translation records from invalid records. |
+| ole_dest_silver_category_translation | Loads valid translation records into the Silver category translation table. |
+| derived_column_category_translation_error_metadata | Adds error-related metadata to invalid records before logging. |
+| ole_dest_etl_error_rows | Routes invalid translation records to the shared ETL error destination. |
+
+### 3. How the Hybrid Approach Works
+
+The SQL view handles initial category translation preparation by trimming category names, removing incomplete records, grouping identical translations, and adding the two missing category translations.
+
+SSIS performs record validation, separates valid from invalid records, and manages the loading and error-routing processes.
+
+Valid records proceed to the Silver product category translation table, while invalid records are routed to etl.error_rows instead of being silently discarded.
