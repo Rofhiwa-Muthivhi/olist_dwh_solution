@@ -44,7 +44,6 @@ The SQL view handles initial cleansing, ZIP formatting, and metadata retention. 
 Valid records proceed to the Silver customers table, while invalid records are routed to etl.error_rows instead of being silently discarded.
 
 
-# 02 – Silver Layer Transformation
 
 ## 2. Sellers Transformation
 
@@ -88,5 +87,50 @@ The Data Flow reads from [silver].[vw_sellers_prepared] and performs the followi
 The SQL view handles initial cleansing, ZIP formatting, and metadata retention. SSIS completes the standardization by converting state values to uppercase, applying proper case to city names, converting seller identifiers, and separating valid from invalid records.
 
 Valid records proceed to the Silver sellers table, while invalid records are routed to etl.error_rows instead of being silently discarded.
+
+
+
+## 3. Orders Transformation
+
+### Hybrid Transformation Approach
+
+The orders dataset uses a hybrid approach combining SQL prepared views and SSIS Data Flow transformations. The prepared view handles initial data cleansing, timestamp conversion, and delivery flag derivation, while SSIS performs additional standardization, validation, error routing, and loading.
+
+### 1. SQL Prepared View
+
+**View:** [silver].[vw_orders_prepared]  
+**Source:** [olist_dwh].[bronze].[orders]
+
+The prepared view performs the following operations:
+
+- Trims unnecessary spaces from order_status and converts values to lowercase.
+- Converts all five order timestamp columns to DATETIME2.
+- Derives is_delivered using a CASE statement, returning Yes for delivered orders and No for all other statuses.
+- Retains order_id and customer_id.
+- Preserves dwh_load_ts, dwh_source_file, and dwh_batch_id for data lineage.
+
+### 2. SSIS Data Flow
+
+**Data Flow Task:** 08_load_silver_orders
+
+The Data Flow reads from [silver].[vw_orders_prepared] and performs the following operations:
+
+| Component | Responsibility |
+|---|---|
+| ole_src_orders_prepared_view | Reads prepared order records from the SQL view in olist_dwh. |
+| data_conversion_order_identifiers | Converts order identifier columns to the required data types. |
+| derived_column_order_status_and_delivery_flag | Creates order_status_clean by trimming spaces and converting order status to uppercase. It also carries the existing `is_delivered value into the Data Flow as a Boolean output. |
+| conditional_split_order_validity | Separates valid order records from invalid records. |
+| ole_dest_silver_orders` | Loads valid order records into the Silver orders table. |
+| derived_column_order_error_metadata | Adds error-related metadata to invalid records before logging. |
+| ole_dest_etl_error_rows | Routes invalid records to the ETL error destination. |
+
+### 3. How the Hybrid Approach Works
+
+The SQL view handles initial order status standardization, converts all five timestamps to DATETIME2, and derives the delivery flag.
+
+SSIS further standardizes order status by converting it to uppercase, prepares the delivery flag as a Boolean output, converts order identifiers, and separates valid from invalid records.
+
+Valid records proceed to the Silver orders table, while invalid records are routed to etl.error_rows instead of being silently discarded.
 
 
