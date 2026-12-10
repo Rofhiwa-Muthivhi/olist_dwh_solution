@@ -315,12 +315,6 @@ END;
     creating it to make the script idempotent.
 */
 
--- i am creating the etl schema if it does not exist
-IF SCHEMA_ID('etl') IS NULL
-BEGIN
-    EXEC('CREATE SCHEMA etl');
-END;
-
 -- i am creating the error rows table if it does not exist
 IF OBJECT_ID('etl.error_rows', 'U') IS NULL
 BEGIN
