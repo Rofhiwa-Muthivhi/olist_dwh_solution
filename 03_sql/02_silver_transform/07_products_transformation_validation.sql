@@ -4,7 +4,7 @@
   olist data warehouse
   products validation
 
-  source: [olist_stg].[bronze].[products]
+  source: [olist_dwh].[bronze].[products]
   target: [olist_dwh].[silver].[products]
 
   objective:
@@ -35,7 +35,7 @@ SELECT TOP 20
     product_length_cm,
     product_height_cm,
     product_width_cm
-FROM [olist_stg].[bronze].[products];
+FROM [olist_dwh].[bronze].[products];
 
 
 -- silver: inspect transformed product records
@@ -72,7 +72,7 @@ SELECT
     SUM(CASE WHEN product_height_cm IS NULL THEN 1 ELSE 0 END) AS null_product_height,
     SUM(CASE WHEN product_width_cm IS NULL THEN 1 ELSE 0 END) AS null_product_width
 
-FROM [olist_stg].[bronze].[products];
+FROM [olist_dwh].[bronze].[products];
 
 
 -- silver: profile transformed records and compare data completeness
@@ -104,7 +104,7 @@ SELECT
     product_category_name,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[products]
+FROM [olist_dwh].[bronze].[products]
 
 GROUP BY product_category_name
 
@@ -129,7 +129,7 @@ ORDER BY occurrence_count DESC;
 SELECT
     COUNT(*) AS missing_category_records
 
-FROM [olist_stg].[bronze].[products]
+FROM [olist_dwh].[bronze].[products]
 
 WHERE product_category_name IS NULL;
 
@@ -155,7 +155,7 @@ WHERE product_category_name IS NULL;
 SELECT DISTINCT
     product_category_name
 
-FROM [olist_stg].[bronze].[products]
+FROM [olist_dwh].[bronze].[products]
 
 WHERE product_category_name IS NOT NULL
 
@@ -184,7 +184,7 @@ SELECT
     COLUMN_NAME,
     DATA_TYPE
 
-FROM [olist_stg].INFORMATION_SCHEMA.COLUMNS
+FROM [olist_dwh].INFORMATION_SCHEMA.COLUMNS
 
 WHERE TABLE_SCHEMA = 'bronze'
   AND TABLE_NAME = 'products'
@@ -243,7 +243,7 @@ SELECT
     MIN(TRY_CONVERT(INT, product_width_cm)) AS minimum_width,
     MAX(TRY_CONVERT(INT, product_width_cm)) AS maximum_width
 
-FROM [olist_stg].[bronze].[products];
+FROM [olist_dwh].[bronze].[products];
 
 
 -- silver: inspect transformed product attribute ranges
@@ -336,7 +336,7 @@ WHERE product_category_name = 'Unknown';
 
 SELECT
     (SELECT COUNT(*)
-     FROM [olist_stg].[bronze].[products]) AS bronze_records,
+     FROM [olist_dwh].[bronze].[products]) AS bronze_records,
 
     (SELECT COUNT(*)
      FROM [olist_dwh].[silver].[products]) AS silver_records;
@@ -349,7 +349,7 @@ SELECT
 SELECT
     b.product_id
 
-FROM [olist_stg].[bronze].[products] AS b
+FROM [olist_dwh].[bronze].[products] AS b
 
 LEFT JOIN [olist_dwh].[silver].[products] AS s
     ON b.product_id = s.product_id
@@ -366,7 +366,7 @@ SELECT
 
 FROM [olist_dwh].[silver].[products] AS s
 
-LEFT JOIN [olist_stg].[bronze].[products] AS b
+LEFT JOIN [olist_dwh].[bronze].[products] AS b
     ON s.product_id = b.product_id
 
 WHERE b.product_id IS NULL;
@@ -380,7 +380,7 @@ SELECT
     product_id,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[products]
+FROM [olist_dwh].[bronze].[products]
 
 GROUP BY product_id
 
