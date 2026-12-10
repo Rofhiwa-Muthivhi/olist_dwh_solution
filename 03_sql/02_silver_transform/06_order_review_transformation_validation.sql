@@ -4,7 +4,7 @@
   olist data warehouse
   order reviews validation
 
-  source: [olist_stg].[bronze].[order_reviews]
+  source: [olist_dwh].[bronze].[order_reviews]
   target: [olist_dwh].[silver].[order_reviews]
 
   objective:
@@ -34,7 +34,7 @@ SELECT TOP 20
     review_comment_message,
     review_creation_date,
     review_answer_timestamp
-FROM [olist_stg].[bronze].[order_reviews];
+FROM [olist_dwh].[bronze].[order_reviews];
 
 
 -- silver: inspect transformed order review records
@@ -67,7 +67,7 @@ SELECT
     SUM(CASE WHEN review_comment_title IS NULL THEN 1 ELSE 0 END) AS null_comment_title,
     SUM(CASE WHEN review_comment_message IS NULL THEN 1 ELSE 0 END) AS null_comment_message
 
-FROM [olist_stg].[bronze].[order_reviews];
+FROM [olist_dwh].[bronze].[order_reviews];
 
 
 -- silver: profile transformed records and compare data completeness
@@ -98,7 +98,7 @@ SELECT
     review_id,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[order_reviews]
+FROM [olist_dwh].[bronze].[order_reviews]
 
 GROUP BY review_id
 
@@ -117,7 +117,7 @@ FROM
     SELECT
         review_id
 
-    FROM [olist_stg].[bronze].[order_reviews]
+    FROM [olist_dwh].[bronze].[order_reviews]
 
     GROUP BY review_id
 
@@ -151,7 +151,7 @@ SELECT
     review_score,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[order_reviews]
+FROM [olist_dwh].[bronze].[order_reviews]
 
 GROUP BY review_score
 
@@ -210,7 +210,7 @@ SELECT
     MAX(DATALENGTH(review_comment_title)) AS maximum_title_bytes,
     MAX(DATALENGTH(review_comment_message)) AS maximum_message_bytes
 
-FROM [olist_stg].[bronze].[order_reviews];
+FROM [olist_dwh].[bronze].[order_reviews];
 
 
 -- silver: inspect transformed review comment lengths
@@ -291,13 +291,13 @@ WHERE TABLE_SCHEMA = 'silver'
 
 SELECT
     (SELECT COUNT(*)
-     FROM [olist_stg].[bronze].[order_reviews]) AS bronze_records,
+     FROM [olist_dwh].[bronze].[order_reviews]) AS bronze_records,
 
     (SELECT COUNT(*)
      FROM [olist_dwh].[silver].[order_reviews]) AS silver_records,
 
     (SELECT COUNT(DISTINCT review_id)
-     FROM [olist_stg].[bronze].[order_reviews]) AS bronze_unique_review_ids;
+     FROM [olist_dwh].[bronze].[order_reviews]) AS bronze_unique_review_ids;
 
 
 -- identify review ids missing from silver
@@ -307,7 +307,7 @@ SELECT
 SELECT DISTINCT
     b.review_id
 
-FROM [olist_stg].[bronze].[order_reviews] AS b
+FROM [olist_dwh].[bronze].[order_reviews] AS b
 
 LEFT JOIN [olist_dwh].[silver].[order_reviews] AS s
     ON b.review_id = s.review_id
@@ -324,7 +324,7 @@ SELECT
 
 FROM [olist_dwh].[silver].[order_reviews] AS s
 
-LEFT JOIN [olist_stg].[bronze].[order_reviews] AS b
+LEFT JOIN [olist_dwh].[bronze].[order_reviews] AS b
     ON s.review_id = b.review_id
 
 WHERE b.review_id IS NULL;
@@ -352,7 +352,7 @@ WITH ranked_reviews AS
             ORDER BY review_answer_timestamp DESC
         ) AS row_num
 
-    FROM [olist_stg].[bronze].[order_reviews]
+    FROM [olist_dwh].[bronze].[order_reviews]
 )
 
 SELECT TOP 20
