@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="206"
-  DTS:VersionGUID="{D39A2A40-1095-482C-9E3B-46CF7661B24A}">
+  DTS:VersionBuild="207"
+  DTS:VersionGUID="{3E716F10-E008-4D64-B287-008CF2976AE6}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -94,7 +94,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{310CC007-85DA-4340-BD2B-8E52234DCCD9}"
-          SQLTask:SqlStatementSource="CREATE OR ALTER VIEW silver.vw_customers_prepared&#xA;AS&#xA;SELECT&#xA;    customer_id,&#xA;    customer_unique_id,&#xA;&#xA;    -- i am trimming and padding the zip prefix to 5 characters&#xA;    CAST(&#xA;        RIGHT(&#xA;            '00000' + LTRIM(RTRIM(customer_zip_code_prefix)),&#xA;            5&#xA;        )&#xA;        AS CHAR(5)&#xA;    ) AS customer_zip_code_prefix,&#xA;&#xA;    -- i am removing unwanted spaces from the city and state&#xA;    LTRIM(RTRIM(customer_city)) AS customer_city,&#xA;    LTRIM(RTRIM(customer_state)) AS customer_state,&#xA;&#xA;    dwh_load_ts,&#xA;    dwh_source_file,&#xA;    dwh_batch_id&#xA;&#xA;FROM olist_stg.bronze.customers;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="USE [olist_dwh];&#xA;&#xA;&#xA;-- ============================================================&#xA;-- i am creating or updating the prepared customer view&#xA;-- this view prepares customer data from the bronze layer&#xA;-- before it is loaded into the silver customers table&#xA;-- ============================================================&#xA;&#xA;CREATE OR ALTER VIEW [silver].[vw_customers_prepared]&#xA;AS&#xA;SELECT&#xA;    customer_id,&#xA;    customer_unique_id,&#xA;&#xA;    -- trim unnecessary spaces and pad zip codes with leading zeros to ensure five characters&#xA;    CAST(&#xA;        RIGHT(&#xA;            '00000' + LTRIM(RTRIM(customer_zip_code_prefix)),&#xA;            5&#xA;        )&#xA;        AS CHAR(5)&#xA;    ) AS customer_zip_code_prefix,&#xA;&#xA;    -- remove unnecessary spaces from city and state values&#xA;    LTRIM(RTRIM(customer_city)) AS customer_city,&#xA;    LTRIM(RTRIM(customer_state)) AS customer_state,&#xA;&#xA;    -- retain source metadata for data lineage and record tracking&#xA;    dwh_load_ts,&#xA;    dwh_source_file,&#xA;    dwh_batch_id&#xA;&#xA;FROM [olist_dwh].[bronze].[customers];&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
