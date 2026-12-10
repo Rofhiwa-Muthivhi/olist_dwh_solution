@@ -223,3 +223,47 @@ The SQL view handles initial payment preparation by converting sequencing and in
 SSIS performs additional data type conversion where required, separates valid from invalid records, and manages the loading and error-routing processes.
 
 Valid records proceed to the Silver order payments table, while invalid records are routed to etl.error_rows instead of being silently discarded.
+
+
+## 6. Order Reviews Transformation
+
+### Hybrid Transformation Approach
+
+The order reviews dataset uses a hybrid approach combining SQL prepared views and SSIS Data Flow transformations. The prepared view handles deduplication, data type standardization, and comment preservation, while SSIS performs additional identifier conversion, validation, error routing, and loading.
+
+### 1. SQL Prepared View
+
+**View:** [silver].[vw_order_reviews_prepared]  
+**Source:** [olist_dwh].[bronze].[order_reviews]
+
+The prepared view performs the following operations:
+
+- Deduplicates review records using review_id and ROW_NUMBER(), retaining the latest record based on review_answer_timestamp, with order_id as a secondary sorting column.
+- Converts review_score to TINYINT.
+- Converts review_comment_title and review_comment_message to NVARCHAR(MAX) to prevent text truncation.
+- Converts review_creation_date and review_answer_timestamp to DATETIME2.
+- Retains review_id and order_id.
+- Preserves dwh_load_ts, dwh_source_file, and dwh_batch_id for data lineage.
+
+### 2. SSIS Data Flow
+
+**Data Flow Task:** 14_load_silver_order_reviews
+
+The Data Flow reads from [silver].[vw_order_reviews_prepared] and performs the following operations:
+
+| Component | Responsibility |
+|---|---|
+| ole_src_order_reviews_prepared_view | Reads prepared review records from the SQL view in olist_dwh. |
+| data_conversion_review_identifiers | Converts review identifier columns to the required data types. |
+| conditional_split_order_reviews_validity | Separates valid review records from invalid records. |
+| ole_dest_silver_order_reviews | Loads valid review records into the Silver order reviews table. |
+| derived_column_order_review_error_metadata | Adds error-related metadata to invalid records before logging. |
+| ole_dest_etl_error_rows | Routes invalid review records to the ETL error destination. |
+
+### 3. How the Hybrid Approach Works
+
+The SQL view handles initial review preparation by removing duplicate records based on review_id, converting review scores to TINYINT, preserving comments as NVARCHAR(MAX), and converting review timestamps to DATETIME2.
+
+SSIS performs additional identifier conversion, separates valid from invalid records, and manages the loading and error-routing processes.
+
+Valid records proceed to the Silver order reviews table, while invalid records are routed to etl.error_rows instead of being silently discarded.
