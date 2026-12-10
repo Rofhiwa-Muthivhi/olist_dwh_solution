@@ -4,7 +4,7 @@
   olist data warehouse
   geolocation validation
 
-  source: [olist_stg].[bronze].[geolocation]
+  source: [olist_dwh].[bronze].[geolocation]
   target: [olist_dwh].[silver].[geolocation]
 
   objective:
@@ -33,7 +33,7 @@ SELECT TOP 20
     geolocation_lng,
     geolocation_city,
     geolocation_state
-FROM [olist_stg].[bronze].[geolocation];
+FROM [olist_dwh].[bronze].[geolocation];
 
 
 -- silver: inspect aggregated geolocation records
@@ -73,7 +73,7 @@ SELECT
     SUM(CASE WHEN geolocation_state IS NULL
         THEN 1 ELSE 0 END) AS null_state
 
-FROM [olist_stg].[bronze].[geolocation];
+FROM [olist_dwh].[bronze].[geolocation];
 
 
 -- silver: profile aggregated records and compare data completeness
@@ -111,7 +111,7 @@ SELECT
     geolocation_zip_code_prefix,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[geolocation]
+FROM [olist_dwh].[bronze].[geolocation]
 
 GROUP BY geolocation_zip_code_prefix
 
@@ -149,7 +149,7 @@ SELECT
     AVG(TRY_CONVERT(FLOAT, geolocation_lat)) AS average_latitude,
     AVG(TRY_CONVERT(FLOAT, geolocation_lng)) AS average_longitude
 
-FROM [olist_stg].[bronze].[geolocation];
+FROM [olist_dwh].[bronze].[geolocation];
 
 
 -- silver: inspect aggregated latitude and longitude ranges
@@ -177,7 +177,7 @@ SELECT TOP 20
     geolocation_city,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[geolocation]
+FROM [olist_dwh].[bronze].[geolocation]
 
 GROUP BY geolocation_city
 
@@ -212,7 +212,7 @@ SELECT
 
     COUNT(*) AS original_record_count
 
-FROM [olist_stg].[bronze].[geolocation]
+FROM [olist_dwh].[bronze].[geolocation]
 
 GROUP BY geolocation_zip_code_prefix;
 
@@ -259,7 +259,7 @@ WITH bronze_averages AS
 
         AVG(TRY_CONVERT(FLOAT, geolocation_lng)) AS average_longitude
 
-    FROM [olist_stg].[bronze].[geolocation]
+    FROM [olist_dwh].[bronze].[geolocation]
 
     GROUP BY geolocation_zip_code_prefix
 )
@@ -303,7 +303,7 @@ WITH city_frequency AS
             ORDER BY COUNT(*) DESC, geolocation_city
         ) AS row_number
 
-    FROM [olist_stg].[bronze].[geolocation]
+    FROM [olist_dwh].[bronze].[geolocation]
 
     WHERE geolocation_city IS NOT NULL
 
@@ -341,10 +341,10 @@ FROM [olist_dwh].[silver].[geolocation];
 
 SELECT
     (SELECT COUNT(*)
-     FROM [olist_stg].[bronze].[geolocation]) AS bronze_records,
+     FROM [olist_dwh].[bronze].[geolocation]) AS bronze_records,
 
     (SELECT COUNT(DISTINCT geolocation_zip_code_prefix)
-     FROM [olist_stg].[bronze].[geolocation]) AS bronze_unique_zip_prefixes,
+     FROM [olist_dwh].[bronze].[geolocation]) AS bronze_unique_zip_prefixes,
 
     (SELECT COUNT(*)
      FROM [olist_dwh].[silver].[geolocation]) AS silver_records;
@@ -357,7 +357,7 @@ SELECT
 SELECT DISTINCT
     b.geolocation_zip_code_prefix
 
-FROM [olist_stg].[bronze].[geolocation] AS b
+FROM [olist_dwh].[bronze].[geolocation] AS b
 
 LEFT JOIN [olist_dwh].[silver].[geolocation] AS s
     ON b.geolocation_zip_code_prefix = s.geolocation_zip_code_prefix
@@ -374,7 +374,7 @@ SELECT
 
 FROM [olist_dwh].[silver].[geolocation] AS s
 
-LEFT JOIN [olist_stg].[bronze].[geolocation] AS b
+LEFT JOIN [olist_dwh].[bronze].[geolocation] AS b
     ON s.geolocation_zip_code_prefix = b.geolocation_zip_code_prefix
 
 WHERE b.geolocation_zip_code_prefix IS NULL;
