@@ -4,7 +4,7 @@
   olist data warehouse
   order payments validation
 
-  source: [olist_stg].[bronze].[order_payments]
+  source: [olist_dwh].[bronze].[order_payments]
   target: [olist_dwh].[silver].[order_payments]
 
   objective:
@@ -32,7 +32,7 @@ SELECT TOP 20
     payment_type,
     payment_installments,
     payment_value
-FROM [olist_stg].[bronze].[order_payments];
+FROM [olist_dwh].[bronze].[order_payments];
 
 
 -- silver: inspect transformed order payment records
@@ -62,7 +62,7 @@ SELECT
     SUM(CASE WHEN payment_installments IS NULL THEN 1 ELSE 0 END) AS null_payment_installments,
     SUM(CASE WHEN payment_value IS NULL THEN 1 ELSE 0 END) AS null_payment_value
 
-FROM [olist_stg].[bronze].[order_payments];
+FROM [olist_dwh].[bronze].[order_payments];
 
 
 -- silver: profile transformed records and compare data completeness
@@ -92,7 +92,7 @@ SELECT
     NUMERIC_PRECISION,
     NUMERIC_SCALE
 
-FROM [olist_stg].INFORMATION_SCHEMA.COLUMNS
+FROM [olist_dwh].INFORMATION_SCHEMA.COLUMNS
 
 WHERE TABLE_SCHEMA = 'bronze'
   AND TABLE_NAME = 'order_payments';
@@ -122,7 +122,7 @@ SELECT
     payment_type,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[order_payments]
+FROM [olist_dwh].[bronze].[order_payments]
 
 GROUP BY payment_type
 
@@ -177,7 +177,7 @@ SELECT
     payment_sequential,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[order_payments]
+FROM [olist_dwh].[bronze].[order_payments]
 
 GROUP BY payment_sequential
 
@@ -207,7 +207,7 @@ SELECT
     payment_installments,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[order_payments]
+FROM [olist_dwh].[bronze].[order_payments]
 
 GROUP BY payment_installments
 
@@ -238,7 +238,7 @@ SELECT
     MAX(TRY_CONVERT(DECIMAL(10,2), payment_value)) AS maximum_payment_value,
     AVG(TRY_CONVERT(DECIMAL(10,2), payment_value)) AS average_payment_value
 
-FROM [olist_stg].[bronze].[order_payments];
+FROM [olist_dwh].[bronze].[order_payments];
 
 
 -- silver: examine transformed payment value distribution
@@ -292,7 +292,7 @@ WHERE TABLE_SCHEMA = 'silver'
 SELECT
     COUNT(*) AS failed_records
 
-FROM [olist_stg].[bronze].[order_payments] AS b
+FROM [olist_dwh].[bronze].[order_payments] AS b
 
 INNER JOIN [olist_dwh].[silver].[order_payments] AS s
     ON b.order_id = s.order_id
@@ -312,7 +312,7 @@ WHERE LOWER(LTRIM(RTRIM(b.payment_type))) = 'not_defined'
 
 SELECT
     (SELECT COUNT(*)
-     FROM [olist_stg].[bronze].[order_payments]) AS bronze_records,
+     FROM [olist_dwh].[bronze].[order_payments]) AS bronze_records,
 
     (SELECT COUNT(*)
      FROM [olist_dwh].[silver].[order_payments]) AS silver_records;
@@ -326,7 +326,7 @@ SELECT
     b.order_id,
     b.payment_sequential
 
-FROM [olist_stg].[bronze].[order_payments] AS b
+FROM [olist_dwh].[bronze].[order_payments] AS b
 
 LEFT JOIN [olist_dwh].[silver].[order_payments] AS s
     ON b.order_id = s.order_id
@@ -345,7 +345,7 @@ SELECT
 
 FROM [olist_dwh].[silver].[order_payments] AS s
 
-LEFT JOIN [olist_stg].[bronze].[order_payments] AS b
+LEFT JOIN [olist_dwh].[bronze].[order_payments] AS b
     ON s.order_id = b.order_id
     AND TRY_CONVERT(INT, b.payment_sequential) = s.payment_sequential
 
