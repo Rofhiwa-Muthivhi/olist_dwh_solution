@@ -39,9 +39,9 @@ SELECT
     p.dwh_source_file,
     p.dwh_batch_id
 
-FROM [olist_stg].[bronze].[products] AS p
+FROM [olist_dwh].[bronze].[products] AS p
 
-LEFT JOIN [olist_stg].[bronze].[product_category_name_translation] AS t
+LEFT JOIN [olist_dwh].[bronze].[product_category_name_translation] AS t
     ON p.product_category_name = t.column1;
 GO
 
