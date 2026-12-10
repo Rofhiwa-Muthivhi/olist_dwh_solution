@@ -4,7 +4,7 @@
   olist data warehouse
   order validation
 
-  source: [olist_stg].[bronze].[orders]
+  source: [olist_dwh].[bronze].[orders]
   target: [olist_dwh].[silver].[orders]
 
   objective:
@@ -35,7 +35,7 @@ SELECT TOP 20
     order_delivered_carrier_date,
     order_delivered_customer_date,
     order_estimated_delivery_date
-FROM [olist_stg].[bronze].[orders];
+FROM [olist_dwh].[bronze].[orders];
 
 
 -- silver: inspect transformed order records
@@ -73,7 +73,7 @@ SELECT
     SUM(CASE WHEN order_delivered_customer_date IS NULL THEN 1 ELSE 0 END) AS null_delivered_date,
     SUM(CASE WHEN order_estimated_delivery_date IS NULL THEN 1 ELSE 0 END) AS null_estimated_delivery_date
 
-FROM [olist_stg].[bronze].[orders];
+FROM [olist_dwh].[bronze].[orders];
 
 
 -- silver: profile transformed records and compare data completeness
@@ -107,7 +107,7 @@ SELECT
     COLUMN_NAME,
     DATA_TYPE
 
-FROM [olist_stg].INFORMATION_SCHEMA.COLUMNS
+FROM [olist_dwh].INFORMATION_SCHEMA.COLUMNS
 
 WHERE TABLE_SCHEMA = 'bronze'
   AND TABLE_NAME = 'orders'
@@ -142,7 +142,7 @@ SELECT
     order_status,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[orders]
+FROM [olist_dwh].[bronze].[orders]
 
 GROUP BY order_status
 
@@ -237,7 +237,7 @@ WHERE TABLE_SCHEMA = 'silver'
 
 SELECT
     (SELECT COUNT(*)
-     FROM [olist_stg].[bronze].[orders]) AS bronze_records,
+     FROM [olist_dwh].[bronze].[orders]) AS bronze_records,
 
     (SELECT COUNT(*)
      FROM [olist_dwh].[silver].[orders]) AS silver_records;
@@ -250,7 +250,7 @@ SELECT
 SELECT
     b.order_id
 
-FROM [olist_stg].[bronze].[orders] AS b
+FROM [olist_dwh].[bronze].[orders] AS b
 
 LEFT JOIN [olist_dwh].[silver].[orders] AS s
     ON b.order_id = s.order_id
@@ -267,7 +267,7 @@ SELECT
 
 FROM [olist_dwh].[silver].[orders] AS s
 
-LEFT JOIN [olist_stg].[bronze].[orders] AS b
+LEFT JOIN [olist_dwh].[bronze].[orders] AS b
     ON s.order_id = b.order_id
 
 WHERE b.order_id IS NULL;
