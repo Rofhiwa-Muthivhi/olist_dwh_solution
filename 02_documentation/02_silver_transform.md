@@ -134,3 +134,47 @@ SSIS further standardizes order status by converting it to uppercase, prepares t
 Valid records proceed to the Silver orders table, while invalid records are routed to etl.error_rows instead of being silently discarded.
 
 
+## 4. Order Items Transformation
+
+### Hybrid Transformation Approach
+
+The order items dataset uses a hybrid approach combining SQL prepared views and SSIS Data Flow transformations. The prepared view handles initial data type standardization, while SSIS performs additional conversions, calculates item values, validates records, routes errors, and loads the data.
+
+### 1. SQL Prepared View
+
+**View:** [silver].[vw_order_items_prepared]  
+**Source:** [olist_dwh].[bronze].[order_items]
+
+The prepared view performs the following operations:
+
+- Retains order_id, order_item_id, product_id, and seller_id.
+- Converts shipping_limit_date to DATETIME2.
+- Converts price and freight_value to DECIMAL(10,2).
+- Preserves dwh_load_ts, dwh_source_file, and dwh_batch_id for data lineage.
+
+The calculation of total_item_value is handled later in SSIS.
+
+### 2. SSIS Data Flow
+
+**Data Flow Task:** 10_load_silver_order_items
+
+The Data Flow reads from [silver].[vw_order_items_prepared] and performs the following operations:
+
+| Component | Responsibility |
+|---|---|
+| ole_src_order_items_prepared_view | Reads prepared order item records from the SQL view in olist_dwh. |
+| data_conversion_order_items_identifiers | Converts order item identifier columns to the required data types. |
+| data_conversion_order_items_values | Handles monetary column data type conversions for downstream processing. |
+| derived_column_total_item_value | Calculates the total item value using the price and freight value columns. |
+| conditional_split_order_items_validity | Separates valid order item records from invalid records. |
+| ole_dest_silver_order_items | Loads valid records into the Silver order items table. |
+| derived_column_order_items_error_metadata | Adds error-related metadata to invalid records before logging. |
+| ole_dest_error_order_items | Routes invalid order item records to the error destination. |
+
+### 3. How the Hybrid Approach Works
+
+The SQL view handles initial preparation by retaining the order item identifiers, converting the shipping date to DATETIME2, and standardizing the monetary columns to DECIMAL(10,2).
+
+SSIS performs additional identifier and monetary data type conversions, derives total_item_value using price and freight value, and separates valid from invalid records.
+
+Valid records proceed to the Silver order items table, while invalid records are routed to the order items error destination instead of being silently discarded.
