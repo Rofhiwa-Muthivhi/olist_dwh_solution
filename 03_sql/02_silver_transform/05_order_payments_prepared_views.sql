@@ -34,4 +34,4 @@ SELECT
     dwh_batch_id
 
 -- retrieve the original records from the bronze layer without modifying the source data
-FROM [olist_stg].[bronze].[order_payments];
+FROM [olist_dwh].[bronze].[order_payments];
