@@ -4,7 +4,7 @@
   olist data warehouse
   customer validation
 
-  source: [olist_stg].[bronze].[customers]
+  source: [olist_dwh].[bronze].[customers]
   target: [olist_dwh].[silver].[customers]
 
   objective:
@@ -31,7 +31,7 @@ SELECT TOP 20
     customer_zip_code_prefix,
     customer_city,
     customer_state
-FROM [olist_stg].[bronze].[customers];
+FROM [olist_dwh].[bronze].[customers];
 
 
 -- silver: inspect transformed customer records
@@ -62,7 +62,7 @@ SELECT
     SUM(CASE WHEN customer_state IS NULL THEN 1 ELSE 0 END) AS null_state,
     SUM(CASE WHEN customer_zip_code_prefix IS NULL THEN 1 ELSE 0 END) AS null_zip_prefix
 
-FROM [olist_stg].[bronze].[customers];
+FROM [olist_dwh].[bronze].[customers];
 
 
 -- silver: profile transformed records and compare data completeness
@@ -90,7 +90,7 @@ FROM [olist_dwh].[silver].[customers];
 SELECT
     COUNT(*) AS records_with_whitespace
 
-FROM [olist_stg].[bronze].[customers]
+FROM [olist_dwh].[bronze].[customers]
 
 WHERE
     customer_city <> LTRIM(RTRIM(customer_city))
@@ -153,7 +153,7 @@ SELECT
     customer_state,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[customers]
+FROM [olist_dwh].[bronze].[customers]
 
 GROUP BY customer_state
 
@@ -195,7 +195,7 @@ SELECT
     LEN(customer_zip_code_prefix) AS zip_length,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[customers]
+FROM [olist_dwh].[bronze].[customers]
 
 GROUP BY LEN(customer_zip_code_prefix)
 
@@ -257,7 +257,7 @@ WHERE
 
 SELECT
     (SELECT COUNT(*)
-     FROM [olist_stg].[bronze].[customers]) AS bronze_records,
+     FROM [olist_dwh].[bronze].[customers]) AS bronze_records,
 
     (SELECT COUNT(*)
      FROM [olist_dwh].[silver].[customers]) AS silver_records;
@@ -270,7 +270,7 @@ SELECT
 SELECT
     b.customer_id
 
-FROM [olist_stg].[bronze].[customers] AS b
+FROM [olist_dwh].[bronze].[customers] AS b
 
 LEFT JOIN [olist_dwh].[silver].[customers] AS s
     ON b.customer_id = s.customer_id
@@ -287,7 +287,7 @@ SELECT
 
 FROM [olist_dwh].[silver].[customers] AS s
 
-LEFT JOIN [olist_stg].[bronze].[customers] AS b
+LEFT JOIN [olist_dwh].[bronze].[customers] AS b
     ON s.customer_id = b.customer_id
 
 WHERE b.customer_id IS NULL;
