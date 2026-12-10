@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="228"
-  DTS:VersionGUID="{F29C4C83-07F4-41A8-9E8E-B6DCD616D7B0}">
+  DTS:VersionBuild="230"
+  DTS:VersionGUID="{67316139-D673-4581-A419-161698F7283F}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -10095,7 +10095,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{310CC007-85DA-4340-BD2B-8E52234DCCD9}"
-          SQLTask:SqlStatementSource="-- i am creating a preparation view for geolocation before loading into silver&#xA;CREATE OR ALTER VIEW silver.vw_geolocation_prepared&#xA;AS&#xA;&#xA;-- i am calculating the average latitude and longitude per zip prefix&#xA;WITH coordinate_aggregation AS&#xA;(&#xA;    SELECT&#xA;        geolocation_zip_code_prefix,&#xA;&#xA;        CAST(&#xA;            AVG(TRY_CONVERT(DECIMAL(18,10), geolocation_lat))&#xA;            AS DECIMAL(12,8)&#xA;        ) AS geolocation_lat,&#xA;&#xA;        CAST(&#xA;            AVG(TRY_CONVERT(DECIMAL(18,10), geolocation_lng))&#xA;            AS DECIMAL(12,8)&#xA;        ) AS geolocation_lng,&#xA;&#xA;        MAX(dwh_load_ts) AS dwh_load_ts&#xA;&#xA;    FROM olist_stg.bronze.geolocation&#xA;&#xA;    GROUP BY geolocation_zip_code_prefix&#xA;),&#xA;&#xA;-- i am counting the frequency of each city per zip prefix&#xA;city_frequency AS&#xA;(&#xA;    SELECT&#xA;        geolocation_zip_code_prefix,&#xA;        LTRIM(RTRIM(geolocation_city)) AS geolocation_city,&#xA;        COUNT(*) AS city_count&#xA;&#xA;    FROM olist_stg.bronze.geolocation&#xA;&#xA;    GROUP BY&#xA;        geolocation_zip_code_prefix,&#xA;        LTRIM(RTRIM(geolocation_city))&#xA;),&#xA;&#xA;-- i am ranking cities by frequency and using alphabetical order for ties&#xA;city_ranking AS&#xA;(&#xA;    SELECT&#xA;        geolocation_zip_code_prefix,&#xA;        geolocation_city,&#xA;&#xA;        ROW_NUMBER() OVER&#xA;        (&#xA;            PARTITION BY geolocation_zip_code_prefix&#xA;            ORDER BY city_count DESC, geolocation_city ASC&#xA;        ) AS city_rank&#xA;&#xA;    FROM city_frequency&#xA;),&#xA;&#xA;-- i am counting the frequency of each state per zip prefix&#xA;state_frequency AS&#xA;(&#xA;    SELECT&#xA;        geolocation_zip_code_prefix,&#xA;        UPPER(LTRIM(RTRIM(geolocation_state))) AS geolocation_state,&#xA;        COUNT(*) AS state_count&#xA;&#xA;    FROM olist_stg.bronze.geolocation&#xA;&#xA;    GROUP BY&#xA;        geolocation_zip_code_prefix,&#xA;        UPPER(LTRIM(RTRIM(geolocation_state)))&#xA;),&#xA;&#xA;-- i am ranking states by frequency and using alphabetical order for ties&#xA;state_ranking AS&#xA;(&#xA;    SELECT&#xA;        geolocation_zip_code_prefix,&#xA;        geolocation_state,&#xA;&#xA;        ROW_NUMBER() OVER&#xA;        (&#xA;            PARTITION BY geolocation_zip_code_prefix&#xA;            ORDER BY state_count DESC, geolocation_state ASC&#xA;        ) AS state_rank&#xA;&#xA;    FROM state_frequency&#xA;)&#xA;&#xA;-- i am combining aggregated coordinates with the selected city and state&#xA;SELECT&#xA;    coordinates.geolocation_zip_code_prefix,&#xA;    coordinates.geolocation_lat,&#xA;    coordinates.geolocation_lng,&#xA;    cities.geolocation_city,&#xA;    states.geolocation_state,&#xA;    coordinates.dwh_load_ts&#xA;&#xA;FROM coordinate_aggregation AS coordinates&#xA;&#xA;INNER JOIN city_ranking AS cities&#xA;    ON coordinates.geolocation_zip_code_prefix =&#xA;       cities.geolocation_zip_code_prefix&#xA;    AND cities.city_rank = 1&#xA;&#xA;INNER JOIN state_ranking AS states&#xA;    ON coordinates.geolocation_zip_code_prefix =&#xA;       states.geolocation_zip_code_prefix&#xA;    AND states.state_rank = 1;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="&#xA;USE [olist_dwh];&#xA;GO&#xA;&#xA;-- ============================================================&#xA;-- i am creating a preparation view for geolocation before&#xA;-- loading it into the silver layer&#xA;-- this view aggregates geographical coordinates and identifies&#xA;-- the most frequently occurring city and state per zip prefix&#xA;-- ============================================================&#xA;&#xA;CREATE OR ALTER VIEW [silver].[vw_geolocation_prepared]&#xA;AS&#xA;&#xA;-- calculate the average latitude and longitude for each zip prefix&#xA;-- also retain the latest source load timestamp for data lineage&#xA;WITH coordinate_aggregation AS&#xA;(&#xA;    SELECT&#xA;        geolocation_zip_code_prefix,&#xA;&#xA;        CAST(&#xA;            AVG(TRY_CONVERT(DECIMAL(18,10), geolocation_lat))&#xA;            AS DECIMAL(12,8)&#xA;        ) AS geolocation_lat,&#xA;&#xA;        CAST(&#xA;            AVG(TRY_CONVERT(DECIMAL(18,10), geolocation_lng))&#xA;            AS DECIMAL(12,8)&#xA;        ) AS geolocation_lng,&#xA;&#xA;        MAX(TRY_CONVERT(DATETIME2(7), dwh_load_ts)) AS dwh_load_ts&#xA;&#xA;    FROM [olist_dwh].[bronze].[geolocation]&#xA;&#xA;    GROUP BY geolocation_zip_code_prefix&#xA;),&#xA;&#xA;-- count how frequently each city occurs within a zip prefix&#xA;-- trim unnecessary spaces to ensure consistent city values during grouping&#xA;city_frequency AS&#xA;(&#xA;    SELECT&#xA;        geolocation_zip_code_prefix,&#xA;        LTRIM(RTRIM(geolocation_city)) AS geolocation_city,&#xA;        COUNT(*) AS city_count&#xA;&#xA;    FROM [olist_dwh].[bronze].[geolocation]&#xA;&#xA;    GROUP BY&#xA;        geolocation_zip_code_prefix,&#xA;        LTRIM(RTRIM(geolocation_city))&#xA;),&#xA;&#xA;-- rank cities according to their occurrence frequency within each zip prefix&#xA;-- use alphabetical order as a secondary sorting condition when frequencies are tied&#xA;city_ranking AS&#xA;(&#xA;    SELECT&#xA;        geolocation_zip_code_prefix,&#xA;        geolocation_city,&#xA;&#xA;        ROW_NUMBER() OVER&#xA;        (&#xA;            PARTITION BY geolocation_zip_code_prefix&#xA;            ORDER BY city_count DESC, geolocation_city ASC&#xA;        ) AS city_rank&#xA;&#xA;    FROM city_frequency&#xA;),&#xA;&#xA;-- count how frequently each state occurs within a zip prefix&#xA;-- trim unnecessary spaces and convert state values to uppercase before grouping&#xA;state_frequency AS&#xA;(&#xA;    SELECT&#xA;        geolocation_zip_code_prefix,&#xA;        UPPER(LTRIM(RTRIM(geolocation_state))) AS geolocation_state,&#xA;        COUNT(*) AS state_count&#xA;&#xA;    FROM [olist_dwh].[bronze].[geolocation]&#xA;&#xA;    GROUP BY&#xA;        geolocation_zip_code_prefix,&#xA;        UPPER(LTRIM(RTRIM(geolocation_state)))&#xA;),&#xA;&#xA;-- rank states according to their occurrence frequency within each zip prefix&#xA;-- use alphabetical order as a secondary sorting condition when frequencies are tied&#xA;state_ranking AS&#xA;(&#xA;    SELECT&#xA;        geolocation_zip_code_prefix,&#xA;        geolocation_state,&#xA;&#xA;        ROW_NUMBER() OVER&#xA;        (&#xA;            PARTITION BY geolocation_zip_code_prefix&#xA;            ORDER BY state_count DESC, geolocation_state ASC&#xA;        ) AS state_rank&#xA;&#xA;    FROM state_frequency&#xA;)&#xA;&#xA;-- combine the aggregated coordinates with the most frequently occurring city and state&#xA;-- retain only the highest-ranked city and state for each zip prefix&#xA;SELECT&#xA;    coordinates.geolocation_zip_code_prefix,&#xA;    coordinates.geolocation_lat,&#xA;    coordinates.geolocation_lng,&#xA;    cities.geolocation_city,&#xA;    states.geolocation_state,&#xA;    coordinates.dwh_load_ts&#xA;&#xA;FROM coordinate_aggregation AS coordinates&#xA;&#xA;INNER JOIN city_ranking AS cities&#xA;    ON coordinates.geolocation_zip_code_prefix =&#xA;       cities.geolocation_zip_code_prefix&#xA;    AND cities.city_rank = 1&#xA;&#xA;INNER JOIN state_ranking AS states&#xA;    ON coordinates.geolocation_zip_code_prefix =&#xA;       states.geolocation_zip_code_prefix&#xA;    AND states.state_rank = 1;&#xA;GO&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -10114,70 +10114,70 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
           version="1">
           <components>
             <component
-              refId="Package\18_load_silver_geolocation\conditional_split_geolocation records"
+              refId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity"
               componentClassID="Microsoft.ConditionalSplit"
               contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
-              name="conditional_split_geolocation records"
+              name="conditional_split_geolocation_validity"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Inputs[Conditional Split Input]"
+                  refId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Inputs[Conditional Split Input]"
                   description="Input to the Conditional Split Transformation"
                   name="Conditional Split Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Inputs[Conditional Split Input].Columns[geolocation_zip_code_prefix]"
+                      refId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Inputs[Conditional Split Input].Columns[geolocation_zip_code_prefix]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="geolocation_zip_code_prefix"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]" />
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]" />
                     <inputColumn
-                      refId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Inputs[Conditional Split Input].Columns[geolocation_lat]"
+                      refId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Inputs[Conditional Split Input].Columns[geolocation_lat]"
                       cachedDataType="numeric"
                       cachedName="geolocation_lat"
                       cachedPrecision="12"
                       cachedScale="8"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lat]" />
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_lat]" />
                     <inputColumn
-                      refId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Inputs[Conditional Split Input].Columns[geolocation_lng]"
+                      refId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Inputs[Conditional Split Input].Columns[geolocation_lng]"
                       cachedDataType="numeric"
                       cachedName="geolocation_lng"
                       cachedPrecision="12"
                       cachedScale="8"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lng]" />
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_lng]" />
                     <inputColumn
-                      refId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Inputs[Conditional Split Input].Columns[geolocation_city]"
+                      refId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Inputs[Conditional Split Input].Columns[geolocation_city]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="geolocation_city"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_city]" />
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_city]" />
                     <inputColumn
-                      refId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Inputs[Conditional Split Input].Columns[geolocation_state]"
+                      refId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Inputs[Conditional Split Input].Columns[geolocation_state]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="geolocation_state"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_state]" />
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_state]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Outputs[invalid_output]"
+                  refId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Outputs[invalid_output]"
                   description="Output 1 of the Conditional Split Transformation"
                   errorOrTruncationOperation="Computation"
                   errorRowDisposition="FailComponent"
                   exclusionGroup="1"
                   name="invalid_output"
-                  synchronousInputId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Inputs[Conditional Split Input]"
+                  synchronousInputId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Inputs[Conditional Split Input]"
                   truncationRowDisposition="FailComponent">
                   <properties>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
-                      name="Expression">[ISNULL](#{Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]}) || [LEN]([TRIM](#{Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]})) == 0 || [ISNULL](#{Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lat]}) || [ISNULL](#{Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lng]}) || [ISNULL](#{Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_city]}) || [LEN]([TRIM](#{Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_city]})) == 0 || [ISNULL](#{Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_state]}) || [LEN]([TRIM](#{Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_state]})) == 0</property>
+                      name="Expression">[ISNULL](#{Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]}) || [LEN]([TRIM](#{Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]})) == 0 || [ISNULL](#{Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_lat]}) || [ISNULL](#{Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_lng]}) || [ISNULL](#{Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_city]}) || [LEN]([TRIM](#{Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_city]})) == 0 || [ISNULL](#{Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_state]}) || [LEN]([TRIM](#{Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_state]})) == 0</property>
                     <property
                       containsID="true"
                       dataType="System.String"
@@ -10192,11 +10192,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Outputs[valid_output]"
+                  refId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Outputs[valid_output]"
                   description="Default Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   name="valid_output"
-                  synchronousInputId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Inputs[Conditional Split Input]">
                   <properties>
                     <property
                       dataType="System.Boolean"
@@ -10205,23 +10205,23 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Outputs[Conditional Split Error Output]"
+                  refId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Outputs[Conditional Split Error Output]"
                   description="Error Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Conditional Split Error Output"
-                  synchronousInputId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Inputs[Conditional Split Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      refId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      lineageId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      refId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -10230,54 +10230,54 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </outputs>
             </component>
             <component
-              refId="Package\18_load_silver_geolocation\dat_convert_geolocation_records"
+              refId="Package\18_load_silver_geolocation\data_conversion_geolocation_records"
               componentClassID="Microsoft.DataConvert"
               contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Data Conversion"
-              name="dat_convert_geolocation_records"
+              name="data_conversion_geolocation_records"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Inputs[Data Conversion Input]"
+                  refId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Inputs[Data Conversion Input]"
                   name="Data Conversion Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Inputs[Data Conversion Input].Columns[geolocation_zip_code_prefix]"
+                      refId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Inputs[Data Conversion Input].Columns[geolocation_zip_code_prefix]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="geolocation_zip_code_prefix"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]" />
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]" />
                     <inputColumn
-                      refId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Inputs[Data Conversion Input].Columns[geolocation_city]"
+                      refId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Inputs[Data Conversion Input].Columns[geolocation_city]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="geolocation_city"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_city]" />
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_city]" />
                     <inputColumn
-                      refId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Inputs[Data Conversion Input].Columns[geolocation_state]"
+                      refId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Inputs[Data Conversion Input].Columns[geolocation_state]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="geolocation_state"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_state]" />
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_state]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Outputs[Data Conversion Output]"
+                  refId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Outputs[Data Conversion Output]"
                   exclusionGroup="1"
                   name="Data Conversion Output"
-                  synchronousInputId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Inputs[Data Conversion Input]">
+                  synchronousInputId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Inputs[Data Conversion Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_zip_code_prefix_converted]"
+                      refId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_zip_code_prefix_converted]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       length="5"
-                      lineageId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_zip_code_prefix_converted]"
+                      lineageId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_zip_code_prefix_converted]"
                       name="geolocation_zip_code_prefix_converted"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -10285,7 +10285,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                           containsID="true"
                           dataType="System.Int32"
                           description="Specifies the input column used as the source of data for the conversion."
-                          name="SourceInputColumnLineageID">#{Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]}</property>
+                          name="SourceInputColumnLineageID">#{Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]}</property>
                         <property
                           dataType="System.Boolean"
                           description="Indicates whether the column uses the faster, locale-neutral parsing routines."
@@ -10293,12 +10293,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_city_converted]"
+                      refId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_city_converted]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       length="255"
-                      lineageId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_city_converted]"
+                      lineageId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_city_converted]"
                       name="geolocation_city_converted"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -10306,7 +10306,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                           containsID="true"
                           dataType="System.Int32"
                           description="Specifies the input column used as the source of data for the conversion."
-                          name="SourceInputColumnLineageID">#{Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_city]}</property>
+                          name="SourceInputColumnLineageID">#{Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_city]}</property>
                         <property
                           dataType="System.Boolean"
                           description="Indicates whether the column uses the faster, locale-neutral parsing routines."
@@ -10314,12 +10314,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_state_converted]"
+                      refId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_state_converted]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       length="255"
-                      lineageId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_state_converted]"
+                      lineageId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_state_converted]"
                       name="geolocation_state_converted"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -10327,7 +10327,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                           containsID="true"
                           dataType="System.Int32"
                           description="Specifies the input column used as the source of data for the conversion."
-                          name="SourceInputColumnLineageID">#{Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_state]}</property>
+                          name="SourceInputColumnLineageID">#{Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_state]}</property>
                         <property
                           dataType="System.Boolean"
                           description="Indicates whether the column uses the faster, locale-neutral parsing routines."
@@ -10338,22 +10338,22 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Outputs[Data Conversion Error Output]"
+                  refId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Outputs[Data Conversion Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Data Conversion Error Output"
-                  synchronousInputId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Inputs[Data Conversion Input]">
+                  synchronousInputId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Inputs[Data Conversion Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      refId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      lineageId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      refId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -10362,15 +10362,15 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </outputs>
             </component>
             <component
-              refId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata"
+              refId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="derive_geolocation_error_metadata"
+              name="derived_column_geolocation_error_metadata"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Inputs[Derived Column Input]"
+                  refId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Inputs[Derived Column Input]"
                   description="Input to the Derived Column Transformation"
                   name="Derived Column Input">
                   <externalMetadataColumns />
@@ -10378,19 +10378,19 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Output]"
+                  refId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Output]"
                   description="Default Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   name="Derived Column Output"
-                  synchronousInputId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]"
+                      refId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="24"
-                      lineageId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]"
+                      lineageId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]"
                       name="error_package_name"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -10408,12 +10408,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]"
+                      refId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="18"
-                      lineageId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]"
+                      lineageId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]"
                       name="error_source_table"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -10431,12 +10431,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]"
+                      refId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="27"
-                      lineageId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]"
+                      lineageId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]"
                       name="error_column_name"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -10454,12 +10454,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
+                      refId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="57"
-                      lineageId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
+                      lineageId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
                       name="error_description"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -10480,23 +10480,23 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Error Output]"
+                  refId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Error Output]"
                   description="Error Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Derived Column Error Output"
-                  synchronousInputId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      refId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      lineageId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      refId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -10505,11 +10505,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </outputs>
             </component>
             <component
-              refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation"
+              refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
-              name="ole_dest_error_geolocation"
+              name="ole_dest_etl_error_rows"
               usesDispositions="true"
               version="4">
               <properties>
@@ -10562,7 +10562,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </properties>
               <connections>
                 <connection
-                  refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Connections[OleDbConnection]"
+                  refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -10570,90 +10570,90 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </connections>
               <inputs>
                 <input
-                  refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input]"
+                  refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].Columns[error_description]"
+                      refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[error_description]"
                       cachedDataType="wstr"
                       cachedLength="57"
                       cachedName="error_description"
-                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[error_description]"
-                      lineageId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_description]" />
+                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_description]"
+                      lineageId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_description]" />
                     <inputColumn
-                      refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].Columns[error_package_name]"
+                      refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[error_package_name]"
                       cachedDataType="wstr"
                       cachedLength="24"
                       cachedName="error_package_name"
-                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[package_name]"
-                      lineageId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]" />
+                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[package_name]"
+                      lineageId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]" />
                     <inputColumn
-                      refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].Columns[error_source_table]"
+                      refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[error_source_table]"
                       cachedDataType="wstr"
                       cachedLength="18"
                       cachedName="error_source_table"
-                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[source_table]"
-                      lineageId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]" />
+                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[source_table]"
+                      lineageId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]" />
                     <inputColumn
-                      refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].Columns[error_column_name]"
+                      refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[error_column_name]"
                       cachedDataType="wstr"
                       cachedLength="27"
                       cachedName="error_column_name"
-                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[error_column]"
-                      lineageId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]" />
+                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_column]"
+                      lineageId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]" />
                     <inputColumn
-                      refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].Columns[geolocation_zip_code_prefix]"
+                      refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[geolocation_zip_code_prefix]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="geolocation_zip_code_prefix"
-                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[source_record_key]"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]" />
+                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[source_record_key]"
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[error_id]"
+                      refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_id]"
                       dataType="i8"
                       name="error_id" />
                     <externalMetadataColumn
-                      refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[package_name]"
+                      refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[package_name]"
                       dataType="wstr"
                       length="255"
                       name="package_name" />
                     <externalMetadataColumn
-                      refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[source_table]"
+                      refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[source_table]"
                       dataType="wstr"
                       length="255"
                       name="source_table" />
                     <externalMetadataColumn
-                      refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[source_record_key]"
+                      refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[source_record_key]"
                       dataType="wstr"
                       length="255"
                       name="source_record_key" />
                     <externalMetadataColumn
-                      refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[error_column]"
+                      refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_column]"
                       dataType="wstr"
                       length="255"
                       name="error_column" />
                     <externalMetadataColumn
-                      refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[error_description]"
+                      refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_description]"
                       dataType="wstr"
                       length="255"
                       name="error_description" />
                     <externalMetadataColumn
-                      refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[rejected_record]"
+                      refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[rejected_record]"
                       dataType="nText"
                       name="rejected_record" />
                     <externalMetadataColumn
-                      refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[dwh_batch_id]"
+                      refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[dwh_batch_id]"
                       dataType="wstr"
                       length="255"
                       name="dwh_batch_id" />
                     <externalMetadataColumn
-                      refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[error_ts]"
+                      refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_ts]"
                       dataType="wstr"
                       length="27"
                       name="error_ts" />
@@ -10662,22 +10662,22 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -10764,7 +10764,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       cachedPrecision="12"
                       cachedScale="8"
                       externalMetadataColumnId="Package\18_load_silver_geolocation\ole_dest_silver_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[geolocation_lat]"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lat]" />
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_lat]" />
                     <inputColumn
                       refId="Package\18_load_silver_geolocation\ole_dest_silver_geolocation.Inputs[OLE DB Destination Input].Columns[geolocation_lng]"
                       cachedDataType="numeric"
@@ -10772,28 +10772,28 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       cachedPrecision="12"
                       cachedScale="8"
                       externalMetadataColumnId="Package\18_load_silver_geolocation\ole_dest_silver_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[geolocation_lng]"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lng]" />
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_lng]" />
                     <inputColumn
                       refId="Package\18_load_silver_geolocation\ole_dest_silver_geolocation.Inputs[OLE DB Destination Input].Columns[dwh_load_ts]"
                       cachedDataType="wstr"
                       cachedLength="27"
                       cachedName="dwh_load_ts"
                       externalMetadataColumnId="Package\18_load_silver_geolocation\ole_dest_silver_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[dwh_load_ts]"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[dwh_load_ts]" />
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_load_ts]" />
                     <inputColumn
                       refId="Package\18_load_silver_geolocation\ole_dest_silver_geolocation.Inputs[OLE DB Destination Input].Columns[geolocation_city_converted]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="geolocation_city_converted"
                       externalMetadataColumnId="Package\18_load_silver_geolocation\ole_dest_silver_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[geolocation_city]"
-                      lineageId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_city_converted]" />
+                      lineageId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_city_converted]" />
                     <inputColumn
                       refId="Package\18_load_silver_geolocation\ole_dest_silver_geolocation.Inputs[OLE DB Destination Input].Columns[geolocation_state_converted]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="geolocation_state_converted"
                       externalMetadataColumnId="Package\18_load_silver_geolocation\ole_dest_silver_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[geolocation_state]"
-                      lineageId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_state_converted]" />
+                      lineageId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_state_converted]" />
                     <inputColumn
                       refId="Package\18_load_silver_geolocation\ole_dest_silver_geolocation.Inputs[OLE DB Destination Input].Columns[geolocation_zip_code_prefix_converted]"
                       cachedCodepage="1252"
@@ -10801,7 +10801,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       cachedLength="5"
                       cachedName="geolocation_zip_code_prefix_converted"
                       externalMetadataColumnId="Package\18_load_silver_geolocation\ole_dest_silver_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[geolocation_zip_code_prefix]"
-                      lineageId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_zip_code_prefix_converted]" />
+                      lineageId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Outputs[Data Conversion Output].Columns[geolocation_zip_code_prefix_converted]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -10867,11 +10867,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </outputs>
             </component>
             <component
-              refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation"
+              refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view"
               componentClassID="Microsoft.OLEDBSource"
               contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
               description="OLE DB Source"
-              name="ole_src_clean_geolocation"
+              name="ole_src_geolocation_prepared_view"
               usesDispositions="true"
               validateExternalMetadata="False"
               version="7">
@@ -10917,7 +10917,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </properties>
               <connections>
                 <connection
-                  refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Connections[OleDbConnection]"
+                  refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -10925,161 +10925,161 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </connections>
               <outputs>
                 <output
-                  refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output]"
+                  refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output]"
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_zip_code_prefix]"
+                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[geolocation_zip_code_prefix]"
                       length="255"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]"
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]"
                       name="geolocation_zip_code_prefix"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lat]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_lat]"
                       dataType="numeric"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lat]"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lat]"
+                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lat]"
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_lat]"
                       name="geolocation_lat"
                       precision="12"
                       scale="8"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lng]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_lng]"
                       dataType="numeric"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lng]"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lng]"
+                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lng]"
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_lng]"
                       name="geolocation_lng"
                       precision="12"
                       scale="8"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_city]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_city]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_city]"
+                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[geolocation_city]"
                       length="255"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_city]"
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_city]"
                       name="geolocation_city"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_state]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_state]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_state]"
+                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[geolocation_state]"
                       length="255"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[geolocation_state]"
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[geolocation_state]"
                       name="geolocation_state"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[dwh_load_ts]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_load_ts]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].ExternalColumns[dwh_load_ts]"
+                      externalMetadataColumnId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[dwh_load_ts]"
                       length="27"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].Columns[dwh_load_ts]"
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_load_ts]"
                       name="dwh_load_ts"
                       truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_zip_code_prefix]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[geolocation_zip_code_prefix]"
                       dataType="wstr"
                       length="255"
                       name="geolocation_zip_code_prefix" />
                     <externalMetadataColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lat]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lat]"
                       dataType="numeric"
                       name="geolocation_lat"
                       precision="12"
                       scale="8" />
                     <externalMetadataColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lng]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lng]"
                       dataType="numeric"
                       name="geolocation_lng"
                       precision="12"
                       scale="8" />
                     <externalMetadataColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_city]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[geolocation_city]"
                       dataType="wstr"
                       length="255"
                       name="geolocation_city" />
                     <externalMetadataColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_state]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[geolocation_state]"
                       dataType="wstr"
                       length="255"
                       name="geolocation_state" />
                     <externalMetadataColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output].ExternalColumns[dwh_load_ts]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[dwh_load_ts]"
                       dataType="wstr"
                       length="27"
                       name="dwh_load_ts" />
                   </externalMetadataColumns>
                 </output>
                 <output
-                  refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output]"
+                  refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output]"
                   isErrorOut="true"
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_zip_code_prefix]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output].Columns[geolocation_zip_code_prefix]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_zip_code_prefix]"
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output].Columns[geolocation_zip_code_prefix]"
                       name="geolocation_zip_code_prefix" />
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_lat]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output].Columns[geolocation_lat]"
                       dataType="numeric"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_lat]"
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output].Columns[geolocation_lat]"
                       name="geolocation_lat"
                       precision="12"
                       scale="8" />
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_lng]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output].Columns[geolocation_lng]"
                       dataType="numeric"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_lng]"
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output].Columns[geolocation_lng]"
                       name="geolocation_lng"
                       precision="12"
                       scale="8" />
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_city]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output].Columns[geolocation_city]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_city]"
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output].Columns[geolocation_city]"
                       name="geolocation_city" />
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_state]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output].Columns[geolocation_state]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_state]"
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output].Columns[geolocation_state]"
                       name="geolocation_state" />
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output].Columns[dwh_load_ts]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output].Columns[dwh_load_ts]"
                       dataType="wstr"
                       length="27"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output].Columns[dwh_load_ts]"
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output].Columns[dwh_load_ts]"
                       name="dwh_load_ts" />
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      refId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -11091,29 +11091,29 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
           <paths>
             <path
               refId="Package\18_load_silver_geolocation.Paths[Data Conversion Output]"
-              endId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Inputs[Conditional Split Input]"
+              endId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Inputs[Conditional Split Input]"
               name="Data Conversion Output"
-              startId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Outputs[Data Conversion Output]" />
+              startId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Outputs[Data Conversion Output]" />
             <path
               refId="Package\18_load_silver_geolocation.Paths[Derived Column Output]"
-              endId="Package\18_load_silver_geolocation\ole_dest_error_geolocation.Inputs[OLE DB Destination Input]"
+              endId="Package\18_load_silver_geolocation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input]"
               name="Derived Column Output"
-              startId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Outputs[Derived Column Output]" />
+              startId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Outputs[Derived Column Output]" />
             <path
               refId="Package\18_load_silver_geolocation.Paths[invalid_output]"
-              endId="Package\18_load_silver_geolocation\derive_geolocation_error_metadata.Inputs[Derived Column Input]"
+              endId="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata.Inputs[Derived Column Input]"
               name="invalid_output"
-              startId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Outputs[invalid_output]" />
+              startId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Outputs[invalid_output]" />
             <path
               refId="Package\18_load_silver_geolocation.Paths[OLE DB Source Output]"
-              endId="Package\18_load_silver_geolocation\dat_convert_geolocation_records.Inputs[Data Conversion Input]"
+              endId="Package\18_load_silver_geolocation\data_conversion_geolocation_records.Inputs[Data Conversion Input]"
               name="OLE DB Source Output"
-              startId="Package\18_load_silver_geolocation\ole_src_clean_geolocation.Outputs[OLE DB Source Output]" />
+              startId="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view.Outputs[OLE DB Source Output]" />
             <path
               refId="Package\18_load_silver_geolocation.Paths[valid_output]"
               endId="Package\18_load_silver_geolocation\ole_dest_silver_geolocation.Inputs[OLE DB Destination Input]"
               name="valid_output"
-              startId="Package\18_load_silver_geolocation\conditional_split_geolocation records.Outputs[valid_output]" />
+              startId="Package\18_load_silver_geolocation\conditional_split_geolocation_validity.Outputs[valid_output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -14236,178 +14236,172 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="248.8,41.6"
-          Id="Package\18_load_silver_geolocation\conditional_split_geolocation records"
-          TopLeft="263.999996066094,213.333330154419" />
+          Size="249.6,41.6"
+          Id="Package\18_load_silver_geolocation\conditional_split_geolocation_validity"
+          TopLeft="289.499995686114,153.333331048489" />
         <NodeLayout
-          Size="201.6,41.6"
-          Id="Package\18_load_silver_geolocation\ole_src_clean_geolocation"
-          TopLeft="285.666662409902,44.9999993294478" />
+          Size="244.8,41.6"
+          Id="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view"
+          TopLeft="289.666662350297,17.4999997392297" />
         <NodeLayout
-          Size="242.4,41.6"
-          Id="Package\18_load_silver_geolocation\ole_dest_error_geolocation"
-          TopLeft="438.666660130024,395.333327442408" />
+          Size="281.6,41.6"
+          Id="Package\18_load_silver_geolocation\ole_dest_etl_error_rows"
+          TopLeft="413.166660510004,331.833328388632" />
         <NodeLayout
-          Size="242.4,41.6"
-          Id="Package\18_load_silver_geolocation\derive_geolocation_error_metadata"
-          TopLeft="439.333326786757,317.333328604698" />
+          Size="288,41.6"
+          Id="Package\18_load_silver_geolocation\derived_column_geolocation_error_metadata"
+          TopLeft="408.833327241242,255.833329521119" />
         <NodeLayout
-          Size="232,41.6"
-          Id="Package\18_load_silver_geolocation\dat_convert_geolocation_records"
-          TopLeft="273.999995917082,120.666664868593" />
+          Size="254.4,41.6"
+          Id="Package\18_load_silver_geolocation\data_conversion_geolocation_records"
+          TopLeft="288.499995701015,82.6666654348371" />
         <NodeLayout
           Size="207.2,41.6"
           Id="Package\18_load_silver_geolocation\ole_dest_silver_geolocation"
-          TopLeft="162.666664242744,319.999995231629" />
+          TopLeft="136.166664637625,257.999996155501" />
         <EdgeLayout
           Id="Package\18_load_silver_geolocation.Paths[valid_output]"
-          TopLeft="348.26666273276,254.933330154419">
+          TopLeft="374.033329019448,194.933331048489">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-81.9999984900157,65.0666650772096"
+              EndConnector="-134.266664381823,63.0666651070123"
               Start="0,0"
-              End="-81.9999984900157,57.5666650772096">
+              End="-134.266664381823,55.5666651070123">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,22.2761228937996" />
+                    End="0,21.4676851451247" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,22.2761228937996"
-                    Point2="0,26.2761228937996"
-                    Point3="-4,26.2761228937996" />
+                    Point1="0,21.4676851451247"
+                    Point2="0,25.4676851451247"
+                    Point3="-4,25.4676851451247" />
                   <mssgle:LineSegment
-                    End="-77.9999984900157,26.2761228937996" />
+                    End="-130.266664381823,25.4676851451247" />
                   <mssgle:CubicBezierSegment
-                    Point1="-77.9999984900157,26.2761228937996"
-                    Point2="-81.9999984900157,26.2761228937996"
-                    Point3="-81.9999984900157,30.2761228937996" />
+                    Point1="-130.266664381823,25.4676851451247"
+                    Point2="-134.266664381823,25.4676851451247"
+                    Point3="-134.266664381823,29.4676851451247" />
                   <mssgle:LineSegment
-                    End="-81.9999984900157,57.5666650772096" />
+                    End="-134.266664381823,55.5666651070123" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-69.2803898700079,31.2761228937996,56.56078125,11.609375"
+              BoundingBox="-95.4137228159115,30.4676851451247,56.56078125,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\18_load_silver_geolocation.Paths[OLE DB Source Output]"
-          TopLeft="388.233329163492,86.5999993294478">
+          TopLeft="413.883329025656,59.0999997392297">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,34.0666655391455"
+              EndConnector="0,23.5666656956074"
               Start="0,0"
-              End="0,26.5666655391455">
+              End="0,16.0666656956074">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,26.5666655391455" />
+                    End="0,16.0666656956074" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\18_load_silver_geolocation.Paths[invalid_output]"
-          TopLeft="428.533329399427,254.933330154419">
+          TopLeft="454.566662352781,194.933331048489">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="131.99999738733,62.3999984502793"
+              EndConnector="98.2666648884613,60.8999984726308"
               Start="0,0"
-              End="131.99999738733,54.8999984502793">
+              End="98.2666648884613,53.3999984726308">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,21.1992326010074" />
+                    End="0,20.5927382367184" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,21.1992326010074"
-                    Point2="0,25.1992326010074"
-                    Point3="4,25.1992326010074" />
+                    Point1="0,20.5927382367184"
+                    Point2="0,24.5927382367184"
+                    Point3="4,24.5927382367184" />
                   <mssgle:LineSegment
-                    End="127.99999738733,25.1992326010074" />
+                    End="94.2666648884613,24.5927382367184" />
                   <mssgle:CubicBezierSegment
-                    Point1="127.99999738733,25.1992326010074"
-                    Point2="131.99999738733,25.1992326010074"
-                    Point3="131.99999738733,29.1992326010074" />
+                    Point1="94.2666648884613,24.5927382367184"
+                    Point2="98.2666648884613,24.5927382367184"
+                    Point3="98.2666648884613,28.5927382367184" />
                   <mssgle:LineSegment
-                    End="131.99999738733,54.8999984502793" />
+                    End="98.2666648884613,53.3999984726308" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="34.080018224915,30.1992326010074,63.8399609375,11.609375"
+              BoundingBox="17.2133519754807,29.5927382367184,63.8399609375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\18_load_silver_geolocation.Paths[Derived Column Output]"
-          TopLeft="560.199993458391,358.933328604698">
+          TopLeft="553.399993875623,297.433329521119">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,36.3999988377095"
+              EndConnector="0,34.3999988675122"
               Start="0,0"
-              End="0,28.8999988377095">
+              End="0,26.8999988675122">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,28.8999988377095" />
+                    End="0,26.8999988675122" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\18_load_silver_geolocation.Paths[Data Conversion Output]"
-          TopLeft="389.199995991588,162.266664868593">
+          TopLeft="414.999995693565,124.266665434837">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,51.0666652858257"
+              EndConnector="0,29.0666656136516"
               Start="0,0"
-              End="0,43.5666652858257">
+              End="0,21.5666656136516">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,43.5666652858257" />
+                    End="0,21.5666656136516" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\18_load_silver_geolocation\ole_src_clean_geolocation">
+    design-time-name="Package\18_load_silver_geolocation\ole_src_geolocation_prepared_view">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -14420,7 +14414,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\18_load_silver_geolocation\ole_dest_error_geolocation">
+    design-time-name="Package\18_load_silver_geolocation\ole_dest_etl_error_rows">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
