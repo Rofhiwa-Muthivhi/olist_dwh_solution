@@ -312,3 +312,47 @@ The SQL view handles initial product preparation by correcting misspelled column
 SSIS performs additional product identifier conversion, separates valid from invalid records, and manages the loading and error-routing processes.
 
 Valid records proceed to the Silver products table, while invalid records are routed to etl.error_rows instead of being silently discarded.
+
+
+## 8. Geolocation Transformation
+
+### Hybrid Transformation Approach
+
+The geolocation dataset uses a hybrid approach combining SQL prepared views and SSIS Data Flow transformations. The prepared view handles geographical aggregation and standardization, while SSIS performs additional data type conversion, validation, error routing, and loading.
+
+### 1. SQL Prepared View
+
+**View:** [silver].[vw_geolocation_prepared]  
+**Source:** [olist_dwh].[bronze].[geolocation]
+
+The prepared view performs the following operations:
+
+- Groups geographical records by ZIP code prefix, producing one record per prefix.
+- Calculates average latitude and longitude and converts them to DECIMAL(12,8).
+- Identifies the most frequently occurring city and state for each ZIP prefix.
+- Trims unnecessary spaces from city values and converts state values to uppercase.
+- Uses alphabetical ordering to resolve ties when cities or states have equal occurrence frequencies.
+- Retains the latest dwh_load_ts for data lineage.
+
+### 2. SSIS Data Flow
+
+**Data Flow Task:** 18_load_silver_geolocation
+
+The Data Flow reads from [silver].[vw_geolocation_prepared] and performs the following operations:
+
+| Component | Responsibility |
+|---|---|
+| ole_src_geolocation_prepared_view | Reads aggregated geographical records from the prepared SQL view in olist_dwh. |
+| data_conversion_geolocation_records | Converts geographical data columns to the required data types. |
+| conditional_split_geolocation_validity | Separates valid geographical records from invalid records. |
+| ole_dest_silver_geolocation | Loads valid geographical records into the Silver geolocation table. |
+| derived_column_geolocation_error_metadata | Adds error-related metadata to invalid records before logging. |
+| ole_dest_etl_error_rows | Routes invalid geographical records to the shared ETL error destination. |
+
+### 3. How the Hybrid Approach Works
+
+The SQL view handles the main geographical preparation by aggregating latitude and longitude, reducing multiple records to one per ZIP prefix, and identifying the most frequently occurring city and state.
+
+SSIS performs additional data type conversion, separates valid from invalid records, and manages the loading and error-routing processes.
+
+Valid records proceed to the Silver geolocation table, while invalid records are routed to etl.error_rows instead of being silently discarded.
