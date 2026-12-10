@@ -79,3 +79,116 @@ I created SQL validation scripts to verify the Bronze ingestion process. The che
 - **ETL logging:** Confirming that the nine dataset loads have corresponding log entries under the same Batch ID.
 
 These checks help establish that the source data has been loaded into the correct destination tables and can be traced through the ingestion process.
+
+
+
+# Silver Data Lineage
+
+## 1. Purpose
+
+I created this document to show how data moves from the Bronze layer into the Silver layer of the Olist Data Warehouse.
+
+The Silver layer receives data from the Bronze tables, processes it through SQL preparation views and SSIS Data Flow Tasks, and loads the resulting records into the corresponding Silver tables.
+
+This document focuses on the movement of data and its destinations within the warehouse.
+
+## 2. Source-to-Destination Mapping
+
+Each Bronze table has a corresponding SQL preparation view and Silver destination table.
+
+| Bronze Source | SQL Preparation View | Silver Destination |
+|---|---|---|
+| olist_dwh.bronze.customers | silver.vw_customers_prepared | olist_dwh.silver.customers |
+| olist_dwh.bronze.sellers | silver.vw_sellers_prepared | olist_dwh.silver.sellers |
+| olist_dwh.bronze.orders | silver.vw_orders_prepared | olist_dwh.silver.orders |
+| olist_dwh.bronze.order_items | silver.vw_order_items_prepared | olist_dwh.silver.order_items |
+| olist_dwh.bronze.order_payments | silver.vw_order_payments_prepared | olist_dwh.silver.order_payments |
+| olist_dwh.bronze.order_reviews | silver.vw_order_reviews_prepared | olist_dwh.silver.order_reviews |
+| olist_dwh.bronze.products | silver.vw_products_prepared | olist_dwh.silver.products |
+| olist_dwh.bronze.geolocation | silver.vw_geolocation_prepared | olist_dwh.silver.geolocation |
+| olist_dwh.bronze.product_category_name_translation | `silver.vw_product_category_name_translation_prepared | olist_dwh.silver.product_category_name_translation |
+
+## 3. Data Movement and Processing Flow
+
+The Silver data movement is managed through the 02_silver_transform.dtsx SSIS package, which is executed by the Master Package.
+
+The process follows this sequence:
+
+1. The Silver package prepares the SQL views using Execute SQL Tasks.
+2. OLE DB Sources retrieve records from the prepared views.
+3. The records pass through their respective SSIS Data Flow Tasks.
+4. Valid records are directed to their corresponding Silver destination tables.
+5. Invalid records are directed to the shared etl.error_rows destination.
+
+Each dataset has its own preparation and loading tasks, allowing the individual data flows to be managed and maintained independently.
+
+## 4. Silver Data Lineage Diagram
+
+```mermaid
+flowchart TB
+
+    subgraph BRONZE["BRONZE LAYER | olist_dwh"]
+        B1["bronze.customers"]
+        B2["bronze.sellers"]
+        B3["bronze.orders"]
+        B4["bronze.order_items"]
+        B5["bronze.order_payments"]
+        B6["bronze.order_reviews"]
+        B7["bronze.products"]
+        B8["bronze.geolocation"]
+        B9["bronze.product_category_name_translation"]
+    end
+
+    subgraph PROCESS["SILVER PROCESSING | 02_silver_transform.dtsx"]
+        V["SQL Preparation Views"]
+        D["SSIS Data Flow Tasks"]
+    end
+
+    subgraph SILVER["SILVER LAYER | olist_dwh"]
+        S1["silver.customers"]
+        S2["silver.sellers"]
+        S3["silver.orders"]
+        S4["silver.order_items"]
+        S5["silver.order_payments"]
+        S6["silver.order_reviews"]
+        S7["silver.products"]
+        S8["silver.geolocation"]
+        S9["silver.product_category_name_translation"]
+    end
+
+    E["etl.error_rows<br/>Invalid Records"]
+
+    B1 --> V
+    B2 --> V
+    B3 --> V
+    B4 --> V
+    B5 --> V
+    B6 --> V
+    B7 --> V
+    B8 --> V
+    B9 --> V
+
+    V --> D
+
+    D --> S1
+    D --> S2
+    D --> S3
+    D --> S4
+    D --> S5
+    D --> S6
+    D --> S7
+    D --> S8
+    D --> S9
+
+    D --> E
+
+    classDef bronze fill:#B18459,stroke:#805B38,color:#FFFFFF,stroke-width:2px;
+    classDef process fill:#858D95,stroke:#59656E,color:#FFFFFF,stroke-width:2px;
+    classDef silver fill:#7D8993,stroke:#59656E,color:#FFFFFF,stroke-width:2px;
+    classDef error fill:#8B4545,stroke:#663333,color:#FFFFFF,stroke-width:2px;
+
+    class B1,B2,B3,B4,B5,B6,B7,B8,B9 bronze;
+    class V,D process;
+    class S1,S2,S3,S4,S5,S6,S7,S8,S9 silver;
+    class E error;
+```
