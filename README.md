@@ -4,23 +4,21 @@
 
 ## 📌 1. Project Overview
 
-In this project, I take on the role of a Data Engineer at Olist, a Brazilian e-commerce marketplace. My assignment is to design and build an end-to-end data warehouse that brings the company's e-commerce data together into one centralised environment.
+In this project, I take on the role of a Data Engineer at Olist, a Brazilian e-commerce marketplace. My assignment is to design and build an end-to-end data warehouse that brings the company's e-commerce data together in one centralized environment.
 
-The project uses nine raw CSV datasets covering different areas of the business, including customers, sellers, products, orders, payments, order items, customer reviews, geographical locations and product category translations.
+Using SQL Server and SQL Server Integration Services (SSIS), I build an ETL pipeline based on the Medallion Architecture (Bronze → Silver → Gold). The process involves loading raw data into SQL Server, cleaning and transforming it, and preparing it for analysis through a Star Schema.
 
-Using SQL Server and SQL Server Integration Services (SSIS), I build an ETL pipeline based on the Medallion Architecture (Bronze → Silver → Gold). The process involves loading the raw datasets into SQL Server, cleaning and transforming the data, and preparing it for analytical purposes through a Star Schema.
-
-The overall goal is to develop a reliable data warehouse that brings together information from different areas of the business, improves data quality and makes it easier to analyse business performance and generate meaningful insights.
+The overall goal is to develop a reliable data warehouse that brings together information from different areas of the business, improves data quality, and makes it easier to analyze business performance and generate meaningful insights.
 
 ## 🏢 2. Business Context
 
-Olist is a Brazilian online marketplace that connects small businesses with customers. Sellers list their products on the platform, customers place orders, and sellers fulfil those orders through delivery partners.
+Olist is a Brazilian online marketplace that connects small businesses with customers. Sellers list their products on the platform, customers place orders, and sellers fulfill those orders through delivery partners.
 
-This business model is easy to relate to in South Africa. Platforms such as Takealot operate in a similar e-commerce environment where customers place orders, businesses fulfil them, deliveries take place and customers share feedback about their experiences.
+This business model is easy to relate to in South Africa. Platforms such as Takealot operate in a similar e-commerce environment where customers place orders, businesses fulfill them, deliveries take place, and customers share feedback about their experiences.
 
-Every transaction within this marketplace generates valuable information about customers, sellers, products, orders, payments, deliveries and customer satisfaction.
+Every transaction within this marketplace generates valuable information about customers, sellers, products, orders, payments, deliveries, and customer satisfaction.
 
-This information is important because it helps the business understand how different areas of its operations are performing. For example, management needs to understand which products generate the most revenue, how sellers are performing, whether orders are being delivered on time and how customers feel about their shopping experiences.
+This information is important because it helps the business understand how different areas of its operations are performing. For example, management needs to understand which products generate the most revenue, how sellers are performing, whether orders are being delivered on time, and how customers feel about their shopping experiences.
 
 Bringing these different sources of information together creates an opportunity to gain a better understanding of the business as a whole and support informed decision-making.
 
@@ -28,31 +26,145 @@ Bringing these different sources of information together creates an opportunity 
 
 Olist generates a large amount of transactional data through its e-commerce operations between 2016 and 2018. However, turning this information into meaningful business insights presents several challenges.
 
-The information is spread across nine different datasets, with each dataset representing a particular area of the business. Analysing these datasets independently makes it difficult to get a complete picture of what is happening across the marketplace.
+The information is spread across nine different datasets, with each dataset representing a particular area of the business. Analyzing these datasets independently makes it difficult to get a complete picture of what is happening across the marketplace.
 
-There are also data quality challenges, including inconsistent formats, duplicate records and differences in how information is stored. These issues make it difficult to bring the data together and use it confidently for reporting and analysis.
+There are also data quality challenges, including inconsistent formats, duplicate records, and differences in how information is stored. These issues make it difficult to bring the data together and use it confidently for reporting and analysis.
 
 As a result, management faces challenges in understanding important areas of business performance, such as:
 
 - Revenue and overall sales performance.
-- Customer purchasing behaviour and repeat purchases.
+- Customer purchasing behavior and repeat purchases.
 - Product and seller performance.
 - Payment trends and customer payment preferences.
 - Delivery performance and late deliveries.
 - Customer satisfaction and product reviews.
 
-The challenge, therefore, is to bring these different datasets together, address the data quality issues and develop a centralised data warehouse that provides reliable information for business analysis and reporting.
+The challenge, therefore, is to bring these different datasets together, address the data quality issues, and develop a centralized data warehouse that provides reliable information for business analysis and reporting.
 
-## 🏗️ 4. Solution Architecture
 
-My solution uses a central Master Package to manage and control the execution of the entire Olist Data Warehouse ETL process.
+## 📂 4. Dataset
 
-The solution follows the Medallion Architecture, with Bronze, Silver and Gold schemas organised within a single SQL Server database called olist_dwh. An additional etl schema is used to manage the ETL auditing and logging activities.
+This project uses the **Brazilian E-Commerce Public Dataset by Olist**, a real-world, anonymized dataset containing approximately 100,000 orders recorded between 2016 and 2018.
 
-The Master Package is responsible for preparing the database environment, creating the required schemas, setting up the central audit tables and generating a batch ID to track each ETL execution.
+The dataset provides the source information used to build the data warehouse and consists of nine CSV files representing different aspects of Olist's e-commerce operations.
 
-Once the initialisation process is completed, the Master Package executes the individual SSIS packages in sequence: Bronze, Silver, Gold Dimensions and finally Gold Facts.
+### 4.1 Dataset Source
 
-Each layer has its own package and responsibilities. This allows me to execute and test individual stages independently while still having the ability to run the entire ETL process from one central point.
+The original datasets were obtained from Kaggle and serve as the source data for the ETL pipeline.
 
-The overall architecture provides a structured approach to data ingestion, transformation, auditing and analytical data preparation, with all three data layers operating within the same database environment.
+**Dataset:** Brazilian E-Commerce Public Dataset by Olist  
+**Platform:** Kaggle
+
+### 4.2 Source Datasets
+
+The following table provides an overview of the nine source datasets, their contents, and their respective grains.
+
+| # | Source Dataset | Description | Source Grain |
+|---|---|---|---|
+| 1 | olist_customers_dataset.csv | Customer information and geographical details. | One row per customer_id (per order). |
+| 2 | olist_orders_dataset.csv | Order information, status, and timestamps. | One row per order. |
+| 3 | olist_order_items_dataset.csv | Products purchased within each order, including price and freight information. | One row per order item. |
+| 4 | olist_order_payments_dataset.csv | Payment methods, payment values, and installments. | One row per payment. |
+| 5 | olist_order_reviews_dataset.csv | Customer review scores and comments. | One row per review. |
+| 6 | olist_products_dataset.csv | Product attributes and category information. | One row per product. |
+| 7 | olist_sellers_dataset.csv | Seller information and geographical details. | One row per seller. |
+| 8 | olist_geolocation_dataset.csv | Geographical coordinates associated with ZIP code prefixes. | Multiple rows per ZIP code prefix. |
+| 9 | product_category_name_translation.csv | Translations of product categories from Portuguese to English. | One row per category. |
+
+### 4.3 Source Data Considerations
+
+During the initial review of the source datasets, I identified several characteristics that needed to be considered when designing and implementing the data warehouse.
+
+- **Customer identification:** The customer_id identifies a customer record associated with an order, while customer_unique_id identifies the actual customer across multiple orders.
+- **Geolocation records:** Multiple geographical records exist for the same ZIP code prefix, requiring aggregation to obtain one representative record per prefix.
+- **Order items and payments:** An order can contain multiple items and multiple payment records. These are handled as separate facts in the Gold layer to avoid double-counting.
+- **Duplicate reviews:** The source contains duplicate review_id values, requiring deduplication.
+- **Product categories:** Some products have missing category information, while two categories are missing from the original English translation file.
+
+These characteristics influence the data preparation, transformation, and modelling decisions implemented throughout the Bronze, Silver, and Gold layers.
+
+
+
+## 🧰 5. Technology Stack
+
+<div align="center">
+  <h3>Technologies & Tools</h3>
+
+  <img src="https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="SQL Server"/>
+  <img src="https://img.shields.io/badge/SSMS-4479A1?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="SSMS"/>
+  <img src="https://img.shields.io/badge/Visual_Studio-5C2D91?style=for-the-badge&logo=visualstudio&logoColor=white" alt="Visual Studio"/>
+  <img src="https://img.shields.io/badge/SSIS-0078D4?style=for-the-badge&logo=microsoft&logoColor=white" alt="SSIS"/>
+  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"/>
+  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
+  <img src="https://img.shields.io/badge/draw.io-F08705?style=for-the-badge&logo=diagramsdotnet&logoColor=white" alt="draw.io"/>
+  <img src="https://img.shields.io/badge/Mermaid-FF3670?style=for-the-badge&logo=mermaid&logoColor=white" alt="Mermaid"/>
+</div>
+
+The project was developed using a combination of database management, ETL development, version control, and documentation tools. Each technology played a specific role in building and documenting the data warehouse solution.
+
+| Technology                             | Purpose                                                                                               |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Microsoft SQL Server                   | Database engine used to store and manage the Bronze, Silver, Gold, and ETL schemas.                   |
+| SQL Server Management Studio (SSMS)    | Used to write and execute T-SQL scripts, manage database objects, and perform data validation.        |
+| Visual Studio 2022                     | Development environment used to build and manage the SSIS solution.                                   |
+| SQL Server Integration Services (SSIS) | Used to develop ETL packages, implement data flows and transformations, and orchestrate the pipeline. |
+| Git                                    | Used for version control and tracking changes throughout the project.                                 |
+| GitHub                                 | Used to host the project repository and maintain project documentation.                               |
+| draw\.io                               | Used to create architecture, Star Schema, and SSIS workflow diagrams.                                 |
+| Mermaid                                | Used to create diagrams directly within the README.                                                   |
+
+
+
+## 🏗️ 6. Solution Architecture
+
+My solution follows the Medallion Architecture, using three data layers: Bronze, Silver, and Gold. These layers are organized within a single SQL Server database called `olist_dwh`, with an additional `etl` schema supporting pipeline auditing and monitoring.
+
+The architecture provides a structured approach to moving data from its original source through successive stages of preparation and transformation until it is ready for business analysis.
+
+### 6.1 Data Architecture
+
+The data warehouse consists of three main layers:
+
+- **Bronze:** Stores the nine source datasets in their original form, with additional warehouse metadata.
+- **Silver:** Contains cleansed, standardized, and validated data prepared for analytical modelling.
+- **Gold:** Contains the business-ready Star Schema, consisting of dimension and fact tables.
+
+A central SSIS Master Package coordinates the execution of the ETL process across these layers, while the `etl` schema provides centralized auditing and logging.
+
+### 6.2 Architecture Diagram
+
+The following diagram illustrates how data moves from the original CSV files through the three warehouse layers to the analytical environment.
+
+<div align="center">
+  <img src="docs/architecture.png" alt="Olist Data Warehouse Solution Architecture" width="100%">
+</div>
+
+<details>
+<summary>🏗️ View Mermaid Architecture Diagram</summary>
+
+```mermaid
+flowchart LR
+
+    A["9 Source CSV Files"]
+    B["BRONZE<br/>Raw Data"]
+    C["SILVER<br/>Cleansed Data"]
+    D["GOLD<br/>Dimensions & Facts"]
+    E["Business Analysis<br/>and Reporting"]
+
+    A --> B --> C --> D --> E
+
+    F["00_master.dtsx<br/>ETL Orchestration"]
+    G["ETL Auditing & Control<br/>batch_log | load_log | error_rows"]
+
+    F -.-> B
+    F -.-> C
+    F -.-> D
+    F -.-> G
+
+    style B fill:#CD7F32,color:#fff
+    style C fill:#C0C0C0,color:#000
+    style D fill:#FFD700,color:#000
+    style G fill:#6B7280,color:#fff
+```
+
+</details>
