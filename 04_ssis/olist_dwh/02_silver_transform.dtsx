@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="218"
-  DTS:VersionGUID="{38DDB33F-69CD-40C7-AB96-E8583E8CA4DC}">
+  DTS:VersionBuild="221"
+  DTS:VersionGUID="{23E1A322-E15C-4B7B-825C-D385861A7F4F}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -6857,7 +6857,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{310CC007-85DA-4340-BD2B-8E52234DCCD9}"
-          SQLTask:SqlStatementSource="-- i am creating a preparation view for order payments before loading into the silver layer&#xA;CREATE OR ALTER VIEW silver.vw_order_payments_prepared&#xA;AS&#xA;SELECT&#xA;    order_id,&#xA;&#xA;    -- i am converting payment_sequential and payment_installments to INT&#xA;    CAST(payment_sequential AS INT) AS payment_sequential,&#xA;&#xA;    -- i am standardising payment_type by replacing not_defined with Unknown&#xA;    CASE&#xA;        WHEN LOWER(LTRIM(RTRIM(payment_type))) = 'not_defined'&#xA;        THEN 'Unknown'&#xA;        ELSE LTRIM(RTRIM(payment_type))&#xA;    END AS payment_type,&#xA;&#xA;    CAST(payment_installments AS INT) AS payment_installments,&#xA;&#xA;    -- i am converting payment_value to DECIMAL(10,2)&#xA;    CAST(payment_value AS DECIMAL(10,2)) AS payment_value,&#xA;&#xA;    -- i am preserving ETL metadata for data lineage and auditing&#xA;    dwh_load_ts,&#xA;    dwh_source_file,&#xA;    dwh_batch_id&#xA;&#xA;-- i am retrieving the original records without modifying the bronze layer&#xA;FROM olist_stg.bronze.order_payments;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="-- i am creating a preparation view for order payments before loading into the silver layer&#xA;CREATE OR ALTER VIEW silver.vw_order_payments_prepared&#xA;AS&#xA;SELECT&#xA;    order_id,&#xA;&#xA;    -- i am converting payment_sequential and payment_installments to INT&#xA;    CAST(payment_sequential AS INT) AS payment_sequential,&#xA;&#xA;    -- i am standardising payment_type by replacing not_defined with Unknown&#xA;    CASE&#xA;        WHEN LOWER(LTRIM(RTRIM(payment_type))) = 'not_defined'&#xA;        THEN 'Unknown'&#xA;        ELSE LTRIM(RTRIM(payment_type))&#xA;    END AS payment_type,&#xA;&#xA;    CAST(payment_installments AS INT) AS payment_installments,&#xA;&#xA;    -- i am converting payment_value to DECIMAL(10,2)&#xA;    CAST(payment_value AS DECIMAL(10,2)) AS payment_value,&#xA;&#xA;    -- i am preserving ETL metadata for data lineage and auditing&#xA;    dwh_load_ts,&#xA;    dwh_source_file,&#xA;    dwh_batch_id&#xA;&#xA;-- i am retrieving the original records without modifying the bronze layer&#xA;FROM olist_dwh.bronze.order_payments;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -6876,67 +6876,67 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
           version="1">
           <components>
             <component
-              refId="Package\12_load_silver_order_payments\conditional_split_order_payments_records"
+              refId="Package\12_load_silver_order_payments\conditional_split_payments_validity"
               componentClassID="Microsoft.ConditionalSplit"
               contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
-              name="conditional_split_order_payments_records"
+              name="conditional_split_payments_validity"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Inputs[Conditional Split Input]"
+                  refId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Inputs[Conditional Split Input]"
                   description="Input to the Conditional Split Transformation"
                   name="Conditional Split Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Inputs[Conditional Split Input].Columns[order_id]"
+                      refId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Inputs[Conditional Split Input].Columns[order_id]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="order_id"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[order_id]" />
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[order_id]" />
                     <inputColumn
-                      refId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Inputs[Conditional Split Input].Columns[payment_sequential]"
+                      refId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Inputs[Conditional Split Input].Columns[payment_sequential]"
                       cachedDataType="i4"
                       cachedName="payment_sequential"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_sequential]" />
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_sequential]" />
                     <inputColumn
-                      refId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Inputs[Conditional Split Input].Columns[payment_type]"
+                      refId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Inputs[Conditional Split Input].Columns[payment_type]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="payment_type"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_type]" />
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_type]" />
                     <inputColumn
-                      refId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Inputs[Conditional Split Input].Columns[payment_installments]"
+                      refId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Inputs[Conditional Split Input].Columns[payment_installments]"
                       cachedDataType="i4"
                       cachedName="payment_installments"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_installments]" />
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_installments]" />
                     <inputColumn
-                      refId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Inputs[Conditional Split Input].Columns[payment_value]"
+                      refId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Inputs[Conditional Split Input].Columns[payment_value]"
                       cachedDataType="numeric"
                       cachedName="payment_value"
                       cachedPrecision="10"
                       cachedScale="2"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_value]" />
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_value]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Outputs[invalid_output]"
+                  refId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Outputs[invalid_output]"
                   description="Output 1 of the Conditional Split Transformation"
                   errorOrTruncationOperation="Computation"
                   errorRowDisposition="FailComponent"
                   exclusionGroup="1"
                   name="invalid_output"
-                  synchronousInputId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Inputs[Conditional Split Input]"
+                  synchronousInputId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Inputs[Conditional Split Input]"
                   truncationRowDisposition="FailComponent">
                   <properties>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
-                      name="Expression">[ISNULL](#{Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[order_id]}) || [LEN]([TRIM](#{Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[order_id]})) == 0 || [ISNULL](#{Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_sequential]}) || [ISNULL](#{Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_type]}) || [ISNULL](#{Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_installments]}) || [ISNULL](#{Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_value]})</property>
+                      name="Expression">[ISNULL](#{Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[order_id]}) || [LEN]([TRIM](#{Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[order_id]})) == 0 || [ISNULL](#{Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_sequential]}) || [ISNULL](#{Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_type]}) || [ISNULL](#{Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_installments]}) || [ISNULL](#{Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_value]})</property>
                     <property
                       containsID="true"
                       dataType="System.String"
@@ -6951,11 +6951,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Outputs[valid_output]"
+                  refId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Outputs[valid_output]"
                   description="Default Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   name="valid_output"
-                  synchronousInputId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Inputs[Conditional Split Input]">
                   <properties>
                     <property
                       dataType="System.Boolean"
@@ -6964,23 +6964,23 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Outputs[Conditional Split Error Output]"
+                  refId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Outputs[Conditional Split Error Output]"
                   description="Error Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Conditional Split Error Output"
-                  synchronousInputId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Inputs[Conditional Split Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      refId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      lineageId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      refId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -6989,42 +6989,42 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </outputs>
             </component>
             <component
-              refId="Package\12_load_silver_order_payments\data_convert_payments_identifiers"
+              refId="Package\12_load_silver_order_payments\data_conversion_payments_identifiers"
               componentClassID="Microsoft.DataConvert"
               contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Data Conversion"
-              name="data_convert_payments_identifiers"
+              name="data_conversion_payments_identifiers"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\12_load_silver_order_payments\data_convert_payments_identifiers.Inputs[Data Conversion Input]"
+                  refId="Package\12_load_silver_order_payments\data_conversion_payments_identifiers.Inputs[Data Conversion Input]"
                   name="Data Conversion Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\12_load_silver_order_payments\data_convert_payments_identifiers.Inputs[Data Conversion Input].Columns[order_id]"
+                      refId="Package\12_load_silver_order_payments\data_conversion_payments_identifiers.Inputs[Data Conversion Input].Columns[order_id]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="order_id"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[order_id]" />
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[order_id]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\12_load_silver_order_payments\data_convert_payments_identifiers.Outputs[Data Conversion Output]"
+                  refId="Package\12_load_silver_order_payments\data_conversion_payments_identifiers.Outputs[Data Conversion Output]"
                   exclusionGroup="1"
                   name="Data Conversion Output"
-                  synchronousInputId="Package\12_load_silver_order_payments\data_convert_payments_identifiers.Inputs[Data Conversion Input]">
+                  synchronousInputId="Package\12_load_silver_order_payments\data_conversion_payments_identifiers.Inputs[Data Conversion Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\data_convert_payments_identifiers.Outputs[Data Conversion Output].Columns[order_id_converted]"
+                      refId="Package\12_load_silver_order_payments\data_conversion_payments_identifiers.Outputs[Data Conversion Output].Columns[order_id_converted]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       length="50"
-                      lineageId="Package\12_load_silver_order_payments\data_convert_payments_identifiers.Outputs[Data Conversion Output].Columns[order_id_converted]"
+                      lineageId="Package\12_load_silver_order_payments\data_conversion_payments_identifiers.Outputs[Data Conversion Output].Columns[order_id_converted]"
                       name="order_id_converted"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -7032,7 +7032,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                           containsID="true"
                           dataType="System.Int32"
                           description="Specifies the input column used as the source of data for the conversion."
-                          name="SourceInputColumnLineageID">#{Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[order_id]}</property>
+                          name="SourceInputColumnLineageID">#{Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[order_id]}</property>
                         <property
                           dataType="System.Boolean"
                           description="Indicates whether the column uses the faster, locale-neutral parsing routines."
@@ -7043,22 +7043,22 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\12_load_silver_order_payments\data_convert_payments_identifiers.Outputs[Data Conversion Error Output]"
+                  refId="Package\12_load_silver_order_payments\data_conversion_payments_identifiers.Outputs[Data Conversion Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Data Conversion Error Output"
-                  synchronousInputId="Package\12_load_silver_order_payments\data_convert_payments_identifiers.Inputs[Data Conversion Input]">
+                  synchronousInputId="Package\12_load_silver_order_payments\data_conversion_payments_identifiers.Inputs[Data Conversion Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\data_convert_payments_identifiers.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      refId="Package\12_load_silver_order_payments\data_conversion_payments_identifiers.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\12_load_silver_order_payments\data_convert_payments_identifiers.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      lineageId="Package\12_load_silver_order_payments\data_conversion_payments_identifiers.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\data_convert_payments_identifiers.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      refId="Package\12_load_silver_order_payments\data_conversion_payments_identifiers.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\12_load_silver_order_payments\data_convert_payments_identifiers.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\12_load_silver_order_payments\data_conversion_payments_identifiers.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -7067,15 +7067,15 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </outputs>
             </component>
             <component
-              refId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata"
+              refId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="derive_order_payment_error_metadata"
+              name="derived_column_payment_error_metadata"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Inputs[Derived Column Input]"
+                  refId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Inputs[Derived Column Input]"
                   description="Input to the Derived Column Transformation"
                   name="Derived Column Input">
                   <externalMetadataColumns />
@@ -7083,19 +7083,19 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Output]"
+                  refId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Output]"
                   description="Default Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   name="Derived Column Output"
-                  synchronousInputId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]"
+                      refId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="24"
-                      lineageId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]"
+                      lineageId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]"
                       name="error_package_name"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -7113,12 +7113,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]"
+                      refId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="21"
-                      lineageId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]"
+                      lineageId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]"
                       name="error_source_table"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -7136,12 +7136,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]"
+                      refId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="79"
-                      lineageId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]"
+                      lineageId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]"
                       name="error_column_name"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -7159,12 +7159,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
+                      refId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="69"
-                      lineageId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
+                      lineageId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
                       name="error_description"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -7185,23 +7185,23 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Error Output]"
+                  refId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Error Output]"
                   description="Error Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Derived Column Error Output"
-                  synchronousInputId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      refId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      lineageId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      refId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -7210,11 +7210,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </outputs>
             </component>
             <component
-              refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments"
+              refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
-              name="ole_dest_error_order_payments"
+              name="ole_dest_etl_error_rows"
               usesDispositions="true"
               version="4">
               <properties>
@@ -7267,7 +7267,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </properties>
               <connections>
                 <connection
-                  refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Connections[OleDbConnection]"
+                  refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -7275,96 +7275,96 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </connections>
               <inputs>
                 <input
-                  refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input]"
+                  refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].Columns[dwh_batch_id]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[dwh_batch_id]"
                       cachedDataType="i4"
                       cachedName="dwh_batch_id"
-                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[dwh_batch_id]"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[dwh_batch_id]" />
+                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[dwh_batch_id]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_batch_id]" />
                     <inputColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].Columns[error_description]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[error_description]"
                       cachedDataType="wstr"
                       cachedLength="69"
                       cachedName="error_description"
-                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[error_description]"
-                      lineageId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Output].Columns[error_description]" />
+                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_description]"
+                      lineageId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Output].Columns[error_description]" />
                     <inputColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].Columns[error_package_name]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[error_package_name]"
                       cachedDataType="wstr"
                       cachedLength="24"
                       cachedName="error_package_name"
-                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[package_name]"
-                      lineageId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]" />
+                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[package_name]"
+                      lineageId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]" />
                     <inputColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].Columns[error_source_table]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[error_source_table]"
                       cachedDataType="wstr"
                       cachedLength="21"
                       cachedName="error_source_table"
-                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[source_table]"
-                      lineageId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]" />
+                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[source_table]"
+                      lineageId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]" />
                     <inputColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].Columns[order_id]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[order_id]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="order_id"
-                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[source_record_key]"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[order_id]" />
+                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[source_record_key]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[order_id]" />
                     <inputColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].Columns[error_column_name]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[error_column_name]"
                       cachedDataType="wstr"
                       cachedLength="79"
                       cachedName="error_column_name"
-                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[error_column]"
-                      lineageId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]" />
+                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_column]"
+                      lineageId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[error_id]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_id]"
                       dataType="i8"
                       name="error_id" />
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[package_name]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[package_name]"
                       dataType="wstr"
                       length="255"
                       name="package_name" />
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[source_table]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[source_table]"
                       dataType="wstr"
                       length="255"
                       name="source_table" />
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[source_record_key]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[source_record_key]"
                       dataType="wstr"
                       length="255"
                       name="source_record_key" />
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[error_column]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_column]"
                       dataType="wstr"
                       length="255"
                       name="error_column" />
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[error_description]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_description]"
                       dataType="wstr"
                       length="255"
                       name="error_description" />
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[rejected_record]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[rejected_record]"
                       dataType="nText"
                       name="rejected_record" />
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[dwh_batch_id]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[dwh_batch_id]"
                       dataType="wstr"
                       length="255"
                       name="dwh_batch_id" />
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[error_ts]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_ts]"
                       dataType="wstr"
                       length="27"
                       name="error_ts" />
@@ -7373,22 +7373,22 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -7473,20 +7473,20 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       cachedDataType="i4"
                       cachedName="payment_sequential"
                       externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_silver_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[payment_sequential]"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_sequential]" />
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_sequential]" />
                     <inputColumn
                       refId="Package\12_load_silver_order_payments\ole_dest_silver_order_payments.Inputs[OLE DB Destination Input].Columns[payment_type]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="payment_type"
                       externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_silver_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[payment_type]"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_type]" />
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_type]" />
                     <inputColumn
                       refId="Package\12_load_silver_order_payments\ole_dest_silver_order_payments.Inputs[OLE DB Destination Input].Columns[payment_installments]"
                       cachedDataType="i4"
                       cachedName="payment_installments"
                       externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_silver_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[payment_installments]"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_installments]" />
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_installments]" />
                     <inputColumn
                       refId="Package\12_load_silver_order_payments\ole_dest_silver_order_payments.Inputs[OLE DB Destination Input].Columns[payment_value]"
                       cachedDataType="numeric"
@@ -7494,14 +7494,14 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       cachedPrecision="10"
                       cachedScale="2"
                       externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_silver_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[payment_value]"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_value]" />
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_value]" />
                     <inputColumn
                       refId="Package\12_load_silver_order_payments\ole_dest_silver_order_payments.Inputs[OLE DB Destination Input].Columns[dwh_load_ts]"
                       cachedDataType="wstr"
                       cachedLength="27"
                       cachedName="dwh_load_ts"
                       externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_silver_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[dwh_load_ts]"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[dwh_load_ts]" />
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_load_ts]" />
                     <inputColumn
                       refId="Package\12_load_silver_order_payments\ole_dest_silver_order_payments.Inputs[OLE DB Destination Input].Columns[order_id_converted]"
                       cachedCodepage="1252"
@@ -7509,7 +7509,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       cachedLength="50"
                       cachedName="order_id_converted"
                       externalMetadataColumnId="Package\12_load_silver_order_payments\ole_dest_silver_order_payments.Inputs[OLE DB Destination Input].ExternalColumns[order_id]"
-                      lineageId="Package\12_load_silver_order_payments\data_convert_payments_identifiers.Outputs[Data Conversion Output].Columns[order_id_converted]" />
+                      lineageId="Package\12_load_silver_order_payments\data_conversion_payments_identifiers.Outputs[Data Conversion Output].Columns[order_id_converted]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -7572,11 +7572,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </outputs>
             </component>
             <component
-              refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments"
+              refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view"
               componentClassID="Microsoft.OLEDBSource"
               contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
               description="OLE DB Source"
-              name="ole_src_clean_order_payments"
+              name="ole_src_order_payments_prepared_view"
               usesDispositions="true"
               validateExternalMetadata="False"
               version="7">
@@ -7622,7 +7622,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </properties>
               <connections>
                 <connection
-                  refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Connections[OleDbConnection]"
+                  refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -7630,191 +7630,191 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </connections>
               <outputs>
                 <output
-                  refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output]"
+                  refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output]"
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[order_id]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[order_id]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].ExternalColumns[order_id]"
+                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[order_id]"
                       length="255"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[order_id]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[order_id]"
                       name="order_id"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_sequential]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_sequential]"
                       dataType="i4"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].ExternalColumns[payment_sequential]"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_sequential]"
+                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[payment_sequential]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_sequential]"
                       name="payment_sequential"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_type]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_type]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].ExternalColumns[payment_type]"
+                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[payment_type]"
                       length="255"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_type]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_type]"
                       name="payment_type"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_installments]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_installments]"
                       dataType="i4"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].ExternalColumns[payment_installments]"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_installments]"
+                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[payment_installments]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_installments]"
                       name="payment_installments"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_value]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_value]"
                       dataType="numeric"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].ExternalColumns[payment_value]"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[payment_value]"
+                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[payment_value]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[payment_value]"
                       name="payment_value"
                       precision="10"
                       scale="2"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[dwh_load_ts]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_load_ts]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].ExternalColumns[dwh_load_ts]"
+                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[dwh_load_ts]"
                       length="27"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[dwh_load_ts]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_load_ts]"
                       name="dwh_load_ts"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[dwh_source_file]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_source_file]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].ExternalColumns[dwh_source_file]"
+                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[dwh_source_file]"
                       length="260"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[dwh_source_file]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_source_file]"
                       name="dwh_source_file"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[dwh_batch_id]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_batch_id]"
                       dataType="i4"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].ExternalColumns[dwh_batch_id]"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].Columns[dwh_batch_id]"
+                      externalMetadataColumnId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[dwh_batch_id]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_batch_id]"
                       name="dwh_batch_id"
                       truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].ExternalColumns[order_id]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[order_id]"
                       dataType="wstr"
                       length="255"
                       name="order_id" />
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].ExternalColumns[payment_sequential]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[payment_sequential]"
                       dataType="i4"
                       name="payment_sequential" />
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].ExternalColumns[payment_type]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[payment_type]"
                       dataType="wstr"
                       length="255"
                       name="payment_type" />
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].ExternalColumns[payment_installments]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[payment_installments]"
                       dataType="i4"
                       name="payment_installments" />
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].ExternalColumns[payment_value]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[payment_value]"
                       dataType="numeric"
                       name="payment_value"
                       precision="10"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].ExternalColumns[dwh_load_ts]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[dwh_load_ts]"
                       dataType="wstr"
                       length="27"
                       name="dwh_load_ts" />
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].ExternalColumns[dwh_source_file]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[dwh_source_file]"
                       dataType="wstr"
                       length="260"
                       name="dwh_source_file" />
                     <externalMetadataColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output].ExternalColumns[dwh_batch_id]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[dwh_batch_id]"
                       dataType="i4"
                       name="dwh_batch_id" />
                   </externalMetadataColumns>
                 </output>
                 <output
-                  refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output]"
+                  refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output]"
                   isErrorOut="true"
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[order_id]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[order_id]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[order_id]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[order_id]"
                       name="order_id" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[payment_sequential]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[payment_sequential]"
                       dataType="i4"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[payment_sequential]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[payment_sequential]"
                       name="payment_sequential" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[payment_type]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[payment_type]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[payment_type]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[payment_type]"
                       name="payment_type" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[payment_installments]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[payment_installments]"
                       dataType="i4"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[payment_installments]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[payment_installments]"
                       name="payment_installments" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[payment_value]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[payment_value]"
                       dataType="numeric"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[payment_value]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[payment_value]"
                       name="payment_value"
                       precision="10"
                       scale="2" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[dwh_load_ts]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[dwh_load_ts]"
                       dataType="wstr"
                       length="27"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[dwh_load_ts]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[dwh_load_ts]"
                       name="dwh_load_ts" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[dwh_source_file]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[dwh_source_file]"
                       dataType="wstr"
                       length="260"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[dwh_source_file]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[dwh_source_file]"
                       name="dwh_source_file" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[dwh_batch_id]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[dwh_batch_id]"
                       dataType="i4"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[dwh_batch_id]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[dwh_batch_id]"
                       name="dwh_batch_id" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      refId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -7826,29 +7826,29 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
           <paths>
             <path
               refId="Package\12_load_silver_order_payments.Paths[Data Conversion Output]"
-              endId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Inputs[Conditional Split Input]"
+              endId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Inputs[Conditional Split Input]"
               name="Data Conversion Output"
-              startId="Package\12_load_silver_order_payments\data_convert_payments_identifiers.Outputs[Data Conversion Output]" />
+              startId="Package\12_load_silver_order_payments\data_conversion_payments_identifiers.Outputs[Data Conversion Output]" />
             <path
               refId="Package\12_load_silver_order_payments.Paths[Derived Column Output]"
-              endId="Package\12_load_silver_order_payments\ole_dest_error_order_payments.Inputs[OLE DB Destination Input]"
+              endId="Package\12_load_silver_order_payments\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input]"
               name="Derived Column Output"
-              startId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Outputs[Derived Column Output]" />
+              startId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Outputs[Derived Column Output]" />
             <path
               refId="Package\12_load_silver_order_payments.Paths[invalid_output]"
-              endId="Package\12_load_silver_order_payments\derive_order_payment_error_metadata.Inputs[Derived Column Input]"
+              endId="Package\12_load_silver_order_payments\derived_column_payment_error_metadata.Inputs[Derived Column Input]"
               name="invalid_output"
-              startId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Outputs[invalid_output]" />
+              startId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Outputs[invalid_output]" />
             <path
               refId="Package\12_load_silver_order_payments.Paths[OLE DB Source Output]"
-              endId="Package\12_load_silver_order_payments\data_convert_payments_identifiers.Inputs[Data Conversion Input]"
+              endId="Package\12_load_silver_order_payments\data_conversion_payments_identifiers.Inputs[Data Conversion Input]"
               name="OLE DB Source Output"
-              startId="Package\12_load_silver_order_payments\ole_src_clean_order_payments.Outputs[OLE DB Source Output]" />
+              startId="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view.Outputs[OLE DB Source Output]" />
             <path
               refId="Package\12_load_silver_order_payments.Paths[valid_output]"
               endId="Package\12_load_silver_order_payments\ole_dest_silver_order_payments.Inputs[OLE DB Destination Input]"
               name="valid_output"
-              startId="Package\12_load_silver_order_payments\conditional_split_order_payments_records.Outputs[valid_output]" />
+              startId="Package\12_load_silver_order_payments\conditional_split_payments_validity.Outputs[valid_output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -13597,178 +13597,184 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="253.6,41.6"
-          Id="Package\12_load_silver_order_payments\ole_dest_error_order_payments"
-          TopLeft="446.153821777076,410.666663810942" />
+          Size="266.4,41.6"
+          Id="Package\12_load_silver_order_payments\ole_dest_etl_error_rows"
+          TopLeft="449.153821732372,374.666664347384" />
         <NodeLayout
-          Size="259.2,41.6"
-          Id="Package\12_load_silver_order_payments\derive_order_payment_error_metadata"
+          Size="274.4,41.6"
+          Id="Package\12_load_silver_order_payments\derived_column_payment_error_metadata"
           TopLeft="444.230744959071,315.333331140545" />
         <NodeLayout
           Size="228.8,41.6"
           Id="Package\12_load_silver_order_payments\ole_dest_silver_order_payments"
           TopLeft="102.051276475446,317.133331128028" />
         <NodeLayout
-          Size="223.2,48.8"
-          Id="Package\12_load_silver_order_payments\ole_src_clean_order_payments"
-          TopLeft="222.564090403737,46.7999996745586" />
+          Size="276,41.6"
+          Id="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view"
+          TopLeft="213.064090545298,46.7999996745586" />
         <NodeLayout
-          Size="273.6,41.6"
-          Id="Package\12_load_silver_order_payments\conditional_split_order_payments_records"
-          TopLeft="201.282040284485,210.666665201717" />
+          Size="282.4,41.6"
+          Id="Package\12_load_silver_order_payments\conditional_split_payments_validity"
+          TopLeft="208.782040172726,210.666665201717" />
         <NodeLayout
-          Size="240,41.6"
-          Id="Package\12_load_silver_order_payments\data_convert_payments_identifiers"
-          TopLeft="217.948706040525,129.999999095996" />
+          Size="275.2,41.6"
+          Id="Package\12_load_silver_order_payments\data_conversion_payments_identifiers"
+          TopLeft="211.948706129932,129.999999095996" />
         <EdgeLayout
           Id="Package\12_load_silver_order_payments.Paths[valid_output]"
-          TopLeft="293.815373617818,252.266665201717">
+          TopLeft="304.248706839393,252.266665201717">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-77.3640971423721,64.8666659263111"
+              EndConnector="-87.7974303639469,64.866665926311"
               Start="0,0"
-              End="-77.3640971423721,57.3666659263111">
+              End="-87.7974303639469,57.366665926311">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,22.1729454377092" />
+                    End="0,22.1659339736556" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,22.1729454377092"
-                    Point2="0,26.1729454377092"
-                    Point3="-4,26.1729454377092" />
+                    Point1="0,22.1659339736556"
+                    Point2="0,26.1659339736556"
+                    Point3="-4,26.1659339736556" />
                   <mssgle:LineSegment
-                    End="-73.3640971423721,26.1729454377092" />
+                    End="-83.7974303639469,26.1659339736556" />
                   <mssgle:CubicBezierSegment
-                    Point1="-73.3640971423721,26.1729454377092"
-                    Point2="-77.3640971423721,26.1729454377092"
-                    Point3="-77.3640971423721,30.1729454377092" />
+                    Point1="-83.7974303639469,26.1659339736556"
+                    Point2="-87.7974303639469,26.1659339736556"
+                    Point3="-87.7974303639469,30.1659339736556" />
                   <mssgle:LineSegment
-                    End="-77.3640971423721,57.3666659263111" />
+                    End="-87.7974303639469,57.366665926311" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-66.962439196186,31.1729454377092,56.56078125,11.609375"
+              BoundingBox="-72.1791058069734,31.1659339736556,56.56078125,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\12_load_silver_order_payments.Paths[OLE DB Source Output]"
-          TopLeft="336.056398222131,95.5999996745586">
+          TopLeft="350.306398337615,88.3999996745586">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,34.3999994214377"
+              EndConnector="0,41.5999994214374"
               Start="0,0"
-              End="0,26.8999994214377">
+              End="0,34.0999994214374">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,26.8999994214377" />
+                    End="0,34.0999994214374" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\12_load_silver_order_payments.Paths[invalid_output]"
-          TopLeft="382.348706951152,252.266665201717">
+          TopLeft="395.71537350606,252.266665201717">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="191.482038007919,63.0666659388279"
+              EndConnector="185.715371453011,63.066665938828"
               Start="0,0"
-              End="191.482038007919,55.5666659388279">
+              End="185.715371453011,55.566665938828">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,21.4466663729922" />
+                    End="0,21.4398494716624" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,21.4466663729922"
-                    Point2="0,25.4466663729922"
-                    Point3="4,25.4466663729922" />
+                    Point1="0,21.4398494716624"
+                    Point2="0,25.4398494716624"
+                    Point3="4,25.4398494716624" />
                   <mssgle:LineSegment
-                    End="187.482038007919,25.4466663729922" />
+                    End="181.715371453011,25.4398494716624" />
                   <mssgle:CubicBezierSegment
-                    Point1="187.482038007919,25.4466663729922"
-                    Point2="191.482038007919,25.4466663729922"
-                    Point3="191.482038007919,29.4466663729922" />
+                    Point1="181.715371453011,25.4398494716624"
+                    Point2="185.715371453011,25.4398494716624"
+                    Point3="185.715371453011,29.4398494716624" />
                   <mssgle:LineSegment
-                    End="191.482038007919,55.5666659388279" />
+                    End="185.715371453011,55.566665938828" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="63.8210385352097,30.4466663729922,63.8399609375,11.609375"
+              BoundingBox="60.9377052577557,30.4398494716624,63.8399609375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\12_load_silver_order_payments.Paths[Derived Column Output]"
-          TopLeft="573.392283368074,356.933331140545">
+          TopLeft="444.230744959071,336.133331140545">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,53.7333326703972"
+              EndConnector="4.92307677330143,59.3333332068389"
               Start="0,0"
-              End="0,46.2333326703972">
+              End="-2.57692322669857,59.3333332068389">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,46.2333326703972" />
+                    End="-18.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-18.5,0"
+                    Point2="-22.5,0"
+                    Point3="-22.5,4" />
+                  <mssgle:LineSegment
+                    End="-22.5,55.3333332068389" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-22.5,55.3333332068389"
+                    Point2="-22.5,59.3333332068389"
+                    Point3="-18.5,59.3333332068389" />
+                  <mssgle:LineSegment
+                    End="-2.57692322669857,59.3333332068389" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\12_load_silver_order_payments.Paths[Data Conversion Output]"
-          TopLeft="338.015373162505,171.599999095996">
+          TopLeft="349.765373151329,171.599999095996">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,39.0666661057206"
+              EndConnector="0,39.066666105721"
               Start="0,0"
-              End="0,31.5666661057206">
+              End="0,31.566666105721">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,31.5666661057206" />
+                    End="0,31.566666105721" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\12_load_silver_order_payments\ole_dest_error_order_payments">
+    design-time-name="Package\12_load_silver_order_payments\ole_dest_etl_error_rows">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -13794,7 +13800,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\12_load_silver_order_payments\ole_src_clean_order_payments">
+    design-time-name="Package\12_load_silver_order_payments\ole_src_order_payments_prepared_view">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
