@@ -36,5 +36,5 @@ SELECT
     dwh_source_file,
     dwh_batch_id
 
-FROM [olist_stg].[bronze].[orders];
+FROM [olist_dwh].[bronze].[orders];
 GO
