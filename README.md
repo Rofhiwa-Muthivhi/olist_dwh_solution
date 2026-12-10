@@ -133,14 +133,10 @@ A central SSIS Master Package coordinates the execution of the ETL process acros
 
 ### 6.2 Architecture Diagram
 
-The following diagram illustrates how data moves from the original CSV files through the three warehouse layers to the analytical environment.
-
-<div align="center">
-  <img src="docs/architecture.png" alt="Olist Data Warehouse Solution Architecture" width="100%">
-</div>
+The following diagram illustrates the movement of data through the warehouse, from the original source files to the business-ready analytical layer.
 
 <details>
-<summary>🏗️ View Mermaid Architecture Diagram</summary>
+<summary><strong style="color:#0969DA;">🏗️ View Mermaid Architecture Diagram</strong></summary>
 
 ```mermaid
 flowchart LR
