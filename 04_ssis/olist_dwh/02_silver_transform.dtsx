@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="221"
-  DTS:VersionGUID="{23E1A322-E15C-4B7B-825C-D385861A7F4F}">
+  DTS:VersionBuild="225"
+  DTS:VersionGUID="{3A93560C-DAE8-4FF7-AAAB-9C8BC1EE2BDB}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -7868,7 +7868,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{310CC007-85DA-4340-BD2B-8E52234DCCD9}"
-          SQLTask:SqlStatementSource="&#xA;-- i am creating the preparation view for order reviews before loading into silver&#xA;CREATE OR ALTER VIEW silver.vw_order_reviews_prepared&#xA;AS&#xA;&#xA;-- i am ranking review records to retain only the latest record for each review_id&#xA;WITH ranked_reviews AS&#xA;(&#xA;    SELECT&#xA;        *,&#xA;        ROW_NUMBER() OVER&#xA;        (&#xA;            PARTITION BY review_id&#xA;            ORDER BY&#xA;                review_answer_timestamp DESC,&#xA;                order_id ASC&#xA;        ) AS row_num&#xA;    FROM olist_stg.bronze.order_reviews&#xA;)&#xA;&#xA;SELECT&#xA;    review_id,&#xA;    order_id,&#xA;&#xA;    -- i am converting review_score to TINYINT&#xA;    CAST(review_score AS TINYINT) AS review_score,&#xA;&#xA;    -- i am preserving customer comments as NVARCHAR(MAX)&#xA;    CAST(review_comment_title AS NVARCHAR(MAX)) AS review_comment_title,&#xA;    CAST(review_comment_message AS NVARCHAR(MAX)) AS review_comment_message,&#xA;&#xA;    -- i am converting review timestamps to DATETIME2&#xA;    CAST(review_creation_date AS DATETIME2) AS review_creation_date,&#xA;    CAST(review_answer_timestamp AS DATETIME2) AS review_answer_timestamp,&#xA;&#xA;    -- i am preserving ETL metadata for lineage and auditing&#xA;    dwh_load_ts,&#xA;    dwh_source_file,&#xA;    dwh_batch_id&#xA;&#xA;FROM ranked_reviews&#xA;WHERE row_num = 1;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="&#xA;-- i am creating the preparation view for order reviews before loading into silver&#xA;CREATE OR ALTER VIEW silver.vw_order_reviews_prepared&#xA;AS&#xA;&#xA;-- i am ranking review records to retain only the latest record for each review_id&#xA;WITH ranked_reviews AS&#xA;(&#xA;    SELECT&#xA;        *,&#xA;        ROW_NUMBER() OVER&#xA;        (&#xA;            PARTITION BY review_id&#xA;            ORDER BY&#xA;                review_answer_timestamp DESC,&#xA;                order_id ASC&#xA;        ) AS row_num&#xA;    FROM olist_dwh.bronze.order_reviews&#xA;)&#xA;&#xA;SELECT&#xA;    review_id,&#xA;    order_id,&#xA;&#xA;    -- i am converting review_score to TINYINT&#xA;    CAST(review_score AS TINYINT) AS review_score,&#xA;&#xA;    -- i am preserving customer comments as NVARCHAR(MAX)&#xA;    CAST(review_comment_title AS NVARCHAR(MAX)) AS review_comment_title,&#xA;    CAST(review_comment_message AS NVARCHAR(MAX)) AS review_comment_message,&#xA;&#xA;    -- i am converting review timestamps to DATETIME2&#xA;    CAST(review_creation_date AS DATETIME2) AS review_creation_date,&#xA;    CAST(review_answer_timestamp AS DATETIME2) AS review_answer_timestamp,&#xA;&#xA;    -- i am preserving ETL metadata for lineage and auditing&#xA;    dwh_load_ts,&#xA;    dwh_source_file,&#xA;    dwh_batch_id&#xA;&#xA;FROM ranked_reviews&#xA;WHERE row_num = 1;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -7887,55 +7887,55 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
           version="1">
           <components>
             <component
-              refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records"
+              refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity"
               componentClassID="Microsoft.ConditionalSplit"
               contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
-              name="conditional_split_order_reviews_records"
+              name="conditional_split_order_reviews_validity"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Inputs[Conditional Split Input]"
+                  refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Inputs[Conditional Split Input]"
                   description="Input to the Conditional Split Transformation"
                   name="Conditional Split Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Inputs[Conditional Split Input].Columns[review_id]"
+                      refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Inputs[Conditional Split Input].Columns[review_id]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="review_id"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_id]" />
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_id]" />
                     <inputColumn
-                      refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Inputs[Conditional Split Input].Columns[order_id]"
+                      refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Inputs[Conditional Split Input].Columns[order_id]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="order_id"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[order_id]" />
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[order_id]" />
                     <inputColumn
-                      refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Inputs[Conditional Split Input].Columns[review_score]"
+                      refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Inputs[Conditional Split Input].Columns[review_score]"
                       cachedDataType="ui1"
                       cachedName="review_score"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_score]" />
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_score]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Outputs[invalid_output]"
+                  refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Outputs[invalid_output]"
                   description="Output 1 of the Conditional Split Transformation"
                   errorOrTruncationOperation="Computation"
                   errorRowDisposition="FailComponent"
                   exclusionGroup="1"
                   name="invalid_output"
-                  synchronousInputId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Inputs[Conditional Split Input]"
+                  synchronousInputId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Inputs[Conditional Split Input]"
                   truncationRowDisposition="FailComponent">
                   <properties>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
-                      name="Expression">[ISNULL](#{Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_id]}) || [LEN]([TRIM](#{Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_id]})) == 0 || [ISNULL](#{Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[order_id]}) || [LEN]([TRIM](#{Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[order_id]})) == 0 || [ISNULL](#{Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_score]}) || #{Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_score]} &lt; 1 || #{Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_score]} &gt; 5</property>
+                      name="Expression">[ISNULL](#{Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_id]}) || [LEN]([TRIM](#{Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_id]})) == 0 || [ISNULL](#{Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[order_id]}) || [LEN]([TRIM](#{Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[order_id]})) == 0 || [ISNULL](#{Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_score]}) || #{Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_score]} &lt; 1 || #{Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_score]} &gt; 5</property>
                     <property
                       containsID="true"
                       dataType="System.String"
@@ -7950,11 +7950,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Outputs[valid_output]"
+                  refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Outputs[valid_output]"
                   description="Default Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   name="valid_output"
-                  synchronousInputId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Inputs[Conditional Split Input]">
                   <properties>
                     <property
                       dataType="System.Boolean"
@@ -7963,23 +7963,23 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Outputs[Conditional Split Error Output]"
+                  refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Outputs[Conditional Split Error Output]"
                   description="Error Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Conditional Split Error Output"
-                  synchronousInputId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Inputs[Conditional Split Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      lineageId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      refId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -7988,48 +7988,48 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </outputs>
             </component>
             <component
-              refId="Package\14_load_silver_order_reviews\data_convert_review_identifiers"
+              refId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers"
               componentClassID="Microsoft.DataConvert"
               contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Data Conversion"
-              name="data_convert_review_identifiers"
+              name="data_conversion_review_identifiers"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Inputs[Data Conversion Input]"
+                  refId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Inputs[Data Conversion Input]"
                   name="Data Conversion Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Inputs[Data Conversion Input].Columns[review_id]"
+                      refId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Inputs[Data Conversion Input].Columns[review_id]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="review_id"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_id]" />
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_id]" />
                     <inputColumn
-                      refId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Inputs[Data Conversion Input].Columns[order_id]"
+                      refId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Inputs[Data Conversion Input].Columns[order_id]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="order_id"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[order_id]" />
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[order_id]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Outputs[Data Conversion Output]"
+                  refId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Outputs[Data Conversion Output]"
                   exclusionGroup="1"
                   name="Data Conversion Output"
-                  synchronousInputId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Inputs[Data Conversion Input]">
+                  synchronousInputId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Inputs[Data Conversion Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Outputs[Data Conversion Output].Columns[review_id_converted]"
+                      refId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Outputs[Data Conversion Output].Columns[review_id_converted]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       length="50"
-                      lineageId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Outputs[Data Conversion Output].Columns[review_id_converted]"
+                      lineageId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Outputs[Data Conversion Output].Columns[review_id_converted]"
                       name="review_id_converted"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -8037,7 +8037,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                           containsID="true"
                           dataType="System.Int32"
                           description="Specifies the input column used as the source of data for the conversion."
-                          name="SourceInputColumnLineageID">#{Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_id]}</property>
+                          name="SourceInputColumnLineageID">#{Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_id]}</property>
                         <property
                           dataType="System.Boolean"
                           description="Indicates whether the column uses the faster, locale-neutral parsing routines."
@@ -8045,13 +8045,13 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Outputs[Data Conversion Output].Columns[order_id_converted]"
+                      refId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Outputs[Data Conversion Output].Columns[order_id_converted]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       length="50"
-                      lineageId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Outputs[Data Conversion Output].Columns[order_id_converted]"
+                      lineageId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Outputs[Data Conversion Output].Columns[order_id_converted]"
                       name="order_id_converted"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -8059,7 +8059,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                           containsID="true"
                           dataType="System.Int32"
                           description="Specifies the input column used as the source of data for the conversion."
-                          name="SourceInputColumnLineageID">#{Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[order_id]}</property>
+                          name="SourceInputColumnLineageID">#{Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[order_id]}</property>
                         <property
                           dataType="System.Boolean"
                           description="Indicates whether the column uses the faster, locale-neutral parsing routines."
@@ -8070,22 +8070,22 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Outputs[Data Conversion Error Output]"
+                  refId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Outputs[Data Conversion Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Data Conversion Error Output"
-                  synchronousInputId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Inputs[Data Conversion Input]">
+                  synchronousInputId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Inputs[Data Conversion Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      refId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      lineageId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      refId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -8094,15 +8094,15 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </outputs>
             </component>
             <component
-              refId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata"
+              refId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="derive_order_review_error_metadata"
+              name="derived_column_order_review_error_metadata"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Inputs[Derived Column Input]"
+                  refId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Inputs[Derived Column Input]"
                   description="Input to the Derived Column Transformation"
                   name="Derived Column Input">
                   <externalMetadataColumns />
@@ -8110,19 +8110,19 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Output]"
+                  refId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Output]"
                   description="Default Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   name="Derived Column Output"
-                  synchronousInputId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]"
+                      refId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="24"
-                      lineageId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]"
+                      lineageId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]"
                       name="error_package_name"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -8140,12 +8140,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]"
+                      refId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="20"
-                      lineageId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]"
+                      lineageId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]"
                       name="error_source_table"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -8163,12 +8163,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]"
+                      refId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="33"
-                      lineageId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]"
+                      lineageId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]"
                       name="error_column_name"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -8186,12 +8186,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
+                      refId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="79"
-                      lineageId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
+                      lineageId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
                       name="error_description"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -8212,23 +8212,23 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Error Output]"
+                  refId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Error Output]"
                   description="Error Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Derived Column Error Output"
-                  synchronousInputId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      refId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      lineageId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      refId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -8237,11 +8237,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </outputs>
             </component>
             <component
-              refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews"
+              refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
-              name="ole_dest_error_order_reviews"
+              name="ole_dest_etl_error_rows"
               usesDispositions="true"
               version="4">
               <properties>
@@ -8294,7 +8294,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </properties>
               <connections>
                 <connection
-                  refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Connections[OleDbConnection]"
+                  refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -8302,96 +8302,96 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </connections>
               <inputs>
                 <input
-                  refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input]"
+                  refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].Columns[dwh_batch_id]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[dwh_batch_id]"
                       cachedDataType="i4"
                       cachedName="dwh_batch_id"
-                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[dwh_batch_id]"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[dwh_batch_id]" />
+                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[dwh_batch_id]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_batch_id]" />
                     <inputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].Columns[error_description]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[error_description]"
                       cachedDataType="wstr"
                       cachedLength="79"
                       cachedName="error_description"
-                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[error_description]"
-                      lineageId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_description]" />
+                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_description]"
+                      lineageId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_description]" />
                     <inputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].Columns[error_package_name]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[error_package_name]"
                       cachedDataType="wstr"
                       cachedLength="24"
                       cachedName="error_package_name"
-                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[package_name]"
-                      lineageId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]" />
+                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[package_name]"
+                      lineageId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]" />
                     <inputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].Columns[error_source_table]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[error_source_table]"
                       cachedDataType="wstr"
                       cachedLength="20"
                       cachedName="error_source_table"
-                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[source_table]"
-                      lineageId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]" />
+                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[source_table]"
+                      lineageId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]" />
                     <inputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].Columns[review_id]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[review_id]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="review_id"
-                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[source_record_key]"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_id]" />
+                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[source_record_key]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_id]" />
                     <inputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].Columns[error_column_name]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[error_column_name]"
                       cachedDataType="wstr"
                       cachedLength="33"
                       cachedName="error_column_name"
-                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[error_column]"
-                      lineageId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]" />
+                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_column]"
+                      lineageId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[error_id]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_id]"
                       dataType="i8"
                       name="error_id" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[package_name]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[package_name]"
                       dataType="wstr"
                       length="255"
                       name="package_name" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[source_table]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[source_table]"
                       dataType="wstr"
                       length="255"
                       name="source_table" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[source_record_key]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[source_record_key]"
                       dataType="wstr"
                       length="255"
                       name="source_record_key" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[error_column]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_column]"
                       dataType="wstr"
                       length="255"
                       name="error_column" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[error_description]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_description]"
                       dataType="wstr"
                       length="255"
                       name="error_description" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[rejected_record]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[rejected_record]"
                       dataType="nText"
                       name="rejected_record" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[dwh_batch_id]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[dwh_batch_id]"
                       dataType="wstr"
                       length="255"
                       name="dwh_batch_id" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[error_ts]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_ts]"
                       dataType="wstr"
                       length="27"
                       name="error_ts" />
@@ -8400,22 +8400,22 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -8500,40 +8500,40 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       cachedDataType="ui1"
                       cachedName="review_score"
                       externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_score]"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_score]" />
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_score]" />
                     <inputColumn
                       refId="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews.Inputs[OLE DB Destination Input].Columns[review_comment_title]"
                       cachedDataType="nText"
                       cachedName="review_comment_title"
                       externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_comment_title]"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_comment_title]" />
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_comment_title]" />
                     <inputColumn
                       refId="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews.Inputs[OLE DB Destination Input].Columns[review_comment_message]"
                       cachedDataType="nText"
                       cachedName="review_comment_message"
                       externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_comment_message]"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_comment_message]" />
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_comment_message]" />
                     <inputColumn
                       refId="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews.Inputs[OLE DB Destination Input].Columns[review_creation_date]"
                       cachedDataType="wstr"
                       cachedLength="27"
                       cachedName="review_creation_date"
                       externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_creation_date]"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_creation_date]" />
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_creation_date]" />
                     <inputColumn
                       refId="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews.Inputs[OLE DB Destination Input].Columns[review_answer_timestamp]"
                       cachedDataType="wstr"
                       cachedLength="27"
                       cachedName="review_answer_timestamp"
                       externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_answer_timestamp]"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_answer_timestamp]" />
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_answer_timestamp]" />
                     <inputColumn
                       refId="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews.Inputs[OLE DB Destination Input].Columns[dwh_load_ts]"
                       cachedDataType="wstr"
                       cachedLength="27"
                       cachedName="dwh_load_ts"
                       externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[dwh_load_ts]"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[dwh_load_ts]" />
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_load_ts]" />
                     <inputColumn
                       refId="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews.Inputs[OLE DB Destination Input].Columns[review_id_converted]"
                       cachedCodepage="1252"
@@ -8541,7 +8541,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       cachedLength="50"
                       cachedName="review_id_converted"
                       externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_id]"
-                      lineageId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Outputs[Data Conversion Output].Columns[review_id_converted]" />
+                      lineageId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Outputs[Data Conversion Output].Columns[review_id_converted]" />
                     <inputColumn
                       refId="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews.Inputs[OLE DB Destination Input].Columns[order_id_converted]"
                       cachedCodepage="1252"
@@ -8549,7 +8549,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       cachedLength="50"
                       cachedName="order_id_converted"
                       externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews.Inputs[OLE DB Destination Input].ExternalColumns[order_id]"
-                      lineageId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Outputs[Data Conversion Output].Columns[order_id_converted]" />
+                      lineageId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Outputs[Data Conversion Output].Columns[order_id_converted]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -8621,11 +8621,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </outputs>
             </component>
             <component
-              refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews"
+              refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view"
               componentClassID="Microsoft.OLEDBSource"
               contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
               description="OLE DB Source"
-              name="ole_src_clean_order_reviews"
+              name="ole_src_order_reviews_prepared_view"
               usesDispositions="true"
               version="7">
               <properties>
@@ -8670,7 +8670,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </properties>
               <connections>
                 <connection
-                  refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Connections[OleDbConnection]"
+                  refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -8678,227 +8678,227 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </connections>
               <outputs>
                 <output
-                  refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output]"
+                  refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output]"
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_id]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_id]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_id]"
+                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[review_id]"
                       length="255"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_id]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_id]"
                       name="review_id"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[order_id]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[order_id]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[order_id]"
+                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[order_id]"
                       length="255"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[order_id]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[order_id]"
                       name="order_id"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_score]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_score]"
                       dataType="ui1"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_score]"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_score]"
+                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[review_score]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_score]"
                       name="review_score"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_comment_title]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_comment_title]"
                       dataType="nText"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_comment_title]"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_comment_title]"
+                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[review_comment_title]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_comment_title]"
                       name="review_comment_title"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_comment_message]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_comment_message]"
                       dataType="nText"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_comment_message]"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_comment_message]"
+                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[review_comment_message]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_comment_message]"
                       name="review_comment_message"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_creation_date]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_creation_date]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_creation_date]"
+                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[review_creation_date]"
                       length="27"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_creation_date]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_creation_date]"
                       name="review_creation_date"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_answer_timestamp]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_answer_timestamp]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_answer_timestamp]"
+                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[review_answer_timestamp]"
                       length="27"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[review_answer_timestamp]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[review_answer_timestamp]"
                       name="review_answer_timestamp"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[dwh_load_ts]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_load_ts]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[dwh_load_ts]"
+                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[dwh_load_ts]"
                       length="27"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[dwh_load_ts]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_load_ts]"
                       name="dwh_load_ts"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[dwh_source_file]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_source_file]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[dwh_source_file]"
+                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[dwh_source_file]"
                       length="260"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[dwh_source_file]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_source_file]"
                       name="dwh_source_file"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[dwh_batch_id]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_batch_id]"
                       dataType="i4"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[dwh_batch_id]"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].Columns[dwh_batch_id]"
+                      externalMetadataColumnId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[dwh_batch_id]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_batch_id]"
                       name="dwh_batch_id"
                       truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_id]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[review_id]"
                       dataType="wstr"
                       length="255"
                       name="review_id" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[order_id]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[order_id]"
                       dataType="wstr"
                       length="255"
                       name="order_id" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_score]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[review_score]"
                       dataType="ui1"
                       name="review_score" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_comment_title]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[review_comment_title]"
                       dataType="nText"
                       name="review_comment_title" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_comment_message]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[review_comment_message]"
                       dataType="nText"
                       name="review_comment_message" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_creation_date]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[review_creation_date]"
                       dataType="wstr"
                       length="27"
                       name="review_creation_date" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_answer_timestamp]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[review_answer_timestamp]"
                       dataType="wstr"
                       length="27"
                       name="review_answer_timestamp" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[dwh_load_ts]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[dwh_load_ts]"
                       dataType="wstr"
                       length="27"
                       name="dwh_load_ts" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[dwh_source_file]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[dwh_source_file]"
                       dataType="wstr"
                       length="260"
                       name="dwh_source_file" />
                     <externalMetadataColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output].ExternalColumns[dwh_batch_id]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[dwh_batch_id]"
                       dataType="i4"
                       name="dwh_batch_id" />
                   </externalMetadataColumns>
                 </output>
                 <output
-                  refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output]"
+                  refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output]"
                   isErrorOut="true"
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[review_id]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[review_id]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[review_id]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[review_id]"
                       name="review_id" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[order_id]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[order_id]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[order_id]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[order_id]"
                       name="order_id" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[review_score]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[review_score]"
                       dataType="ui1"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[review_score]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[review_score]"
                       name="review_score" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[review_comment_title]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[review_comment_title]"
                       dataType="nText"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[review_comment_title]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[review_comment_title]"
                       name="review_comment_title" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[review_comment_message]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[review_comment_message]"
                       dataType="nText"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[review_comment_message]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[review_comment_message]"
                       name="review_comment_message" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[review_creation_date]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[review_creation_date]"
                       dataType="wstr"
                       length="27"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[review_creation_date]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[review_creation_date]"
                       name="review_creation_date" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[review_answer_timestamp]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[review_answer_timestamp]"
                       dataType="wstr"
                       length="27"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[review_answer_timestamp]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[review_answer_timestamp]"
                       name="review_answer_timestamp" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[dwh_load_ts]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[dwh_load_ts]"
                       dataType="wstr"
                       length="27"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[dwh_load_ts]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[dwh_load_ts]"
                       name="dwh_load_ts" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[dwh_source_file]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[dwh_source_file]"
                       dataType="wstr"
                       length="260"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[dwh_source_file]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[dwh_source_file]"
                       name="dwh_source_file" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[dwh_batch_id]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[dwh_batch_id]"
                       dataType="i4"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[dwh_batch_id]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[dwh_batch_id]"
                       name="dwh_batch_id" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      refId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -8910,29 +8910,29 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
           <paths>
             <path
               refId="Package\14_load_silver_order_reviews.Paths[Data Conversion Output]"
-              endId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Inputs[Conditional Split Input]"
+              endId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Inputs[Conditional Split Input]"
               name="Data Conversion Output"
-              startId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Outputs[Data Conversion Output]" />
+              startId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Outputs[Data Conversion Output]" />
             <path
               refId="Package\14_load_silver_order_reviews.Paths[Derived Column Output]"
-              endId="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews.Inputs[OLE DB Destination Input]"
+              endId="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input]"
               name="Derived Column Output"
-              startId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Outputs[Derived Column Output]" />
+              startId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Outputs[Derived Column Output]" />
             <path
               refId="Package\14_load_silver_order_reviews.Paths[invalid_output]"
-              endId="Package\14_load_silver_order_reviews\derive_order_review_error_metadata.Inputs[Derived Column Input]"
+              endId="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata.Inputs[Derived Column Input]"
               name="invalid_output"
-              startId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Outputs[invalid_output]" />
+              startId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Outputs[invalid_output]" />
             <path
               refId="Package\14_load_silver_order_reviews.Paths[OLE DB Source Output]"
-              endId="Package\14_load_silver_order_reviews\data_convert_review_identifiers.Inputs[Data Conversion Input]"
+              endId="Package\14_load_silver_order_reviews\data_conversion_review_identifiers.Inputs[Data Conversion Input]"
               name="OLE DB Source Output"
-              startId="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews.Outputs[OLE DB Source Output]" />
+              startId="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view.Outputs[OLE DB Source Output]" />
             <path
               refId="Package\14_load_silver_order_reviews.Paths[valid_output]"
               endId="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews.Inputs[OLE DB Destination Input]"
               name="valid_output"
-              startId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records.Outputs[valid_output]" />
+              startId="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity.Outputs[valid_output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -13818,68 +13818,68 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="224.8,41.6"
-          Id="Package\14_load_silver_order_reviews\data_convert_review_identifiers"
+          Size="260.8,41.6"
+          Id="Package\14_load_silver_order_reviews\data_conversion_review_identifiers"
           TopLeft="225.999996632338,124.666664808989" />
         <NodeLayout
-          Size="244.8,41.6"
-          Id="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews"
+          Size="299.2,41.6"
+          Id="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows"
           TopLeft="419.33332708478,411.333327203989" />
         <NodeLayout
-          Size="249.6,41.6"
-          Id="Package\14_load_silver_order_reviews\derive_order_review_error_metadata"
+          Size="294.4,41.6"
+          Id="Package\14_load_silver_order_reviews\derived_column_order_review_error_metadata"
           TopLeft="419.999993741512,331.333328396082" />
         <NodeLayout
           Size="219.2,41.6"
           Id="Package\14_load_silver_order_reviews\ole_dest_silver_order_reviews"
           TopLeft="105.833327550855,337.99999764959" />
         <NodeLayout
-          Size="213.6,41.6"
-          Id="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews"
+          Size="256.8,41.6"
+          Id="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view"
           TopLeft="229.166654145553,29.4666664617591" />
         <NodeLayout
-          Size="264,41.6"
-          Id="Package\14_load_silver_order_reviews\conditional_split_order_reviews_records"
-          TopLeft="202.666663646698,215.999996781349" />
+          Size="261.6,41.6"
+          Id="Package\14_load_silver_order_reviews\conditional_split_order_reviews_validity"
+          TopLeft="222.666663348675,202.666663646698" />
         <EdgeLayout
           Id="Package\14_load_silver_order_reviews.Paths[valid_output]"
-          TopLeft="291.999996980031,257.599996781349">
+          TopLeft="311.199996682008,244.266663646698">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-76.566669429176,80.4000008682412"
+              EndConnector="-95.7666691311531,93.7333340028922"
               Start="0,0"
-              End="-76.566669429176,72.9000008682412">
+              End="-95.7666691311531,86.2333340028922">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,28.4506027600733" />
+                    End="0,33.8352181020793" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,28.4506027600733"
-                    Point2="0,32.4506027600733"
-                    Point3="-4,32.4506027600733" />
+                    Point1="0,33.8352181020793"
+                    Point2="0,37.8352181020793"
+                    Point3="-4,37.8352181020793" />
                   <mssgle:LineSegment
-                    End="-72.566669429176,32.4506027600733" />
+                    End="-91.7666691311531,37.8352181020793" />
                   <mssgle:CubicBezierSegment
-                    Point1="-72.566669429176,32.4506027600733"
-                    Point2="-76.566669429176,32.4506027600733"
-                    Point3="-76.566669429176,36.4506027600733" />
+                    Point1="-91.7666691311531,37.8352181020793"
+                    Point2="-95.7666691311531,37.8352181020793"
+                    Point3="-95.7666691311531,41.8352181020793" />
                   <mssgle:LineSegment
-                    End="-76.566669429176,72.9000008682412" />
+                    End="-95.7666691311531,86.2333340028922" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-66.563725339588,37.4506027600733,56.56078125,11.609375"
+              BoundingBox="-76.1637251905765,42.8352181020793,56.56078125,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\14_load_silver_order_reviews.Paths[OLE DB Source Output]"
-          TopLeft="337.183325388945,71.0666664617591">
+          TopLeft="356.983325388946,71.0666664617591">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -13896,100 +13896,94 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\14_load_silver_order_reviews.Paths[invalid_output]"
-          TopLeft="377.333330313365,257.599996781349">
+          TopLeft="395.733330015341,244.266663646698">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="167.466663428148,73.7333316147328"
+              EndConnector="171.466663726171,87.0666647493842"
               Start="0,0"
-              End="167.466663428148,66.2333316147328">
+              End="171.466663726171,79.5666647493842">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.7598386637777" />
+                    End="0,31.1442342818183" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,25.7598386637777"
-                    Point2="0,29.7598386637777"
-                    Point3="4,29.7598386637777" />
+                    Point1="0,31.1442342818183"
+                    Point2="0,35.1442342818183"
+                    Point3="4,35.1442342818183" />
                   <mssgle:LineSegment
-                    End="163.466663428148,29.7598386637777" />
+                    End="167.466663726171,35.1442342818183" />
                   <mssgle:CubicBezierSegment
-                    Point1="163.466663428148,29.7598386637777"
-                    Point2="167.466663428148,29.7598386637777"
-                    Point3="167.466663428148,33.7598386637777" />
+                    Point1="167.466663726171,35.1442342818183"
+                    Point2="171.466663726171,35.1442342818183"
+                    Point3="171.466663726171,39.1442342818183" />
                   <mssgle:LineSegment
-                    End="167.466663428148,66.2333316147328" />
+                    End="171.466663726171,79.5666647493842" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="51.8133512453238,34.7598386637777,63.8399609375,11.609375"
+              BoundingBox="53.8133513943353,40.1442342818183,63.8399609375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\14_load_silver_order_reviews.Paths[Derived Column Output]"
-          TopLeft="543.266660413146,372.933328396082">
+          TopLeft="568.066660413146,372.933328396082">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,38.3999988079072"
+              EndConnector="0,38.399998807907"
               Start="0,0"
-              End="0,30.8999988079072">
+              End="0,30.899998807907">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,30.8999988079072" />
+                    End="0,30.899998807907" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\14_load_silver_order_reviews.Paths[Data Conversion Output]"
-          TopLeft="336.533330139518,166.266664808989">
+          TopLeft="354.933329990506,166.266664808989">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,49.7333319723606"
+              EndConnector="0,36.3999988377088"
               Start="0,0"
-              End="0,42.2333319723606">
+              End="0,28.8999988377088">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,42.2333319723606" />
+                    End="0,28.8999988377088" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\14_load_silver_order_reviews\ole_dest_error_order_reviews">
+    design-time-name="Package\14_load_silver_order_reviews\ole_dest_etl_error_rows">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -14015,7 +14009,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\14_load_silver_order_reviews\ole_src_clean_order_reviews">
+    design-time-name="Package\14_load_silver_order_reviews\ole_src_order_reviews_prepared_view">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
