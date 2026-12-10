@@ -26,7 +26,7 @@ WITH ranked_reviews AS
                 review_answer_timestamp DESC,
                 order_id ASC
         ) AS row_num
-    FROM [olist_stg].[bronze].[order_reviews]
+    FROM [olist_dwh].[bronze].[order_reviews]
 )
 
 SELECT
