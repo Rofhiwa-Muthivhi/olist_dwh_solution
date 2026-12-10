@@ -178,3 +178,48 @@ The SQL view handles initial preparation by retaining the order item identifiers
 SSIS performs additional identifier and monetary data type conversions, derives total_item_value using price and freight value, and separates valid from invalid records.
 
 Valid records proceed to the Silver order items table, while invalid records are routed to the order items error destination instead of being silently discarded.
+
+
+
+## 5. Order Payments Transformation
+
+### Hybrid Transformation Approach
+
+The order payments dataset uses a hybrid approach combining SQL prepared views and SSIS Data Flow transformations. The prepared view handles initial data type conversion and payment standardization, while SSIS performs additional data conversion, validation, error routing, and loading.
+
+### 1. SQL Prepared View
+
+**View:** [silver].[vw_order_payments_prepared]  
+**Source:** [olist_dwh].[bronze].[order_payments]
+
+The prepared view performs the following operations:
+
+- Converts payment_sequential and payment_installments to INT.
+- Trims unnecessary spaces from payment_type.
+- Replaces not_defined with Unknown.
+- Converts payment_value to DECIMAL(10,2).
+- Retains order_id.
+- Preserves dwh_load_ts, dwh_source_file, and dwh_batch_id for data lineage.
+
+### 2. SSIS Data Flow
+
+**Data Flow Task:** 12_load_silver_order_payments
+
+The Data Flow reads from [silver].[vw_order_payments_prepared] and performs the following operations:
+
+| Component | Responsibility |
+|---|---|
+| ole_src_order_payments_prepared_view | Reads prepared payment records from the SQL view in olist_dwh. |
+| data_conversion_payment_identifiers | Converts payment identifier and sequencing columns to the required data types. |
+| conditional_split_payment_validity | Separates valid payment records from invalid records. |
+| ole_dest_silver_order_payments | Loads valid payment records into the Silver order payments table. |
+| derived_column_payment_error_metadata | Adds error-related metadata to invalid records before logging. |
+| ole_dest_etl_error_rows | Routes invalid payment records to the ETL error destination. |
+
+### 3. How the Hybrid Approach Works
+
+The SQL view handles initial payment preparation by converting sequencing and installment columns to INT, standardizing payment types, replacing not_defined with Unknown, and converting payment values to DECIMAL(10,2).
+
+SSIS performs additional data type conversion where required, separates valid from invalid records, and manages the loading and error-routing processes.
+
+Valid records proceed to the Silver order payments table, while invalid records are routed to etl.error_rows instead of being silently discarded.
