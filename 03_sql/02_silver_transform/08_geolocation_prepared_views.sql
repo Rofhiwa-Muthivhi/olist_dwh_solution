@@ -31,7 +31,7 @@ WITH coordinate_aggregation AS
 
         MAX(TRY_CONVERT(DATETIME2(7), dwh_load_ts)) AS dwh_load_ts
 
-    FROM [olist_stg].[bronze].[geolocation]
+    FROM [olist_dwh].[bronze].[geolocation]
 
     GROUP BY geolocation_zip_code_prefix
 ),
@@ -45,7 +45,7 @@ city_frequency AS
         LTRIM(RTRIM(geolocation_city)) AS geolocation_city,
         COUNT(*) AS city_count
 
-    FROM [olist_stg].[bronze].[geolocation]
+    FROM [olist_dwh].[bronze].[geolocation]
 
     GROUP BY
         geolocation_zip_code_prefix,
@@ -78,7 +78,7 @@ state_frequency AS
         UPPER(LTRIM(RTRIM(geolocation_state))) AS geolocation_state,
         COUNT(*) AS state_count
 
-    FROM [olist_stg].[bronze].[geolocation]
+    FROM [olist_dwh].[bronze].[geolocation]
 
     GROUP BY
         geolocation_zip_code_prefix,
