@@ -4,7 +4,7 @@
   olist data warehouse
   order items validation
 
-  source: [olist_stg].[bronze].[order_items]
+  source: [olist_dwh].[bronze].[order_items]
   target: [olist_dwh].[silver].[order_items]
 
   objective:
@@ -33,7 +33,7 @@ SELECT TOP 20
     shipping_limit_date,
     price,
     freight_value
-FROM [olist_stg].[bronze].[order_items];
+FROM [olist_dwh].[bronze].[order_items];
 
 
 -- silver: inspect transformed order item records
@@ -67,7 +67,7 @@ SELECT
     SUM(CASE WHEN price IS NULL THEN 1 ELSE 0 END) AS null_price,
     SUM(CASE WHEN freight_value IS NULL THEN 1 ELSE 0 END) AS null_freight_value
 
-FROM [olist_stg].[bronze].[order_items];
+FROM [olist_dwh].[bronze].[order_items];
 
 
 -- silver: profile transformed records and compare data completeness
@@ -99,7 +99,7 @@ SELECT
     NUMERIC_PRECISION,
     NUMERIC_SCALE
 
-FROM [olist_stg].INFORMATION_SCHEMA.COLUMNS
+FROM [olist_dwh].INFORMATION_SCHEMA.COLUMNS
 
 WHERE TABLE_SCHEMA = 'bronze'
   AND TABLE_NAME = 'order_items'
@@ -132,7 +132,7 @@ SELECT
     MAX(TRY_CONVERT(DECIMAL(10,2), price)) AS maximum_price,
     AVG(TRY_CONVERT(DECIMAL(10,2), price)) AS average_price
 
-FROM [olist_stg].[bronze].[order_items];
+FROM [olist_dwh].[bronze].[order_items];
 
 
 -- silver: examine transformed price distribution
@@ -168,7 +168,7 @@ SELECT
     MAX(TRY_CONVERT(DECIMAL(10,2), freight_value)) AS maximum_freight_value,
     AVG(TRY_CONVERT(DECIMAL(10,2), freight_value)) AS average_freight_value
 
-FROM [olist_stg].[bronze].[order_items];
+FROM [olist_dwh].[bronze].[order_items];
 
 
 -- silver: examine transformed freight value distribution
@@ -290,7 +290,7 @@ WHERE TABLE_SCHEMA = 'silver'
 
 SELECT
     (SELECT COUNT(*)
-     FROM [olist_stg].[bronze].[order_items]) AS bronze_records,
+     FROM [olist_dwh].[bronze].[order_items]) AS bronze_records,
 
     (SELECT COUNT(*)
      FROM [olist_dwh].[silver].[order_items]) AS silver_records;
@@ -304,7 +304,7 @@ SELECT
     b.order_id,
     b.order_item_id
 
-FROM [olist_stg].[bronze].[order_items] AS b
+FROM [olist_dwh].[bronze].[order_items] AS b
 
 LEFT JOIN [olist_dwh].[silver].[order_items] AS s
     ON b.order_id = s.order_id
@@ -323,7 +323,7 @@ SELECT
 
 FROM [olist_dwh].[silver].[order_items] AS s
 
-LEFT JOIN [olist_stg].[bronze].[order_items] AS b
+LEFT JOIN [olist_dwh].[bronze].[order_items] AS b
     ON s.order_id = b.order_id
     AND s.order_item_id = b.order_item_id
 
