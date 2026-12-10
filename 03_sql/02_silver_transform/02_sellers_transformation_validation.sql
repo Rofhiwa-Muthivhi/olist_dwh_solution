@@ -30,7 +30,7 @@ SELECT TOP 20
     seller_zip_code_prefix,
     seller_city,
     seller_state
-FROM [olist_stg].[bronze].[sellers];
+FROM [olist_dwh].[bronze].[sellers];
 
 
 -- silver: inspect transformed seller records
@@ -58,7 +58,7 @@ SELECT
     SUM(CASE WHEN seller_city IS NULL THEN 1 ELSE 0 END) AS null_city,
     SUM(CASE WHEN seller_state IS NULL THEN 1 ELSE 0 END) AS null_state
 
-FROM [olist_stg].[bronze].[sellers];
+FROM [olist_dwh].[bronze].[sellers];
 
 
 -- silver: profile transformed records and compare data completeness
@@ -84,7 +84,7 @@ FROM [olist_dwh].[silver].[sellers];
 SELECT
     COUNT(*) AS records_with_whitespace
 
-FROM [olist_stg].[bronze].[sellers]
+FROM [olist_dwh].[bronze].[sellers]
 
 WHERE
     seller_city <> LTRIM(RTRIM(seller_city))
@@ -117,7 +117,7 @@ SELECT
     seller_city,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[sellers]
+FROM [olist_dwh].[bronze].[sellers]
 
 GROUP BY seller_city
 
@@ -147,7 +147,7 @@ SELECT
     seller_state,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[sellers]
+FROM [olist_dwh].[bronze].[sellers]
 
 GROUP BY seller_state
 
@@ -189,7 +189,7 @@ SELECT
     LEN(seller_zip_code_prefix) AS zip_length,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[sellers]
+FROM [olist_dwh].[bronze].[sellers]
 
 GROUP BY LEN(seller_zip_code_prefix)
 
@@ -251,7 +251,7 @@ WHERE
 
 SELECT
     (SELECT COUNT(*)
-     FROM [olist_stg].[bronze].[sellers]) AS bronze_records,
+     FROM [olist_dwh].[bronze].[sellers]) AS bronze_records,
 
     (SELECT COUNT(*)
      FROM [olist_dwh].[silver].[sellers]) AS silver_records;
@@ -264,7 +264,7 @@ SELECT
 SELECT
     b.seller_id
 
-FROM [olist_stg].[bronze].[sellers] AS b
+FROM [olist_dwh].[bronze].[sellers] AS b
 
 LEFT JOIN [olist_dwh].[silver].[sellers] AS s
     ON b.seller_id = s.seller_id
@@ -281,7 +281,7 @@ SELECT
 
 FROM [olist_dwh].[silver].[sellers] AS s
 
-LEFT JOIN [olist_stg].[bronze].[sellers] AS b
+LEFT JOIN [olist_dwh].[bronze].[sellers] AS b
     ON s.seller_id = b.seller_id
 
 WHERE b.seller_id IS NULL;
