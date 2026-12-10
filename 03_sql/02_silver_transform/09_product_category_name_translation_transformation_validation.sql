@@ -4,7 +4,7 @@
   olist data warehouse
   product category translation validation
 
-  source: [olist_stg].[bronze].[product_category_name_translation]
+  source: [olist_dwh].[bronze].[product_category_name_translation]
   target: [olist_dwh].[silver].[product_category_name_translation]
 
   objective:
@@ -30,7 +30,7 @@
 SELECT TOP 20
     column1,
     column2
-FROM [olist_stg].[bronze].[product_category_name_translation];
+FROM [olist_dwh].[bronze].[product_category_name_translation];
 
 
 -- silver: inspect transformed category translation records
@@ -56,7 +56,7 @@ SELECT
 
     SUM(CASE WHEN column2 IS NULL THEN 1 ELSE 0 END) AS null_english_translation
 
-FROM [olist_stg].[bronze].[product_category_name_translation];
+FROM [olist_dwh].[bronze].[product_category_name_translation];
 
 
 -- silver: profile transformed records and compare data completeness
@@ -83,7 +83,7 @@ SELECT
     column1 AS product_category_name,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[product_category_name_translation]
+FROM [olist_dwh].[bronze].[product_category_name_translation]
 
 GROUP BY column1
 
@@ -109,7 +109,7 @@ SELECT
     column2 AS product_category_name_english,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[product_category_name_translation]
+FROM [olist_dwh].[bronze].[product_category_name_translation]
 
 GROUP BY column2
 
@@ -138,7 +138,7 @@ ORDER BY occurrence_count DESC;
 SELECT
     COUNT(*) AS missing_translation_records
 
-FROM [olist_stg].[bronze].[product_category_name_translation]
+FROM [olist_dwh].[bronze].[product_category_name_translation]
 
 WHERE column2 IS NULL
    OR LTRIM(RTRIM(column2)) = '';
@@ -164,7 +164,7 @@ WHERE product_category_name_english IS NULL
 SELECT
     COUNT(*) AS category_names_with_whitespace
 
-FROM [olist_stg].[bronze].[product_category_name_translation]
+FROM [olist_dwh].[bronze].[product_category_name_translation]
 
 WHERE column1 <> LTRIM(RTRIM(column1))
    OR column2 <> LTRIM(RTRIM(column2));
@@ -194,7 +194,7 @@ SELECT
     column2,
     COUNT(*) AS occurrence_count
 
-FROM [olist_stg].[bronze].[product_category_name_translation]
+FROM [olist_dwh].[bronze].[product_category_name_translation]
 
 GROUP BY
     column1,
@@ -259,7 +259,7 @@ WHERE product_category_name_english IS NULL
 
 SELECT
     (SELECT COUNT(*)
-     FROM [olist_stg].[bronze].[product_category_name_translation]) AS bronze_records,
+     FROM [olist_dwh].[bronze].[product_category_name_translation]) AS bronze_records,
 
     (SELECT COUNT(*)
      FROM [olist_dwh].[silver].[product_category_name_translation]) AS silver_records;
@@ -271,7 +271,7 @@ SELECT
     b.column1,
     b.column2
 
-FROM [olist_stg].[bronze].[product_category_name_translation] AS b
+FROM [olist_dwh].[bronze].[product_category_name_translation] AS b
 
 LEFT JOIN [olist_dwh].[silver].[product_category_name_translation] AS s
     ON LTRIM(RTRIM(b.column1)) = s.product_category_name
@@ -287,7 +287,7 @@ SELECT
 
 FROM [olist_dwh].[silver].[product_category_name_translation] AS s
 
-LEFT JOIN [olist_stg].[bronze].[product_category_name_translation] AS b
+LEFT JOIN [olist_dwh].[bronze].[product_category_name_translation] AS b
     ON s.product_category_name = LTRIM(RTRIM(b.column1))
 
 WHERE b.column1 IS NULL;
