@@ -117,7 +117,7 @@ The project was developed using a combination of database management, ETL develo
 
 ## 🏗️ 6. Solution Architecture
 
-My solution follows the Medallion Architecture, using three data layers: Bronze, Silver, and Gold. These layers are organized within a single SQL Server database called `olist_dwh`, with an additional `etl` schema supporting pipeline auditing and monitoring.
+My solution follows the Medallion Architecture, using three data layers: Bronze, Silver, and Gold. These layers are organized within a single SQL Server database called olist_dwh, with an additional etl schema supporting pipeline auditing and monitoring.
 
 The architecture provides a structured approach to moving data from its original source through successive stages of preparation and transformation until it is ready for business analysis.
 
@@ -129,7 +129,7 @@ The data warehouse consists of three main layers:
 - **Silver:** Contains cleansed, standardized, and validated data prepared for analytical modelling.
 - **Gold:** Contains the business-ready Star Schema, consisting of dimension and fact tables.
 
-A central SSIS Master Package coordinates the execution of the ETL process across these layers, while the `etl` schema provides centralized auditing and logging.
+A central SSIS Master Package coordinates the execution of the ETL process across these layers, while the etl schema provides centralized auditing and logging.
 
 ### 6.2 Architecture Diagram
 
@@ -164,3 +164,72 @@ flowchart LR
 ```
 
 </details>
+
+
+## 📁 7. Repository Structure
+
+The project repository is organized into clearly defined directories to separate the source datasets, technical documentation, SQL development, SSIS implementation, data quality testing, and supporting assets.
+
+This structure provides a clear overview of the project components and makes it easier to navigate and maintain the solution.
+
+### 7.1 Project Directory
+
+<details>
+<summary><strong style="color:#0969DA;">📂 View Project Repository Structure</strong></summary>
+
+```text
+olist_dwh_solution/
+│
+├── 01_datasets/
+│   └── Source datasets and data resources
+│
+├── 02_documentation/
+│   └── Project documentation and technical diagrams
+│
+├── 03_sql/
+│   │
+│   ├── 00_master/
+│   │   └── Master ETL setup and infrastructure scripts
+│   │
+│   ├── 01_bronze_load/
+│   │   └── Bronze layer SQL scripts
+│   │
+│   ├── 02_silver_transform/
+│   │   └── Silver layer transformation scripts
+│   │
+│   ├── 03_gold_dimensions/
+│   │   └── Dimension table creation and loading scripts
+│   │
+│   ├── 04_gold_facts/
+│   │   └── Fact table creation and loading scripts
+│   │
+│   ├── 05_analytics_queries/
+│   │   └── Business analysis and reporting queries
+│   │
+│   └── data_profiling/
+│       └── Source data exploration and profiling scripts
+│
+├── 04_ssis_olist_dwh/
+│   └── SSIS solution and ETL packages
+│
+├── 05_tests/
+│   └── Data quality and validation scripts
+│
+├── 06_assets/
+│   └── Supporting project assets
+│
+├── .gitignore
+│   └── Git exclusion rules
+│
+└── README.md
+    └── Main project documentation
+```
+
+</details>
+
+
+### 7.2 Repository Organization
+
+The repository separates SQL development from SSIS implementation while maintaining dedicated locations for documentation, testing, datasets, and supporting resources.
+
+This organization supports modular development, simplifies project navigation, and makes it easier to manage changes through Git and GitHub.
