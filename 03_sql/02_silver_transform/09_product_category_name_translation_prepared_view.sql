@@ -21,7 +21,7 @@ WITH original_translations AS
         LTRIM(RTRIM(column1)) AS product_category_name,
         LTRIM(RTRIM(column2)) AS product_category_name_english,
         MAX(TRY_CONVERT(DATETIME2(7), dwh_load_ts)) AS dwh_load_ts
-    FROM [olist_stg].[bronze].[product_category_name_translation]
+    FROM [olist_dwh].[bronze].[product_category_name_translation]
     WHERE NULLIF(LTRIM(RTRIM(column1)), '') IS NOT NULL
       AND NULLIF(LTRIM(RTRIM(column2)), '') IS NOT NULL
     GROUP BY
