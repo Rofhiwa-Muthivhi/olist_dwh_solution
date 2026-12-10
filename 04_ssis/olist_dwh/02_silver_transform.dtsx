@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="205"
-  DTS:VersionGUID="{090F3A99-5B21-42C8-9E3C-31A80927DD25}">
+  DTS:VersionBuild="206"
+  DTS:VersionGUID="{D39A2A40-1095-482C-9E3B-46CF7661B24A}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -113,20 +113,20 @@
           version="1">
           <components>
             <component
-              refId="Package\04_load_silver_customers\conditional_split_customers_records"
+              refId="Package\04_load_silver_customers\conditional_split_customers_validity"
               componentClassID="Microsoft.ConditionalSplit"
               contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
-              name="conditional_split_customers_records"
+              name="conditional_split_customers_validity"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\04_load_silver_customers\conditional_split_customers_records.Inputs[Conditional Split Input]"
+                  refId="Package\04_load_silver_customers\conditional_split_customers_validity.Inputs[Conditional Split Input]"
                   description="Input to the Conditional Split Transformation"
                   name="Conditional Split Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\04_load_silver_customers\conditional_split_customers_records.Inputs[Conditional Split Input].Columns[customer_id]"
+                      refId="Package\04_load_silver_customers\conditional_split_customers_validity.Inputs[Conditional Split Input].Columns[customer_id]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="customer_id"
@@ -137,13 +137,13 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\04_load_silver_customers\conditional_split_customers_records.Outputs[invalid_customers]"
+                  refId="Package\04_load_silver_customers\conditional_split_customers_validity.Outputs[invalid_customers]"
                   description="Output 1 of the Conditional Split Transformation"
                   errorOrTruncationOperation="Computation"
                   errorRowDisposition="FailComponent"
                   exclusionGroup="1"
                   name="invalid_customers"
-                  synchronousInputId="Package\04_load_silver_customers\conditional_split_customers_records.Inputs[Conditional Split Input]"
+                  synchronousInputId="Package\04_load_silver_customers\conditional_split_customers_validity.Inputs[Conditional Split Input]"
                   truncationRowDisposition="FailComponent">
                   <properties>
                     <property
@@ -165,11 +165,11 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\04_load_silver_customers\conditional_split_customers_records.Outputs[valid_customers]"
+                  refId="Package\04_load_silver_customers\conditional_split_customers_validity.Outputs[valid_customers]"
                   description="Default Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   name="valid_customers"
-                  synchronousInputId="Package\04_load_silver_customers\conditional_split_customers_records.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\04_load_silver_customers\conditional_split_customers_validity.Inputs[Conditional Split Input]">
                   <properties>
                     <property
                       dataType="System.Boolean"
@@ -178,23 +178,23 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\04_load_silver_customers\conditional_split_customers_records.Outputs[Conditional Split Error Output]"
+                  refId="Package\04_load_silver_customers\conditional_split_customers_validity.Outputs[Conditional Split Error Output]"
                   description="Error Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Conditional Split Error Output"
-                  synchronousInputId="Package\04_load_silver_customers\conditional_split_customers_records.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\04_load_silver_customers\conditional_split_customers_validity.Inputs[Conditional Split Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\04_load_silver_customers\conditional_split_customers_records.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      refId="Package\04_load_silver_customers\conditional_split_customers_validity.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\04_load_silver_customers\conditional_split_customers_records.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      lineageId="Package\04_load_silver_customers\conditional_split_customers_validity.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\04_load_silver_customers\conditional_split_customers_records.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      refId="Package\04_load_silver_customers\conditional_split_customers_validity.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\04_load_silver_customers\conditional_split_customers_records.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\04_load_silver_customers\conditional_split_customers_validity.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -309,15 +309,15 @@
               </outputs>
             </component>
             <component
-              refId="Package\04_load_silver_customers\Derived Column"
+              refId="Package\04_load_silver_customers\derived_column_customer_error_metadata"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="Derived Column"
+              name="derived_column_customer_error_metadata"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\04_load_silver_customers\Derived Column.Inputs[Derived Column Input]"
+                  refId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Inputs[Derived Column Input]"
                   description="Input to the Derived Column Transformation"
                   name="Derived Column Input">
                   <externalMetadataColumns />
@@ -325,19 +325,19 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Output]"
+                  refId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Output]"
                   description="Default Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   name="Derived Column Output"
-                  synchronousInputId="Package\04_load_silver_customers\Derived Column.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Output].Columns[error_package_name]"
+                      refId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="24"
-                      lineageId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Output].Columns[error_package_name]"
+                      lineageId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]"
                       name="error_package_name"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -355,12 +355,12 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Output].Columns[error_source_table]"
+                      refId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="16"
-                      lineageId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Output].Columns[error_source_table]"
+                      lineageId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]"
                       name="error_source_table"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -378,12 +378,12 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Output].Columns[error_column_name]"
+                      refId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="11"
-                      lineageId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Output].Columns[error_column_name]"
+                      lineageId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]"
                       name="error_column_name"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -401,12 +401,12 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Output].Columns[error_description]"
+                      refId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="28"
-                      lineageId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Output].Columns[error_description]"
+                      lineageId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
                       name="error_description"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -427,23 +427,23 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Error Output]"
+                  refId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Error Output]"
                   description="Error Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Derived Column Error Output"
-                  synchronousInputId="Package\04_load_silver_customers\Derived Column.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      refId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      lineageId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      refId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -617,21 +617,21 @@
                       cachedLength="28"
                       cachedName="error_description"
                       externalMetadataColumnId="Package\04_load_silver_customers\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_description]"
-                      lineageId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Output].Columns[error_description]" />
+                      lineageId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Output].Columns[error_description]" />
                     <inputColumn
                       refId="Package\04_load_silver_customers\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[error_package_name]"
                       cachedDataType="wstr"
                       cachedLength="24"
                       cachedName="error_package_name"
                       externalMetadataColumnId="Package\04_load_silver_customers\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[package_name]"
-                      lineageId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Output].Columns[error_package_name]" />
+                      lineageId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Output].Columns[error_package_name]" />
                     <inputColumn
                       refId="Package\04_load_silver_customers\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[error_source_table]"
                       cachedDataType="wstr"
                       cachedLength="16"
                       cachedName="error_source_table"
                       externalMetadataColumnId="Package\04_load_silver_customers\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[source_table]"
-                      lineageId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Output].Columns[error_source_table]" />
+                      lineageId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Output].Columns[error_source_table]" />
                     <inputColumn
                       refId="Package\04_load_silver_customers\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[customer_unique_id]"
                       cachedDataType="wstr"
@@ -645,7 +645,7 @@
                       cachedLength="11"
                       cachedName="error_column_name"
                       externalMetadataColumnId="Package\04_load_silver_customers\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[error_column]"
-                      lineageId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Output].Columns[error_column_name]" />
+                      lineageId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Output].Columns[error_column_name]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -829,7 +829,7 @@
                       cachedLength="255"
                       cachedName="customer_city_clean"
                       externalMetadataColumnId="Package\04_load_silver_customers\ole_dest_silver_customers.Inputs[OLE DB Destination Input].ExternalColumns[customer_city]"
-                      lineageId="Package\04_load_silver_customers\script_proper_case_customer_city.Outputs[Output 0].Columns[customer_city_clean]" />
+                      lineageId="Package\04_load_silver_customers\script_component_customer_city_proper_case.Outputs[Output 0].Columns[customer_city_clean]" />
                     <inputColumn
                       refId="Package\04_load_silver_customers\ole_dest_silver_customers.Inputs[OLE DB Destination Input].Columns[customer_state_clean]"
                       cachedDataType="wstr"
@@ -1159,11 +1159,11 @@
               </outputs>
             </component>
             <component
-              refId="Package\04_load_silver_customers\script_proper_case_customer_city"
+              refId="Package\04_load_silver_customers\script_component_customer_city_proper_case"
               componentClassID="Microsoft.ManagedComponentHost"
               contactInfo="Includes and runs custom script code. For example, apply a business rule that limits the range of valid values in an &quot;income&quot; column or add values in two columns and calculate the average of the sum.;Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;14"
               description="Includes and runs custom script code. For example, apply a business rule that limits the range of valid values in an &quot;income&quot; column or add values in two columns and calculate the average of the sum."
-              name="script_proper_case_customer_city"
+              name="script_component_customer_city_proper_case"
               version="14">
               <properties>
                 <property
@@ -2040,12 +2040,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]]></arrayElement>
               </properties>
               <inputs>
                 <input
-                  refId="Package\04_load_silver_customers\script_proper_case_customer_city.Inputs[Input 0]"
+                  refId="Package\04_load_silver_customers\script_component_customer_city_proper_case.Inputs[Input 0]"
                   hasSideEffects="true"
                   name="Input 0">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\04_load_silver_customers\script_proper_case_customer_city.Inputs[Input 0].Columns[customer_city]"
+                      refId="Package\04_load_silver_customers\script_component_customer_city_proper_case.Inputs[Input 0].Columns[customer_city]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="customer_city"
@@ -2056,15 +2056,15 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]]></arrayElement>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\04_load_silver_customers\script_proper_case_customer_city.Outputs[Output 0]"
+                  refId="Package\04_load_silver_customers\script_component_customer_city_proper_case.Outputs[Output 0]"
                   name="Output 0"
-                  synchronousInputId="Package\04_load_silver_customers\script_proper_case_customer_city.Inputs[Input 0]">
+                  synchronousInputId="Package\04_load_silver_customers\script_component_customer_city_proper_case.Inputs[Input 0]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\04_load_silver_customers\script_proper_case_customer_city.Outputs[Output 0].Columns[customer_city_clean]"
+                      refId="Package\04_load_silver_customers\script_component_customer_city_proper_case.Outputs[Output 0].Columns[customer_city_clean]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\04_load_silver_customers\script_proper_case_customer_city.Outputs[Output 0].Columns[customer_city_clean]"
+                      lineageId="Package\04_load_silver_customers\script_component_customer_city_proper_case.Outputs[Output 0].Columns[customer_city_clean]"
                       name="customer_city_clean" />
                   </outputColumns>
                   <externalMetadataColumns />
@@ -2080,19 +2080,19 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]]></arrayElement>
               startId="Package\04_load_silver_customers\data_convert_customers_identifiers.Outputs[Data Conversion Output]" />
             <path
               refId="Package\04_load_silver_customers.Paths[Derived Column Output]"
-              endId="Package\04_load_silver_customers\script_proper_case_customer_city.Inputs[Input 0]"
+              endId="Package\04_load_silver_customers\script_component_customer_city_proper_case.Inputs[Input 0]"
               name="Derived Column Output"
               startId="Package\04_load_silver_customers\derive_customer_state_uppercase.Outputs[Derived Column Output]" />
             <path
               refId="Package\04_load_silver_customers.Paths[Derived Column Output1]"
               endId="Package\04_load_silver_customers\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input]"
               name="Derived Column Output"
-              startId="Package\04_load_silver_customers\Derived Column.Outputs[Derived Column Output]" />
+              startId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Outputs[Derived Column Output]" />
             <path
               refId="Package\04_load_silver_customers.Paths[invalid_customers]"
-              endId="Package\04_load_silver_customers\Derived Column.Inputs[Derived Column Input]"
+              endId="Package\04_load_silver_customers\derived_column_customer_error_metadata.Inputs[Derived Column Input]"
               name="invalid_customers"
-              startId="Package\04_load_silver_customers\conditional_split_customers_records.Outputs[invalid_customers]" />
+              startId="Package\04_load_silver_customers\conditional_split_customers_validity.Outputs[invalid_customers]" />
             <path
               refId="Package\04_load_silver_customers.Paths[OLE DB Source Output]"
               endId="Package\04_load_silver_customers\data_convert_customers_identifiers.Inputs[Data Conversion Input]"
@@ -2100,14 +2100,14 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]]></arrayElement>
               startId="Package\04_load_silver_customers\ole_src_clean_customers.Outputs[OLE DB Source Output]" />
             <path
               refId="Package\04_load_silver_customers.Paths[Output 0]"
-              endId="Package\04_load_silver_customers\conditional_split_customers_records.Inputs[Conditional Split Input]"
+              endId="Package\04_load_silver_customers\conditional_split_customers_validity.Inputs[Conditional Split Input]"
               name="Output 0"
-              startId="Package\04_load_silver_customers\script_proper_case_customer_city.Outputs[Output 0]" />
+              startId="Package\04_load_silver_customers\script_component_customer_city_proper_case.Outputs[Output 0]" />
             <path
               refId="Package\04_load_silver_customers.Paths[valid_customers]"
               endId="Package\04_load_silver_customers\ole_dest_silver_customers.Inputs[OLE DB Destination Input]"
               name="valid_customers"
-              startId="Package\04_load_silver_customers\conditional_split_customers_records.Outputs[valid_customers]" />
+              startId="Package\04_load_silver_customers\conditional_split_customers_validity.Outputs[valid_customers]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -12579,227 +12579,217 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="241.6,41.6"
-          Id="Package\04_load_silver_customers\script_proper_case_customer_city"
-          TopLeft="219.230765963976,325.384610536007" />
+          Size="293.6,41.6"
+          Id="Package\04_load_silver_customers\script_component_customer_city_proper_case"
+          TopLeft="192.147434110411,277.717944200808" />
         <NodeLayout
-          Size="223.2,43.2"
+          Size="239.2,43.2"
           Id="Package\04_load_silver_customers\ole_src_clean_customers"
-          TopLeft="226.692304314329,61.1538452425829" />
+          TopLeft="216.275638216804,30.8205121201838" />
         <NodeLayout
           Size="242.4,41.6"
           Id="Package\04_load_silver_customers\data_convert_customers_identifiers"
-          TopLeft="219.230765963976,165.384612920193" />
+          TopLeft="215.064099524966,119.162391019394" />
         <NodeLayout
           Size="237.6,41.6"
           Id="Package\04_load_silver_customers\derive_customer_state_uppercase"
-          TopLeft="225.384612026123,245.3846117281" />
+          TopLeft="217.745723554605,196.995723175701" />
         <NodeLayout
-          Size="201.6,41.6"
-          Id="Package\04_load_silver_customers\Derived Column"
+          Size="276.8,41.6"
+          Id="Package\04_load_silver_customers\derived_column_customer_error_metadata"
           TopLeft="419.999993741512,504.61537709603" />
         <NodeLayout
-          Size="211.2,41.6"
+          Size="271.2,41.6"
           Id="Package\04_load_silver_customers\ole_dest_etl_error_rows"
-          TopLeft="419.230762983744,583.846145146169" />
+          TopLeft="422.00854060975,593.235033969769" />
         <NodeLayout
           Size="201.6,41.6"
           Id="Package\04_load_silver_customers\ole_dest_silver_customers"
-          TopLeft="49.9999992549419,575.384606810716" />
+          TopLeft="47.9166660354369,506.051273959518" />
         <NodeLayout
-          Size="246.4,41.6"
-          Id="Package\04_load_silver_customers\conditional_split_customers_records"
-          TopLeft="217.692304448439,401.538455555072" />
+          Size="244,41.6"
+          Id="Package\04_load_silver_customers\conditional_split_customers_validity"
+          TopLeft="212.831193602927,355.316233654273" />
         <EdgeLayout
           Id="Package\04_load_silver_customers.Paths[valid_customers]"
-          TopLeft="340.892304448439,443.138455555072">
+          TopLeft="295.497860269594,396.916233654273">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-190.092305193498,132.246151255644"
+              EndConnector="-146.781194234157,109.135040305245"
               Start="0,0"
-              End="-190.092305193498,124.746151255644">
+              End="-146.781194234157,101.635040305245">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,62.1230756278221" />
+                    End="0,40.0806025988611" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,62.1230756278221"
-                    Point2="0,66.1230756278221"
-                    Point3="-4,66.1230756278221" />
+                    Point1="0,40.0806025988611"
+                    Point2="0,44.0806025988611"
+                    Point3="-4,44.0806025988611" />
                   <mssgle:LineSegment
-                    End="-186.092305193498,66.1230756278221" />
+                    End="-142.781194234157,44.0806025988611" />
                   <mssgle:CubicBezierSegment
-                    Point1="-186.092305193498,66.1230756278221"
-                    Point2="-190.092305193498,66.1230756278221"
-                    Point3="-190.092305193498,70.1230756278221" />
+                    Point1="-142.781194234157,44.0806025988611"
+                    Point2="-146.781194234157,44.0806025988611"
+                    Point3="-146.781194234157,48.0806025988611" />
                   <mssgle:LineSegment
-                    End="-190.092305193498,124.746151255644" />
+                    End="-146.781194234157,101.635040305245" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-131.407734627999,71.1230756278221,72.7231640625,11.0625"
+              BoundingBox="-109.752179148329,49.0806025988611,72.7231640625,11.0625"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\04_load_silver_customers.Paths[Output 0]"
-          TopLeft="340.461535206208,366.984610536007">
+          TopLeft="336.889313856669,319.317944200808">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,34.5538450190654"
+              EndConnector="0,35.9982894534649"
               Start="0,0"
-              End="0,27.0538450190654">
+              End="0,28.4982894534649">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,27.0538450190654" />
+                    End="0,28.4982894534649" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\04_load_silver_customers.Paths[OLE DB Source Output]"
-          TopLeft="339.361535139153,104.353845242583">
+          TopLeft="336.069868870885,74.0205121201838">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,61.0307676776098"
+              EndConnector="0,45.1418788992106"
               Start="0,0"
-              End="0,53.5307676776098">
+              End="0,37.6418788992106">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,53.5307676776098" />
+                    End="0,37.6418788992106" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\04_load_silver_customers.Paths[invalid_customers]"
-          TopLeft="380.625637781773,443.138455555072">
+          TopLeft="374.164526936261,396.916233654273">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="140.17435595974,61.4769215409574"
+              EndConnector="184.235466805251,107.699143441757"
               Start="0,0"
-              End="140.17435595974,53.9769215409574">
+              End="184.235466805251,100.199143441757">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,20.8287437965415" />
+                    End="0,39.5006312272893" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,20.8287437965415"
-                    Point2="0,24.8287437965415"
-                    Point3="4,24.8287437965415" />
+                    Point1="0,39.5006312272893"
+                    Point2="0,43.5006312272893"
+                    Point3="4,43.5006312272893" />
                   <mssgle:LineSegment
-                    End="136.17435595974,24.8287437965415" />
+                    End="180.235466805251,43.5006312272893" />
                   <mssgle:CubicBezierSegment
-                    Point1="136.17435595974,24.8287437965415"
-                    Point2="140.17435595974,24.8287437965415"
-                    Point3="140.17435595974,28.8287437965415" />
+                    Point1="180.235466805251,43.5006312272893"
+                    Point2="184.235466805251,43.5006312272893"
+                    Point3="184.235466805251,47.5006312272893" />
                   <mssgle:LineSegment
-                    End="140.17435595974,53.9769215409574" />
+                    End="184.235466805251,100.199143441757" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="30.0860061048698,29.8287437965415,80.00234375,11.0625"
+              BoundingBox="52.1165615276257,48.5006312272893,80.00234375,11.0625"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\04_load_silver_customers.Paths[Derived Column Output1]"
-          TopLeft="522.815378362628,546.21537709603">
+          TopLeft="558.004267175631,546.21537709603">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,37.630768050139"
+              EndConnector="0,47.0196568737391"
               Start="0,0"
-              End="0,30.130768050139">
+              End="0,39.5196568737391">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,30.130768050139" />
+                    End="0,39.5196568737391" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\04_load_silver_customers.Paths[Derived Column Output]"
-          TopLeft="342.10768899505,286.9846117281">
+          TopLeft="337.746578832508,238.595723175701">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,38.399998807907"
+              EndConnector="0,39.1222210251071"
               Start="0,0"
-              End="0,30.899998807907">
+              End="0,31.6222210251071">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,30.899998807907" />
+                    End="0,31.6222210251071" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\04_load_silver_customers.Paths[Data Conversion Output]"
-          TopLeft="342.30768899505,206.984612920193">
+          TopLeft="336.404911539785,160.762391019394">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,38.3999988079071"
+              EndConnector="0,36.233332156307"
               Start="0,0"
-              End="0,30.8999988079071">
+              End="0,28.733332156307">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,30.8999988079071" />
+                    End="0,28.733332156307" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
