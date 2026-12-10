@@ -267,3 +267,48 @@ The SQL view handles initial review preparation by removing duplicate records ba
 SSIS performs additional identifier conversion, separates valid from invalid records, and manages the loading and error-routing processes.
 
 Valid records proceed to the Silver order reviews table, while invalid records are routed to etl.error_rows instead of being silently discarded.
+
+
+
+## 7. Products Transformation
+
+### Hybrid Transformation Approach
+
+The products dataset uses a hybrid approach combining SQL prepared views and SSIS Data Flow transformations. The prepared view handles initial cleansing, column name correction, data type conversion, and category translation, while SSIS performs additional identifier conversion, validation, error routing, and loading.
+
+### 1. SQL Prepared View
+
+**View:** [silver].[vw_products_prepared]  
+**Source:** [olist_dwh].[bronze].[products]  
+**Lookup source:** [olist_dwh].[bronze].[product_category_name_translation]
+
+The prepared view performs the following operations:
+
+- Corrects misspelled column names, changing product_name_lenght to product_name_length and product_description_lenght to product_description_length.
+- Converts product attributes to INT and product dimensions to DECIMAL(10,2) using TRY_CONVERT.
+- Joins products to the category translation table using product_category_name.
+- Replaces missing or empty English category translations with Unknown.
+- Preserves dwh_load_ts, dwh_source_file, and dwh_batch_id for data lineage.
+
+### 2. SSIS Data Flow
+
+**Data Flow Task:** 16_load_silver_products
+
+The Data Flow reads from [silver].[vw_products_prepared] and performs the following operations:
+
+| Component | Responsibility |
+|---|---|
+| ole_src_products_prepared_view | Reads prepared product records from the SQL view in olist_dwh. |
+| data_conversion_product_identifiers | Converts product identifier columns to the required data types. |
+| conditional_split_product_validity | Separates valid product records from invalid records. |
+| ole_dest_silver_products | Loads valid product records into the Silver products table. |
+| derived_column_product_error_metadata | Adds error-related metadata to invalid records before logging. |
+| ole_dest_etl_error_rows | Routes invalid product records to the shared ETL error destination. |
+
+### 3. How the Hybrid Approach Works
+
+The SQL view handles initial product preparation by correcting misspelled column names, converting numeric product attributes, joining English category translations, and replacing missing or empty translations with Unknown.
+
+SSIS performs additional product identifier conversion, separates valid from invalid records, and manages the loading and error-routing processes.
+
+Valid records proceed to the Silver products table, while invalid records are routed to etl.error_rows instead of being silently discarded.
