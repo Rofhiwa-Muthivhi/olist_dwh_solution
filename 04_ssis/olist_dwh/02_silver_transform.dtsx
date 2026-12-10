@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="230"
-  DTS:VersionGUID="{67316139-D673-4581-A419-161698F7283F}">
+  DTS:VersionBuild="233"
+  DTS:VersionGUID="{3E268D26-1777-41B2-A014-61EE71350724}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -11133,7 +11133,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{310CC007-85DA-4340-BD2B-8E52234DCCD9}"
-          SQLTask:SqlStatementSource="-- i am creating the category translation preparation view&#xA;CREATE OR ALTER VIEW silver.vw_product_category_name_translation_prepared&#xA;AS&#xA;&#xA;WITH original_translations AS&#xA;(&#xA;    SELECT&#xA;        LTRIM(RTRIM(column1)) AS product_category_name,&#xA;        LTRIM(RTRIM(column2)) AS product_category_name_english,&#xA;        MAX(TRY_CONVERT(DATETIME2(7), dwh_load_ts)) AS dwh_load_ts&#xA;    FROM olist_stg.bronze.product_category_name_translation&#xA;    WHERE NULLIF(LTRIM(RTRIM(column1)), '') IS NOT NULL&#xA;      AND NULLIF(LTRIM(RTRIM(column2)), '') IS NOT NULL&#xA;    GROUP BY&#xA;        LTRIM(RTRIM(column1)),&#xA;        LTRIM(RTRIM(column2))&#xA;),&#xA;&#xA;missing_translations AS&#xA;(&#xA;    SELECT&#xA;        CAST('pc_gamer' AS NVARCHAR(255)) AS product_category_name,&#xA;        CAST('PC Gamer' AS NVARCHAR(255)) AS product_category_name_english,&#xA;        CAST(SYSDATETIME() AS DATETIME2(7)) AS dwh_load_ts&#xA;&#xA;    UNION ALL&#xA;&#xA;    SELECT&#xA;        CAST('portateis_cozinha_e_preparadores_de_alimentos' AS NVARCHAR(255)),&#xA;        CAST('Kitchen and Food Preparation Appliances' AS NVARCHAR(255)),&#xA;        CAST(SYSDATETIME() AS DATETIME2(7))&#xA;)&#xA;&#xA;SELECT&#xA;    product_category_name,&#xA;    product_category_name_english,&#xA;    dwh_load_ts&#xA;FROM original_translations&#xA;&#xA;UNION ALL&#xA;&#xA;SELECT&#xA;    missing.product_category_name,&#xA;    missing.product_category_name_english,&#xA;    missing.dwh_load_ts&#xA;FROM missing_translations AS missing&#xA;WHERE NOT EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM original_translations AS original&#xA;    WHERE original.product_category_name = missing.product_category_name&#xA;);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="&#xA;USE [olist_dwh];&#xA;GO&#xA;&#xA;-- ============================================================&#xA;-- i am creating a preparation view for product category translations&#xA;-- this view cleans the original category translations and adds&#xA;-- the two missing category translations before loading them&#xA;-- into the silver layer&#xA;-- ============================================================&#xA;&#xA;CREATE OR ALTER VIEW [silver].[vw_product_category_name_translation_prepared]&#xA;AS&#xA;&#xA;-- select and clean the original category translations&#xA;-- remove unnecessary spaces and exclude records with missing category names or translations&#xA;-- retain the latest source load timestamp for each category translation&#xA;WITH original_translations AS&#xA;(&#xA;    SELECT&#xA;        LTRIM(RTRIM(column1)) AS product_category_name,&#xA;        LTRIM(RTRIM(column2)) AS product_category_name_english,&#xA;        MAX(TRY_CONVERT(DATETIME2(7), dwh_load_ts)) AS dwh_load_ts&#xA;    FROM [olist_dwh].[bronze].[product_category_name_translation]&#xA;    WHERE NULLIF(LTRIM(RTRIM(column1)), '') IS NOT NULL&#xA;      AND NULLIF(LTRIM(RTRIM(column2)), '') IS NOT NULL&#xA;    GROUP BY&#xA;        LTRIM(RTRIM(column1)),&#xA;        LTRIM(RTRIM(column2))&#xA;),&#xA;&#xA;-- add the two missing category translations that are not available in the original dataset&#xA;-- assign the Portuguese category names their corresponding English translations&#xA;-- use the current system timestamp as the load timestamp for these manually added records&#xA;missing_translations AS&#xA;(&#xA;    SELECT&#xA;        CAST('pc_gamer' AS NVARCHAR(255)) AS product_category_name,&#xA;        CAST('PC Gamer' AS NVARCHAR(255)) AS product_category_name_english,&#xA;        CAST(SYSDATETIME() AS DATETIME2(7)) AS dwh_load_ts&#xA;&#xA;    UNION ALL&#xA;&#xA;    SELECT&#xA;        CAST('portateis_cozinha_e_preparadores_de_alimentos' AS NVARCHAR(255)),&#xA;        CAST('Kitchen and Food Preparation Appliances' AS NVARCHAR(255)),&#xA;        CAST(SYSDATETIME() AS DATETIME2(7))&#xA;)&#xA;&#xA;-- combine the original category translations with the two missing translations&#xA;-- use not exists to ensure that manually added categories are only included when they are not already present in the original translations&#xA;SELECT&#xA;    product_category_name,&#xA;    product_category_name_english,&#xA;    dwh_load_ts&#xA;FROM original_translations&#xA;&#xA;UNION ALL&#xA;&#xA;SELECT&#xA;    missing.product_category_name,&#xA;    missing.product_category_name_english,&#xA;    missing.dwh_load_ts&#xA;FROM missing_translations AS missing&#xA;WHERE NOT EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM original_translations AS original&#xA;    WHERE original.product_category_name = missing.product_category_name&#xA;);&#xA;GO&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -11152,50 +11152,50 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
           version="1">
           <components>
             <component
-              refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation"
+              refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity"
               componentClassID="Microsoft.ConditionalSplit"
               contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
-              name="conditional_split_category_translation"
+              name="conditional_split_category_translation_validity"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation.Inputs[Conditional Split Input]"
+                  refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity.Inputs[Conditional Split Input]"
                   description="Input to the Conditional Split Transformation"
                   name="Conditional Split Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation.Inputs[Conditional Split Input].Columns[product_category_name]"
+                      refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity.Inputs[Conditional Split Input].Columns[product_category_name]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="product_category_name"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[product_category_name]" />
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[product_category_name]" />
                     <inputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation.Inputs[Conditional Split Input].Columns[product_category_name_english]"
+                      refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity.Inputs[Conditional Split Input].Columns[product_category_name_english]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="product_category_name_english"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[product_category_name_english]" />
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[product_category_name_english]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation.Outputs[invalid_output]"
+                  refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity.Outputs[invalid_output]"
                   description="Output 1 of the Conditional Split Transformation"
                   errorOrTruncationOperation="Computation"
                   errorRowDisposition="FailComponent"
                   exclusionGroup="1"
                   name="invalid_output"
-                  synchronousInputId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation.Inputs[Conditional Split Input]"
+                  synchronousInputId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity.Inputs[Conditional Split Input]"
                   truncationRowDisposition="FailComponent">
                   <properties>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
-                      name="Expression">[ISNULL](#{Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[product_category_name]}) || [TRIM](#{Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[product_category_name]}) == "" || [ISNULL](#{Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[product_category_name_english]}) || [TRIM](#{Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[product_category_name_english]}) == ""</property>
+                      name="Expression">[ISNULL](#{Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[product_category_name]}) || [TRIM](#{Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[product_category_name]}) == "" || [ISNULL](#{Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[product_category_name_english]}) || [TRIM](#{Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[product_category_name_english]}) == ""</property>
                     <property
                       containsID="true"
                       dataType="System.String"
@@ -11210,11 +11210,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation.Outputs[valid_output]"
+                  refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity.Outputs[valid_output]"
                   description="Default Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   name="valid_output"
-                  synchronousInputId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity.Inputs[Conditional Split Input]">
                   <properties>
                     <property
                       dataType="System.Boolean"
@@ -11223,23 +11223,23 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation.Outputs[Conditional Split Error Output]"
+                  refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity.Outputs[Conditional Split Error Output]"
                   description="Error Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Conditional Split Error Output"
-                  synchronousInputId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity.Inputs[Conditional Split Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      refId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -11248,15 +11248,15 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </outputs>
             </component>
             <component
-              refId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata"
+              refId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="derive_category_translation_error_metadata"
+              name="derived_column_category_translation_error_metadata"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Inputs[Derived Column Input]"
+                  refId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Inputs[Derived Column Input]"
                   description="Input to the Derived Column Transformation"
                   name="Derived Column Input">
                   <externalMetadataColumns />
@@ -11264,19 +11264,19 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Outputs[Derived Column Output]"
+                  refId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Outputs[Derived Column Output]"
                   description="Default Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   name="Derived Column Output"
-                  synchronousInputId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Outputs[Derived Column Output].Columns[package_name]"
+                      refId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Outputs[Derived Column Output].Columns[package_name]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="255"
-                      lineageId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Outputs[Derived Column Output].Columns[package_name]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Outputs[Derived Column Output].Columns[package_name]"
                       name="package_name"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -11294,12 +11294,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Outputs[Derived Column Output].Columns[source_table]"
+                      refId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Outputs[Derived Column Output].Columns[source_table]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="255"
-                      lineageId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Outputs[Derived Column Output].Columns[source_table]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Outputs[Derived Column Output].Columns[source_table]"
                       name="source_table"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -11317,12 +11317,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Outputs[Derived Column Output].Columns[error_column]"
+                      refId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Outputs[Derived Column Output].Columns[error_column]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="255"
-                      lineageId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Outputs[Derived Column Output].Columns[error_column]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Outputs[Derived Column Output].Columns[error_column]"
                       name="error_column"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -11340,12 +11340,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
+                      refId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="500"
-                      lineageId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Outputs[Derived Column Output].Columns[error_description]"
                       name="error_description"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -11366,23 +11366,23 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Outputs[Derived Column Error Output]"
+                  refId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Outputs[Derived Column Error Output]"
                   description="Error Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Derived Column Error Output"
-                  synchronousInputId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      refId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      refId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -11391,11 +11391,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </outputs>
             </component>
             <component
-              refId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation"
+              refId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
-              name="ole_dest_error_category_translation"
+              name="ole_dest_etl_error_rows"
               usesDispositions="true"
               version="4">
               <properties>
@@ -11448,7 +11448,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </properties>
               <connections>
                 <connection
-                  refId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Connections[OleDbConnection]"
+                  refId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -11456,48 +11456,48 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </connections>
               <inputs>
                 <input
-                  refId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Inputs[OLE DB Destination Input]"
+                  refId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Inputs[OLE DB Destination Input].Columns[product_category_name]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[product_category_name]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="product_category_name"
-                      externalMetadataColumnId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Inputs[OLE DB Destination Input].ExternalColumns[product_category_name]"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[product_category_name]" />
+                      externalMetadataColumnId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[product_category_name]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[product_category_name]" />
                     <inputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Inputs[OLE DB Destination Input].Columns[product_category_name_english]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[product_category_name_english]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="product_category_name_english"
-                      externalMetadataColumnId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Inputs[OLE DB Destination Input].ExternalColumns[product_category_name_english]"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[product_category_name_english]" />
+                      externalMetadataColumnId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[product_category_name_english]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[product_category_name_english]" />
                     <inputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Inputs[OLE DB Destination Input].Columns[dwh_load_ts]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].Columns[dwh_load_ts]"
                       cachedDataType="wstr"
                       cachedLength="27"
                       cachedName="dwh_load_ts"
-                      externalMetadataColumnId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Inputs[OLE DB Destination Input].ExternalColumns[dwh_load_ts]"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[dwh_load_ts]" />
+                      externalMetadataColumnId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[dwh_load_ts]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_load_ts]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Inputs[OLE DB Destination Input].ExternalColumns[product_category_name]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[product_category_name]"
                       dataType="wstr"
                       length="255"
                       name="product_category_name" />
                     <externalMetadataColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Inputs[OLE DB Destination Input].ExternalColumns[product_category_name_english]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[product_category_name_english]"
                       dataType="wstr"
                       length="255"
                       name="product_category_name_english" />
                     <externalMetadataColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Inputs[OLE DB Destination Input].ExternalColumns[dwh_load_ts]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input].ExternalColumns[dwh_load_ts]"
                       dataType="wstr"
                       length="27"
                       name="dwh_load_ts" />
@@ -11506,22 +11506,22 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -11607,21 +11607,21 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                       cachedLength="255"
                       cachedName="product_category_name"
                       externalMetadataColumnId="Package\20_load_silver_product_category_name_translation\ole_dest_silver_category_translation.Inputs[OLE DB Destination Input].ExternalColumns[product_category_name]"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[product_category_name]" />
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[product_category_name]" />
                     <inputColumn
                       refId="Package\20_load_silver_product_category_name_translation\ole_dest_silver_category_translation.Inputs[OLE DB Destination Input].Columns[product_category_name_english]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="product_category_name_english"
                       externalMetadataColumnId="Package\20_load_silver_product_category_name_translation\ole_dest_silver_category_translation.Inputs[OLE DB Destination Input].ExternalColumns[product_category_name_english]"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[product_category_name_english]" />
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[product_category_name_english]" />
                     <inputColumn
                       refId="Package\20_load_silver_product_category_name_translation\ole_dest_silver_category_translation.Inputs[OLE DB Destination Input].Columns[dwh_load_ts]"
                       cachedDataType="wstr"
                       cachedLength="27"
                       cachedName="dwh_load_ts"
                       externalMetadataColumnId="Package\20_load_silver_product_category_name_translation\ole_dest_silver_category_translation.Inputs[OLE DB Destination Input].ExternalColumns[dwh_load_ts]"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[dwh_load_ts]" />
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_load_ts]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -11669,11 +11669,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </outputs>
             </component>
             <component
-              refId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation"
+              refId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view"
               componentClassID="Microsoft.OLEDBSource"
               contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
               description="OLE DB Source"
-              name="ole_src_clean_category_translation"
+              name="ole_src_category_translation_prepared_view"
               usesDispositions="true"
               version="7">
               <properties>
@@ -11718,7 +11718,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </properties>
               <connections>
                 <connection
-                  refId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Connections[OleDbConnection]"
+                  refId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -11726,92 +11726,92 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
               </connections>
               <outputs>
                 <output
-                  refId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output]"
+                  refId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output]"
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[product_category_name]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[product_category_name]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].ExternalColumns[product_category_name]"
+                      externalMetadataColumnId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[product_category_name]"
                       length="255"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[product_category_name]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[product_category_name]"
                       name="product_category_name"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[product_category_name_english]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[product_category_name_english]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].ExternalColumns[product_category_name_english]"
+                      externalMetadataColumnId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[product_category_name_english]"
                       length="255"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[product_category_name_english]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[product_category_name_english]"
                       name="product_category_name_english"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[dwh_load_ts]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_load_ts]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].ExternalColumns[dwh_load_ts]"
+                      externalMetadataColumnId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[dwh_load_ts]"
                       length="27"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].Columns[dwh_load_ts]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].Columns[dwh_load_ts]"
                       name="dwh_load_ts"
                       truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].ExternalColumns[product_category_name]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[product_category_name]"
                       dataType="wstr"
                       length="255"
                       name="product_category_name" />
                     <externalMetadataColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].ExternalColumns[product_category_name_english]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[product_category_name_english]"
                       dataType="wstr"
                       length="255"
                       name="product_category_name_english" />
                     <externalMetadataColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output].ExternalColumns[dwh_load_ts]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output].ExternalColumns[dwh_load_ts]"
                       dataType="wstr"
                       length="27"
                       name="dwh_load_ts" />
                   </externalMetadataColumns>
                 </output>
                 <output
-                  refId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Error Output]"
+                  refId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Error Output]"
                   isErrorOut="true"
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Error Output].Columns[product_category_name]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Error Output].Columns[product_category_name]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Error Output].Columns[product_category_name]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Error Output].Columns[product_category_name]"
                       name="product_category_name" />
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Error Output].Columns[product_category_name_english]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Error Output].Columns[product_category_name_english]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Error Output].Columns[product_category_name_english]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Error Output].Columns[product_category_name_english]"
                       name="product_category_name_english" />
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Error Output].Columns[dwh_load_ts]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Error Output].Columns[dwh_load_ts]"
                       dataType="wstr"
                       length="27"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Error Output].Columns[dwh_load_ts]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Error Output].Columns[dwh_load_ts]"
                       name="dwh_load_ts" />
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      refId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -11823,24 +11823,24 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
           <paths>
             <path
               refId="Package\20_load_silver_product_category_name_translation.Paths[Derived Column Output]"
-              endId="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation.Inputs[OLE DB Destination Input]"
+              endId="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows.Inputs[OLE DB Destination Input]"
               name="Derived Column Output"
-              startId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Outputs[Derived Column Output]" />
+              startId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Outputs[Derived Column Output]" />
             <path
               refId="Package\20_load_silver_product_category_name_translation.Paths[invalid_output]"
-              endId="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata.Inputs[Derived Column Input]"
+              endId="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata.Inputs[Derived Column Input]"
               name="invalid_output"
-              startId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation.Outputs[invalid_output]" />
+              startId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity.Outputs[invalid_output]" />
             <path
               refId="Package\20_load_silver_product_category_name_translation.Paths[OLE DB Source Output]"
-              endId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation.Inputs[Conditional Split Input]"
+              endId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity.Inputs[Conditional Split Input]"
               name="OLE DB Source Output"
-              startId="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation.Outputs[OLE DB Source Output]" />
+              startId="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view.Outputs[OLE DB Source Output]" />
             <path
               refId="Package\20_load_silver_product_category_name_translation.Paths[valid_output]"
               endId="Package\20_load_silver_product_category_name_translation\ole_dest_silver_category_translation.Inputs[OLE DB Destination Input]"
               name="valid_output"
-              startId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation.Outputs[valid_output]" />
+              startId="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity.Outputs[valid_output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -14445,150 +14445,146 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="244.8,76"
-          Id="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation"
-          TopLeft="552.428563196745,427.999993622303" />
+          Size="322.4,41.6"
+          Id="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows"
+          TopLeft="493.76189740428,331.333328396082" />
         <NodeLayout
-          Size="283.2,72"
-          Id="Package\20_load_silver_product_category_name_translation\derive_category_translation_error_metadata"
-          TopLeft="532.714277776224,311.142852506467" />
+          Size="328,41.6"
+          Id="Package\20_load_silver_product_category_name_translation\derived_column_category_translation_error_metadata"
+          TopLeft="488.714278431875,247.809520116874" />
         <NodeLayout
-          Size="260.8,66.4"
-          Id="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation"
-          TopLeft="301.571424077664,77.7142845562527" />
+          Size="285.6,41.6"
+          Id="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view"
+          TopLeft="326.238090376769,35.0476185253689" />
         <NodeLayout
-          Size="247.2,67.2"
+          Size="247.2,41.6"
           Id="Package\20_load_silver_product_category_name_translation\ole_dest_silver_category_translation"
-          TopLeft="122.142855322787,318.99999524653" />
+          TopLeft="111.476188815066,244.333329692483" />
         <NodeLayout
-          Size="260,59.2"
-          Id="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation"
-          TopLeft="303.428566907133,191.71428285752" />
+          Size="289.6,41.6"
+          Id="Package\20_load_silver_product_category_name_translation\conditional_split_category_translation_validity"
+          TopLeft="323.42856660911,109.047617422683" />
         <EdgeLayout
           Id="Package\20_load_silver_product_category_name_translation.Paths[invalid_output]"
-          TopLeft="475.428566907133,250.91428285752">
+          TopLeft="515.161899942443,150.647617422683">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="198.885710869091,60.2285696489472"
+              EndConnector="137.552378489432,97.1619026941912"
               Start="0,0"
-              End="198.885710869091,52.7285696489472">
+              End="137.552378489432,89.6619026941912">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,20.31245013352" />
+                    End="0,35.1850750426024" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,20.31245013352"
-                    Point2="0,24.31245013352"
-                    Point3="4,24.31245013352" />
+                    Point1="0,35.1850750426024"
+                    Point2="0,39.1850750426024"
+                    Point3="4,39.1850750426024" />
                   <mssgle:LineSegment
-                    End="194.885710869091,24.31245013352" />
+                    End="133.552378489432,39.1850750426024" />
                   <mssgle:CubicBezierSegment
-                    Point1="194.885710869091,24.31245013352"
-                    Point2="198.885710869091,24.31245013352"
-                    Point3="198.885710869091,28.31245013352" />
+                    Point1="133.552378489432,39.1850750426024"
+                    Point2="137.552378489432,39.1850750426024"
+                    Point3="137.552378489432,43.1850750426024" />
                   <mssgle:LineSegment
-                    End="198.885710869091,52.7285696489472" />
+                    End="137.552378489432,89.6619026941912" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="67.5228749657955,29.31245013352,63.8399609375,11.609375"
+              BoundingBox="36.856208775966,44.1850750426024,63.8399609375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\20_load_silver_product_category_name_translation.Paths[Derived Column Output]"
-          TopLeft="674.571420486484,383.142852506467">
+          TopLeft="653.838087918077,289.409520116874">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,44.8571411158358"
+              EndConnector="0,41.9238082792081"
               Start="0,0"
-              End="0,37.3571411158358">
+              End="0,34.4238082792081">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,37.3571411158358" />
+                    End="0,34.4238082792081" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\20_load_silver_product_category_name_translation.Paths[valid_output]"
-          TopLeft="433.428566907133,250.91428285752">
+          TopLeft="421.295233275776,150.647617422683">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-187.685711584347,68.0857123890094"
+              EndConnector="-186.21904446071,93.6857122698007"
               Start="0,0"
-              End="-187.685711584347,60.5857123890094">
+              End="-186.21904446071,86.1857122698007">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,30.0428561945047" />
+                    End="0,33.7831389044141" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,30.0428561945047"
-                    Point2="0,34.0428561945047"
-                    Point3="-4,34.0428561945047" />
+                    Point1="0,33.7831389044141"
+                    Point2="0,37.7831389044141"
+                    Point3="-4,37.7831389044141" />
                   <mssgle:LineSegment
-                    End="-183.685711584347,34.0428561945047" />
+                    End="-182.21904446071,37.7831389044141" />
                   <mssgle:CubicBezierSegment
-                    Point1="-183.685711584347,34.0428561945047"
-                    Point2="-187.685711584347,34.0428561945047"
-                    Point3="-187.685711584347,38.0428561945047" />
+                    Point1="-182.21904446071,37.7831389044141"
+                    Point2="-186.21904446071,37.7831389044141"
+                    Point3="-186.21904446071,41.7831389044141" />
                   <mssgle:LineSegment
-                    End="-187.685711584347,60.5857123890094" />
+                    End="-186.21904446071,86.1857122698007" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-122.123246417173,39.0428561945047,56.56078125,11.609375"
+              BoundingBox="-121.389912855355,42.7831389044141,56.56078125,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\20_load_silver_product_category_name_translation.Paths[OLE DB Source Output]"
-          TopLeft="432.699995492399,144.114284556253">
+          TopLeft="468.633328492939,76.6476185253689">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,47.5999983012676"
+              EndConnector="0,32.3999988973138"
               Start="0,0"
-              End="0,40.0999983012676">
+              End="0,24.8999988973138">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,40.0999983012676" />
+                    End="0,24.8999988973138" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\20_load_silver_product_category_name_translation\ole_src_clean_category_translation">
+    design-time-name="Package\20_load_silver_product_category_name_translation\ole_src_category_translation_prepared_view">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -14601,7 +14597,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\20_load_silver_product_category_name_translation\ole_dest_error_category_translation">
+    design-time-name="Package\20_load_silver_product_category_name_translation\ole_dest_etl_error_rows">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
