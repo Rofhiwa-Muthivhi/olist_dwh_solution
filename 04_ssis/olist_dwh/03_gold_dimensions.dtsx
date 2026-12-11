@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="72"
-  DTS:VersionGUID="{393A0F35-E5F7-4DA8-8970-3BD92605457C}">
+  DTS:VersionBuild="73"
+  DTS:VersionGUID="{25C8C8A9-A6A4-4C29-892F-5DB18604BF21}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -2968,11 +2968,11 @@ WHERE order_status IS NOT NULL
           version="1">
           <components>
             <component
-              refId="Package\14_load_dim_payment_type\Lookup"
+              refId="Package\14_load_dim_payment_type\lookup_existing_payment_type"
               componentClassID="Microsoft.Lookup"
               contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
               description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
-              name="Lookup"
+              name="lookup_existing_payment_type"
               usesDispositions="true"
               version="6">
               <properties>
@@ -3028,7 +3028,7 @@ where [refTable].[payment_type] = ?</property>
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\14_load_dim_payment_type\OLE DB Source.Outputs[OLE DB Source Output].Columns[payment_type]};</property>
+                  name="ParameterMap">#{Package\14_load_dim_payment_type\ole_src_silver_payment_type.Outputs[OLE DB Source Output].Columns[payment_type]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -3040,7 +3040,7 @@ where [refTable].[payment_type] = ?</property>
               </properties>
               <connections>
                 <connection
-                  refId="Package\14_load_dim_payment_type\Lookup.Connections[OleDbConnection]"
+                  refId="Package\14_load_dim_payment_type\lookup_existing_payment_type.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="Connection manager used to access lookup data."
@@ -3048,16 +3048,16 @@ where [refTable].[payment_type] = ?</property>
               </connections>
               <inputs>
                 <input
-                  refId="Package\14_load_dim_payment_type\Lookup.Inputs[Lookup Input]"
+                  refId="Package\14_load_dim_payment_type\lookup_existing_payment_type.Inputs[Lookup Input]"
                   name="Lookup Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\14_load_dim_payment_type\Lookup.Inputs[Lookup Input].Columns[payment_type]"
+                      refId="Package\14_load_dim_payment_type\lookup_existing_payment_type.Inputs[Lookup Input].Columns[payment_type]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="payment_type"
-                      lineageId="Package\14_load_dim_payment_type\OLE DB Source.Outputs[OLE DB Source Output].Columns[payment_type]">
+                      lineageId="Package\14_load_dim_payment_type\ole_src_silver_payment_type.Outputs[OLE DB Source Output].Columns[payment_type]">
                       <properties>
                         <property
                           dataType="System.String"
@@ -3075,38 +3075,38 @@ where [refTable].[payment_type] = ?</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\14_load_dim_payment_type\Lookup.Outputs[Lookup Match Output]"
+                  refId="Package\14_load_dim_payment_type\lookup_existing_payment_type.Outputs[Lookup Match Output]"
                   errorOrTruncationOperation="Lookup"
                   exclusionGroup="1"
                   name="Lookup Match Output"
-                  synchronousInputId="Package\14_load_dim_payment_type\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\14_load_dim_payment_type\lookup_existing_payment_type.Inputs[Lookup Input]">
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\14_load_dim_payment_type\Lookup.Outputs[Lookup No Match Output]"
+                  refId="Package\14_load_dim_payment_type\lookup_existing_payment_type.Outputs[Lookup No Match Output]"
                   description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
                   exclusionGroup="1"
                   name="Lookup No Match Output"
-                  synchronousInputId="Package\14_load_dim_payment_type\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\14_load_dim_payment_type\lookup_existing_payment_type.Inputs[Lookup Input]">
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\14_load_dim_payment_type\Lookup.Outputs[Lookup Error Output]"
+                  refId="Package\14_load_dim_payment_type\lookup_existing_payment_type.Outputs[Lookup Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Lookup Error Output"
-                  synchronousInputId="Package\14_load_dim_payment_type\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\14_load_dim_payment_type\lookup_existing_payment_type.Inputs[Lookup Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\14_load_dim_payment_type\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      refId="Package\14_load_dim_payment_type\lookup_existing_payment_type.Outputs[Lookup Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\14_load_dim_payment_type\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      lineageId="Package\14_load_dim_payment_type\lookup_existing_payment_type.Outputs[Lookup Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\14_load_dim_payment_type\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      refId="Package\14_load_dim_payment_type\lookup_existing_payment_type.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\14_load_dim_payment_type\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\14_load_dim_payment_type\lookup_existing_payment_type.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -3115,11 +3115,11 @@ where [refTable].[payment_type] = ?</property>
               </outputs>
             </component>
             <component
-              refId="Package\14_load_dim_payment_type\OLE DB Destination"
+              refId="Package\14_load_dim_payment_type\ole_dest_gold_dim_payment_type"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
-              name="OLE DB Destination"
+              name="ole_dest_gold_dim_payment_type"
               usesDispositions="true"
               version="4">
               <properties>
@@ -3172,7 +3172,7 @@ where [refTable].[payment_type] = ?</property>
               </properties>
               <connections>
                 <connection
-                  refId="Package\14_load_dim_payment_type\OLE DB Destination.Connections[OleDbConnection]"
+                  refId="Package\14_load_dim_payment_type\ole_dest_gold_dim_payment_type.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -3180,29 +3180,29 @@ where [refTable].[payment_type] = ?</property>
               </connections>
               <inputs>
                 <input
-                  refId="Package\14_load_dim_payment_type\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  refId="Package\14_load_dim_payment_type\ole_dest_gold_dim_payment_type.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\14_load_dim_payment_type\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[payment_type]"
+                      refId="Package\14_load_dim_payment_type\ole_dest_gold_dim_payment_type.Inputs[OLE DB Destination Input].Columns[payment_type]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="payment_type"
-                      externalMetadataColumnId="Package\14_load_dim_payment_type\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[payment_type]"
-                      lineageId="Package\14_load_dim_payment_type\OLE DB Source.Outputs[OLE DB Source Output].Columns[payment_type]" />
+                      externalMetadataColumnId="Package\14_load_dim_payment_type\ole_dest_gold_dim_payment_type.Inputs[OLE DB Destination Input].ExternalColumns[payment_type]"
+                      lineageId="Package\14_load_dim_payment_type\ole_src_silver_payment_type.Outputs[OLE DB Source Output].Columns[payment_type]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\14_load_dim_payment_type\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[payment_type_key]"
+                      refId="Package\14_load_dim_payment_type\ole_dest_gold_dim_payment_type.Inputs[OLE DB Destination Input].ExternalColumns[payment_type_key]"
                       dataType="i4"
                       name="payment_type_key" />
                     <externalMetadataColumn
-                      refId="Package\14_load_dim_payment_type\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[payment_type]"
+                      refId="Package\14_load_dim_payment_type\ole_dest_gold_dim_payment_type.Inputs[OLE DB Destination Input].ExternalColumns[payment_type]"
                       codePage="1252"
                       dataType="str"
                       length="50"
@@ -3212,22 +3212,22 @@ where [refTable].[payment_type] = ?</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\14_load_dim_payment_type\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\14_load_dim_payment_type\ole_dest_gold_dim_payment_type.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\14_load_dim_payment_type\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\14_load_dim_payment_type\ole_dest_gold_dim_payment_type.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\14_load_dim_payment_type\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\14_load_dim_payment_type\ole_dest_gold_dim_payment_type.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\14_load_dim_payment_type\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\14_load_dim_payment_type\ole_dest_gold_dim_payment_type.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\14_load_dim_payment_type\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\14_load_dim_payment_type\ole_dest_gold_dim_payment_type.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\14_load_dim_payment_type\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\14_load_dim_payment_type\ole_dest_gold_dim_payment_type.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -3236,11 +3236,11 @@ where [refTable].[payment_type] = ?</property>
               </outputs>
             </component>
             <component
-              refId="Package\14_load_dim_payment_type\OLE DB Source"
+              refId="Package\14_load_dim_payment_type\ole_src_silver_payment_type"
               componentClassID="Microsoft.OLEDBSource"
               contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
               description="OLE DB Source"
-              name="OLE DB Source"
+              name="ole_src_silver_payment_type"
               usesDispositions="true"
               version="7">
               <properties>
@@ -3299,7 +3299,7 @@ WHERE payment_type IS NOT NULL
               </properties>
               <connections>
                 <connection
-                  refId="Package\14_load_dim_payment_type\OLE DB Source.Connections[OleDbConnection]"
+                  refId="Package\14_load_dim_payment_type\ole_src_silver_payment_type.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -3307,25 +3307,25 @@ WHERE payment_type IS NOT NULL
               </connections>
               <outputs>
                 <output
-                  refId="Package\14_load_dim_payment_type\OLE DB Source.Outputs[OLE DB Source Output]"
+                  refId="Package\14_load_dim_payment_type\ole_src_silver_payment_type.Outputs[OLE DB Source Output]"
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\14_load_dim_payment_type\OLE DB Source.Outputs[OLE DB Source Output].Columns[payment_type]"
+                      refId="Package\14_load_dim_payment_type\ole_src_silver_payment_type.Outputs[OLE DB Source Output].Columns[payment_type]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\14_load_dim_payment_type\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[payment_type]"
+                      externalMetadataColumnId="Package\14_load_dim_payment_type\ole_src_silver_payment_type.Outputs[OLE DB Source Output].ExternalColumns[payment_type]"
                       length="50"
-                      lineageId="Package\14_load_dim_payment_type\OLE DB Source.Outputs[OLE DB Source Output].Columns[payment_type]"
+                      lineageId="Package\14_load_dim_payment_type\ole_src_silver_payment_type.Outputs[OLE DB Source Output].Columns[payment_type]"
                       name="payment_type"
                       truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\14_load_dim_payment_type\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[payment_type]"
+                      refId="Package\14_load_dim_payment_type\ole_src_silver_payment_type.Outputs[OLE DB Source Output].ExternalColumns[payment_type]"
                       codePage="1252"
                       dataType="str"
                       length="50"
@@ -3333,27 +3333,27 @@ WHERE payment_type IS NOT NULL
                   </externalMetadataColumns>
                 </output>
                 <output
-                  refId="Package\14_load_dim_payment_type\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  refId="Package\14_load_dim_payment_type\ole_src_silver_payment_type.Outputs[OLE DB Source Error Output]"
                   isErrorOut="true"
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\14_load_dim_payment_type\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[payment_type]"
+                      refId="Package\14_load_dim_payment_type\ole_src_silver_payment_type.Outputs[OLE DB Source Error Output].Columns[payment_type]"
                       codePage="1252"
                       dataType="str"
                       length="50"
-                      lineageId="Package\14_load_dim_payment_type\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[payment_type]"
+                      lineageId="Package\14_load_dim_payment_type\ole_src_silver_payment_type.Outputs[OLE DB Source Error Output].Columns[payment_type]"
                       name="payment_type" />
                     <outputColumn
-                      refId="Package\14_load_dim_payment_type\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      refId="Package\14_load_dim_payment_type\ole_src_silver_payment_type.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\14_load_dim_payment_type\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      lineageId="Package\14_load_dim_payment_type\ole_src_silver_payment_type.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\14_load_dim_payment_type\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      refId="Package\14_load_dim_payment_type\ole_src_silver_payment_type.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\14_load_dim_payment_type\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\14_load_dim_payment_type\ole_src_silver_payment_type.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -3365,14 +3365,14 @@ WHERE payment_type IS NOT NULL
           <paths>
             <path
               refId="Package\14_load_dim_payment_type.Paths[Lookup No Match Output]"
-              endId="Package\14_load_dim_payment_type\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              endId="Package\14_load_dim_payment_type\ole_dest_gold_dim_payment_type.Inputs[OLE DB Destination Input]"
               name="Lookup No Match Output"
-              startId="Package\14_load_dim_payment_type\Lookup.Outputs[Lookup No Match Output]" />
+              startId="Package\14_load_dim_payment_type\lookup_existing_payment_type.Outputs[Lookup No Match Output]" />
             <path
               refId="Package\14_load_dim_payment_type.Paths[OLE DB Source Output]"
-              endId="Package\14_load_dim_payment_type\Lookup.Inputs[Lookup Input]"
+              endId="Package\14_load_dim_payment_type\lookup_existing_payment_type.Inputs[Lookup Input]"
               name="OLE DB Source Output"
-              startId="Package\14_load_dim_payment_type\OLE DB Source.Outputs[OLE DB Source Output]" />
+              startId="Package\14_load_dim_payment_type\ole_src_silver_payment_type.Outputs[OLE DB Source Output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -4506,20 +4506,20 @@ WHERE payment_type IS NOT NULL
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="171.2,41.6"
-          Id="Package\14_load_dim_payment_type\OLE DB Destination"
+          Size="236.8,41.6"
+          Id="Package\14_load_dim_payment_type\ole_dest_gold_dim_payment_type"
           TopLeft="364.999994561076,288.571424271379" />
         <NodeLayout
-          Size="152,41.6"
-          Id="Package\14_load_dim_payment_type\OLE DB Source"
+          Size="212.8,41.6"
+          Id="Package\14_load_dim_payment_type\ole_src_silver_payment_type"
           TopLeft="367.571423094188,82.8571416224753" />
         <NodeLayout
-          Size="149.6,41.6"
-          Id="Package\14_load_dim_payment_type\Lookup"
+          Size="221.6,41.6"
+          Id="Package\14_load_dim_payment_type\lookup_existing_payment_type"
           TopLeft="370.714280190212,179.999997317791" />
         <EdgeLayout
           Id="Package\14_load_dim_payment_type.Paths[OLE DB Source Output]"
-          TopLeft="444.5428516422,124.457141622475">
+          TopLeft="477.7428516422,124.457141622475">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -4536,32 +4536,30 @@ WHERE payment_type IS NOT NULL
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\14_load_dim_payment_type.Paths[Lookup No Match Output]"
-          TopLeft="448.057137375644,221.599997317791">
+          TopLeft="482.457137375644,221.599997317791">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,66.9714269535883"
+              EndConnector="0,66.971426953588"
               Start="0,0"
-              End="0,59.4714269535883">
+              End="0,59.471426953588">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,59.4714269535883" />
+                    End="0,59.471426953588" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-55.80638671875,23.9310259767941,111.6127734375,11.609375"
+              BoundingBox="-55.80638671875,23.931025976794,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -4569,7 +4567,7 @@ WHERE payment_type IS NOT NULL
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\14_load_dim_payment_type\OLE DB Destination">
+    design-time-name="Package\14_load_dim_payment_type\ole_dest_gold_dim_payment_type">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -4582,7 +4580,7 @@ WHERE payment_type IS NOT NULL
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\14_load_dim_payment_type\OLE DB Source">
+    design-time-name="Package\14_load_dim_payment_type\ole_src_silver_payment_type">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -4590,7 +4588,7 @@ WHERE payment_type IS NOT NULL
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\14_load_dim_payment_type\Lookup">
+    design-time-name="Package\14_load_dim_payment_type\lookup_existing_payment_type">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
