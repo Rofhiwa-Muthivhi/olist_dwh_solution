@@ -98,3 +98,72 @@ The SQL creation script establishes the geography dimension structure, including
 SSIS then reads the geography records through the OLE DB Source and transfers them to the Gold dimension through the OLE DB Destination.
 
 The unique index ensures that each ZIP code prefix is represented only once in the dimension, while the Unknown record provides a reference for locations that cannot be matched during fact table loading.
+
+
+
+## 3. Customer Dimension (dim_customer)
+
+### Slowly Changing Dimension Type 2 (SCD Type 2)
+
+The customer dimension uses SCD Type 2 to preserve customer location history. Instead of overwriting existing customer information, new records are created when a customer's tracked location attributes change.
+
+The business key is customer_unique_id, while customer_key is the surrogate key used to identify each customer version.
+
+### 1. SQL Table Creation
+
+**Script:** 01_create_dim_customer.sql  
+**Target:** [olist_dwh].[gold].[dim_customer]
+
+- Creates the customer dimension table if it does not exist.
+- Defines customer_key as an identity-based primary key.
+- Uses customer_unique_id as the business key.
+- Includes geography_key as a foreign key to dim_geography.
+- Stores customer city and state.
+- Includes valid_from, valid_to, and is_current to manage historical versions.
+- Creates a filtered unique index to ensure only one current record per customer.
+- Inserts an Unknown customer record with customer_key = -1.
+
+### 2. Customer Data Profiling
+
+**Purpose:** Examine customer records before implementing SCD Type 2.
+
+The profiling queries use:
+
+- [olist_dwh].[silver].[customers]
+- [olist_dwh].[silver].[orders]
+
+The analysis investigates repeated customer_unique_id values, changes in customer location attributes, and order purchase timestamps.
+
+The order timestamps provide chronological context for identifying when customer location observations first appear.
+
+### 3. SQL SCD Type 2 Loading
+
+**Purpose:** Generate customer history records.
+
+The loading script uses several SQL operations:
+
+- **Customer observations:** Groups customer records and identifies the earliest associated order timestamp.
+- **LAG():** Compares each observation with the previous customer location.
+- **Customer versions:** Retains the first observation and subsequent records where tracked location attributes change.
+- **LEAD():** Determines the end date of each historical version.
+- **Current record:** Sets is_current = 1 where valid_to is NULL.
+- **Transaction handling:** Uses TRY/CATCH, transactions, and rollback handling to protect the load.
+
+### 4. SSIS Implementation
+
+**Package:** 03_gold_dimensions.dtsx
+
+The customer dimension is orchestrated using two Execute SQL Tasks connected through precedence constraints.
+
+| SSIS component | Responsibility |
+|---|---|
+| 01_create_dim_customer | Executes the customer dimension creation script. |
+| 02_load_dim_customer | Executes the customer SCD Type 2 loading script. |
+
+No Data Flow Task is required for this implementation because the creation and transformation logic are handled directly in SQL.
+
+### 5. How the Approach Works
+
+The first task creates the customer dimension structure and its supporting constraints and indexes. The second task executes the SQL logic to identify customer location changes and generate historical versions.
+
+This approach keeps the transformation logic in SQL Server while SSIS manages execution order and orchestration.
