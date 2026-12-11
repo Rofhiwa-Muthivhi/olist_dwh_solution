@@ -82,7 +82,7 @@ These checks help establish that the source data has been loaded into the correc
 
 
 
-# Silver Data Lineage
+## Silver Data Lineage
 
 ## 1. Purpose
 
@@ -122,7 +122,7 @@ The process follows this sequence:
 
 Each dataset has its own preparation and loading tasks, allowing the individual data flows to be managed and maintained independently.
 
-## 4. Silver Data Lineage Diagram
+### 4. Silver Data Lineage Diagram
 
 ```mermaid
 flowchart TB
@@ -191,4 +191,133 @@ flowchart TB
     class V,D process;
     class S1,S2,S3,S4,S5,S6,S7,S8,S9 silver;
     class E error;
+```
+
+
+
+## Gold Dimensions Data Lineage
+
+## 1. Purpose
+
+I created this document to show how data moves from the Silver layer into the Gold dimensions of the Olist Data Warehouse.
+
+The Gold layer receives data from the Silver tables and processes it through SQL scripts and SSIS Data Flow Tasks. The resulting records are loaded into dimension tables within the Gold schema.
+
+The process also includes surrogate key generation, business key matching, Unknown records, and Lookup transformations to prevent duplicate dimension records.
+
+This document focuses on the movement of data and its destinations within the warehouse.
+
+## 2. Source-to-Destination Mapping
+
+The Gold layer contains seven dimensions. Each dimension has its own loading approach depending on the type of information being processed.
+
+| Source / Input | Processing Approach | Gold Destination |
+|---|---|---|
+| Independent SQL calendar generation | Recursive CTE and SQL date calculations | `olist_dwh.gold.dim_date` |
+| Silver customer records and orders | SQL profiling, chronological observations, and SCD Type 2 processing | `olist_dwh.gold.dim_customer` |
+| Silver seller records | Geography Lookup and existing seller Lookup | `olist_dwh.gold.dim_seller` |
+| Silver product and category translation data | SQL source query, category standardization, existing product Lookup, and insert/update processing | `olist_dwh.gold.dim_product` |
+| `olist_dwh.silver.orders` | DISTINCT, trimming, data type conversion, and existing status Lookup | `olist_dwh.gold.dim_order_status` |
+| `olist_dwh.silver.order_payments` | DISTINCT, trimming, data type conversion, and existing payment type Lookup | `olist_dwh.gold.dim_payment_type` |
+| Geography source records | Geography loading and dimension processing | `olist_dwh.gold.dim_geography` |
+
+The `dim_date` dimension is generated independently through SQL rather than extracted from the Silver layer.
+
+The customer dimension uses customer observations and order purchase timestamps to establish historical versions.
+
+The seller, product, order status, and payment type dimensions use Lookup transformations to identify existing records and manage new insertions or updates.
+
+## 3. Data Movement and Processing Flow
+
+The Gold dimension loading process is managed through the `03_gold_dimensions.dtsx` SSIS package, which is executed by the Master Package.
+
+The process follows these steps:
+
+1. SQL scripts create the Gold dimension tables and their supporting constraints, indexes, and Unknown records.
+2. The date dimension is generated directly through SQL.
+3. The customer dimension uses SQL transformations to identify customer location changes and generate SCD Type 2 historical records.
+4. OLE DB Sources retrieve incoming records for the dimensions that use SSIS Data Flow Tasks.
+5. Lookup transformations compare incoming business keys against existing Gold dimension records.
+6. New records are directed to their corresponding OLE DB Destinations.
+7. Existing product records follow the OLE DB Command update path for English category translations.
+8. Surrogate keys are generated automatically by SQL Server for newly inserted dimension records.
+
+Each dimension has its own loading process, allowing the individual dimensions to be managed and maintained independently.
+
+### 4. Gold Dimensions Data Lineage Diagram
+
+```mermaid
+flowchart TB
+
+    subgraph SILVER["SILVER LAYER | olist_dwh"]
+        S1["silver.customers"]
+        S2["silver.orders"]
+        S3["silver.sellers"]
+        S4["silver.products"]
+        S5["silver.product_category_name_translation"]
+        S6["silver.order_payments"]
+        S7["Silver Geography Source"]
+    end
+
+    subgraph PROCESS["GOLD PROCESSING | 03_gold_dimensions.dtsx"]
+        M["SQL Table Creation Scripts"]
+
+        D["SQL Calendar Generation"]
+        C["Customer SCD Type 2 Processing"]
+
+        G["Geography Lookup and Loading"]
+        SL["Seller Geography Lookup<br/>Existing Seller Lookup"]
+        P["Product Category Standardization<br/>Existing Product Lookup"]
+        OS["Order Status Extraction<br/>Existing Status Lookup"]
+        PT["Payment Type Extraction<br/>Existing Payment Type Lookup"]
+    end
+
+    subgraph GOLD["GOLD DIMENSIONS | olist_dwh"]
+        GD["gold.dim_date"]
+        GC["gold.dim_customer"]
+        GG["gold.dim_geography"]
+        GS["gold.dim_seller"]
+        GP["gold.dim_product"]
+        GOS["gold.dim_order_status"]
+        GPT["gold.dim_payment_type"]
+    end
+
+    S1 --> C
+    S2 --> C
+    C --> GC
+
+    S3 --> SL
+    GG --> SL
+    SL --> GS
+
+    S4 --> P
+    S5 --> P
+    P --> GP
+
+    S2 --> OS
+    OS --> GOS
+
+    S6 --> PT
+    PT --> GPT
+
+    S7 --> G
+    G --> GG
+
+    D --> GD
+
+    M -.-> GD
+    M -.-> GC
+    M -.-> GG
+    M -.-> GS
+    M -.-> GP
+    M -.-> GOS
+    M -.-> GPT
+
+    classDef silver fill:#7D8993,stroke:#59656E,color:#FFFFFF,stroke-width:2px;
+    classDef process fill:#858D95,stroke:#59656E,color:#FFFFFF,stroke-width:2px;
+    classDef gold fill:#D4AF37,stroke:#997C20,color:#000000,stroke-width:2px;
+
+    class S1,S2,S3,S4,S5,S6,S7 silver;
+    class M,D,C,G,SL,P,OS,PT process;
+    class GD,GC,GG,GS,GP,GOS,GPT gold;
 ```
