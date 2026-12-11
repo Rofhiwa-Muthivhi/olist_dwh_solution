@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="68"
-  DTS:VersionGUID="{480A59B9-13A8-4D7F-B0E4-C8A58B1F4D51}">
+  DTS:VersionBuild="70"
+  DTS:VersionGUID="{131AEE0D-BBFB-4512-8E11-45BC855584BB}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -1592,26 +1592,26 @@ FROM silver.sellers;</property>
           version="1">
           <components>
             <component
-              refId="Package\10_load_dim_products\Derived Column"
+              refId="Package\10_load_dim_products\derived_standardize_product_category"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="Derived Column"
+              name="derived_standardize_product_category"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\10_load_dim_products\Derived Column.Inputs[Derived Column Input]"
+                  refId="Package\10_load_dim_products\derived_standardize_product_category.Inputs[Derived Column Input]"
                   description="Input to the Derived Column Transformation"
                   name="Derived Column Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\10_load_dim_products\Derived Column.Inputs[Derived Column Input].Columns[product_category_name]"
+                      refId="Package\10_load_dim_products\derived_standardize_product_category.Inputs[Derived Column Input].Columns[product_category_name]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="product_category_name"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_category_name]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_category_name]"
                       truncationRowDisposition="FailComponent"
                       usageType="readWrite">
                       <properties>
@@ -1619,7 +1619,7 @@ FROM silver.sellers;</property>
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">[ISNULL](#{Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_category_name]}) || [TRIM](#{Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_category_name]}) == "" ? "Unknown" : #{Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_category_name]}</property>
+                          name="Expression">[ISNULL](#{Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_category_name]}) || [TRIM](#{Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_category_name]}) == "" ? "Unknown" : #{Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_category_name]}</property>
                         <property
                           containsID="true"
                           dataType="System.String"
@@ -1634,31 +1634,31 @@ FROM silver.sellers;</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\10_load_dim_products\Derived Column.Outputs[Derived Column Output]"
+                  refId="Package\10_load_dim_products\derived_standardize_product_category.Outputs[Derived Column Output]"
                   description="Default Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   name="Derived Column Output"
-                  synchronousInputId="Package\10_load_dim_products\Derived Column.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\10_load_dim_products\derived_standardize_product_category.Inputs[Derived Column Input]">
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\10_load_dim_products\Derived Column.Outputs[Derived Column Error Output]"
+                  refId="Package\10_load_dim_products\derived_standardize_product_category.Outputs[Derived Column Error Output]"
                   description="Error Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Derived Column Error Output"
-                  synchronousInputId="Package\10_load_dim_products\Derived Column.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\10_load_dim_products\derived_standardize_product_category.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\10_load_dim_products\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      refId="Package\10_load_dim_products\derived_standardize_product_category.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\10_load_dim_products\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      lineageId="Package\10_load_dim_products\derived_standardize_product_category.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      refId="Package\10_load_dim_products\derived_standardize_product_category.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\10_load_dim_products\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\10_load_dim_products\derived_standardize_product_category.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1667,11 +1667,11 @@ FROM silver.sellers;</property>
               </outputs>
             </component>
             <component
-              refId="Package\10_load_dim_products\Lookup"
+              refId="Package\10_load_dim_products\lookup_existing_product"
               componentClassID="Microsoft.Lookup"
               contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
               description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
-              name="Lookup"
+              name="lookup_existing_product"
               usesDispositions="true"
               version="6">
               <properties>
@@ -1727,7 +1727,7 @@ where [refTable].[product_id] = ?</property>
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_id]};</property>
+                  name="ParameterMap">#{Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_id]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -1739,7 +1739,7 @@ where [refTable].[product_id] = ?</property>
               </properties>
               <connections>
                 <connection
-                  refId="Package\10_load_dim_products\Lookup.Connections[OleDbConnection]"
+                  refId="Package\10_load_dim_products\lookup_existing_product.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="Connection manager used to access lookup data."
@@ -1747,16 +1747,16 @@ where [refTable].[product_id] = ?</property>
               </connections>
               <inputs>
                 <input
-                  refId="Package\10_load_dim_products\Lookup.Inputs[Lookup Input]"
+                  refId="Package\10_load_dim_products\lookup_existing_product.Inputs[Lookup Input]"
                   name="Lookup Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\10_load_dim_products\Lookup.Inputs[Lookup Input].Columns[product_id]"
+                      refId="Package\10_load_dim_products\lookup_existing_product.Inputs[Lookup Input].Columns[product_id]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="product_id"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_id]">
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_id]">
                       <properties>
                         <property
                           dataType="System.String"
@@ -1774,38 +1774,38 @@ where [refTable].[product_id] = ?</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\10_load_dim_products\Lookup.Outputs[Lookup Match Output]"
+                  refId="Package\10_load_dim_products\lookup_existing_product.Outputs[Lookup Match Output]"
                   errorOrTruncationOperation="Lookup"
                   exclusionGroup="1"
                   name="Lookup Match Output"
-                  synchronousInputId="Package\10_load_dim_products\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\10_load_dim_products\lookup_existing_product.Inputs[Lookup Input]">
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\10_load_dim_products\Lookup.Outputs[Lookup No Match Output]"
+                  refId="Package\10_load_dim_products\lookup_existing_product.Outputs[Lookup No Match Output]"
                   description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
                   exclusionGroup="1"
                   name="Lookup No Match Output"
-                  synchronousInputId="Package\10_load_dim_products\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\10_load_dim_products\lookup_existing_product.Inputs[Lookup Input]">
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\10_load_dim_products\Lookup.Outputs[Lookup Error Output]"
+                  refId="Package\10_load_dim_products\lookup_existing_product.Outputs[Lookup Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Lookup Error Output"
-                  synchronousInputId="Package\10_load_dim_products\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\10_load_dim_products\lookup_existing_product.Inputs[Lookup Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\10_load_dim_products\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      refId="Package\10_load_dim_products\lookup_existing_product.Outputs[Lookup Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\10_load_dim_products\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      lineageId="Package\10_load_dim_products\lookup_existing_product.Outputs[Lookup Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      refId="Package\10_load_dim_products\lookup_existing_product.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\10_load_dim_products\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\10_load_dim_products\lookup_existing_product.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1814,11 +1814,11 @@ where [refTable].[product_id] = ?</property>
               </outputs>
             </component>
             <component
-              refId="Package\10_load_dim_products\OLE DB Command"
+              refId="Package\10_load_dim_products\ole_cmd_update_product_category"
               componentClassID="Microsoft.OLEDBCommand"
               contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
               description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
-              name="OLE DB Command"
+              name="ole_cmd_update_product_category"
               usesDispositions="true"
               version="2">
               <properties>
@@ -1842,7 +1842,7 @@ WHERE product_id = ?</property>
               </properties>
               <connections>
                 <connection
-                  refId="Package\10_load_dim_products\OLE DB Command.Connections[OleDbConnection]"
+                  refId="Package\10_load_dim_products\ole_cmd_update_product_category.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -1850,32 +1850,32 @@ WHERE product_id = ?</property>
               </connections>
               <inputs>
                 <input
-                  refId="Package\10_load_dim_products\OLE DB Command.Inputs[OLE DB Command Input]"
+                  refId="Package\10_load_dim_products\ole_cmd_update_product_category.Inputs[OLE DB Command Input]"
                   errorOrTruncationOperation="Command Execution"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Command Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\10_load_dim_products\OLE DB Command.Inputs[OLE DB Command Input].Columns[product_category_name_english]"
+                      refId="Package\10_load_dim_products\ole_cmd_update_product_category.Inputs[OLE DB Command Input].Columns[product_category_name_english]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="product_category_name_english"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_category_name_english]" />
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_cmd_update_product_category.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_category_name_english]" />
                     <inputColumn
-                      refId="Package\10_load_dim_products\OLE DB Command.Inputs[OLE DB Command Input].Columns[product_id]"
+                      refId="Package\10_load_dim_products\ole_cmd_update_product_category.Inputs[OLE DB Command Input].Columns[product_id]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="product_id"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_id]" />
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_cmd_update_product_category.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_id]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      refId="Package\10_load_dim_products\ole_cmd_update_product_category.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
                       dataType="wstr"
                       length="255"
                       name="Param_0">
@@ -1887,7 +1887,7 @@ WHERE product_id = ?</property>
                       </properties>
                     </externalMetadataColumn>
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      refId="Package\10_load_dim_products\ole_cmd_update_product_category.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
                       codePage="1252"
                       dataType="str"
                       length="50"
@@ -1904,29 +1904,29 @@ WHERE product_id = ?</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\10_load_dim_products\OLE DB Command.Outputs[OLE DB Command Output]"
+                  refId="Package\10_load_dim_products\ole_cmd_update_product_category.Outputs[OLE DB Command Output]"
                   exclusionGroup="1"
                   name="OLE DB Command Output"
-                  synchronousInputId="Package\10_load_dim_products\OLE DB Command.Inputs[OLE DB Command Input]">
+                  synchronousInputId="Package\10_load_dim_products\ole_cmd_update_product_category.Inputs[OLE DB Command Input]">
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\10_load_dim_products\OLE DB Command.Outputs[OLE DB Command Error Output]"
+                  refId="Package\10_load_dim_products\ole_cmd_update_product_category.Outputs[OLE DB Command Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Command Error Output"
-                  synchronousInputId="Package\10_load_dim_products\OLE DB Command.Inputs[OLE DB Command Input]">
+                  synchronousInputId="Package\10_load_dim_products\ole_cmd_update_product_category.Inputs[OLE DB Command Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      refId="Package\10_load_dim_products\ole_cmd_update_product_category.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\10_load_dim_products\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      lineageId="Package\10_load_dim_products\ole_cmd_update_product_category.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      refId="Package\10_load_dim_products\ole_cmd_update_product_category.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\10_load_dim_products\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\10_load_dim_products\ole_cmd_update_product_category.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1935,11 +1935,11 @@ WHERE product_id = ?</property>
               </outputs>
             </component>
             <component
-              refId="Package\10_load_dim_products\OLE DB Destination"
+              refId="Package\10_load_dim_products\ole_dest_gold_dim_product"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
-              name="OLE DB Destination"
+              name="ole_dest_gold_dim_product"
               usesDispositions="true"
               version="4">
               <properties>
@@ -1992,7 +1992,7 @@ WHERE product_id = ?</property>
               </properties>
               <connections>
                 <connection
-                  refId="Package\10_load_dim_products\OLE DB Destination.Connections[OleDbConnection]"
+                  refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -2000,129 +2000,129 @@ WHERE product_id = ?</property>
               </connections>
               <inputs>
                 <input
-                  refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[product_id]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].Columns[product_id]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="product_id"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_id]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_id]" />
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_id]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_id]" />
                     <inputColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[product_category_name]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].Columns[product_category_name]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="product_category_name"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_category_name]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_category_name]" />
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_category_name]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_category_name]" />
                     <inputColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[product_name_length]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].Columns[product_name_length]"
                       cachedDataType="i4"
                       cachedName="product_name_length"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_name_length]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_name_length]" />
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_name_length]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_name_length]" />
                     <inputColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[product_description_length]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].Columns[product_description_length]"
                       cachedDataType="i4"
                       cachedName="product_description_length"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_description_length]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_description_length]" />
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_description_length]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_description_length]" />
                     <inputColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[product_photos_qty]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].Columns[product_photos_qty]"
                       cachedDataType="i4"
                       cachedName="product_photos_qty"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_photos_qty]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_photos_qty]" />
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_photos_qty]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_photos_qty]" />
                     <inputColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[product_weight_g]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].Columns[product_weight_g]"
                       cachedDataType="i4"
                       cachedName="product_weight_g"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_weight_g]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_weight_g]" />
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_weight_g]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_weight_g]" />
                     <inputColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[product_length_cm]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].Columns[product_length_cm]"
                       cachedDataType="numeric"
                       cachedName="product_length_cm"
                       cachedPrecision="10"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_length_cm]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_length_cm]" />
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_length_cm]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_length_cm]" />
                     <inputColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[product_height_cm]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].Columns[product_height_cm]"
                       cachedDataType="numeric"
                       cachedName="product_height_cm"
                       cachedPrecision="10"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_height_cm]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_height_cm]" />
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_height_cm]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_height_cm]" />
                     <inputColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[product_width_cm]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].Columns[product_width_cm]"
                       cachedDataType="numeric"
                       cachedName="product_width_cm"
                       cachedPrecision="10"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_width_cm]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_width_cm]" />
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_width_cm]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_width_cm]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_key]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_key]"
                       dataType="i4"
                       name="product_key" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_id]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_id]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="product_id" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_category_name]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_category_name]"
                       dataType="wstr"
                       length="255"
                       name="product_category_name" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_name_length]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_name_length]"
                       dataType="i4"
                       name="product_name_length" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_description_length]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_description_length]"
                       dataType="i4"
                       name="product_description_length" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_photos_qty]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_photos_qty]"
                       dataType="i4"
                       name="product_photos_qty" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_weight_g]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_weight_g]"
                       dataType="i4"
                       name="product_weight_g" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_length_cm]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_length_cm]"
                       dataType="numeric"
                       name="product_length_cm"
                       precision="10"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_height_cm]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_height_cm]"
                       dataType="numeric"
                       name="product_height_cm"
                       precision="10"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_width_cm]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_width_cm]"
                       dataType="numeric"
                       name="product_width_cm"
                       precision="10"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_category_name_english]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input].ExternalColumns[product_category_name_english]"
                       dataType="wstr"
                       length="255"
                       name="product_category_name_english" />
@@ -2131,22 +2131,22 @@ WHERE product_id = ?</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\10_load_dim_products\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\10_load_dim_products\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\10_load_dim_products\ole_dest_gold_dim_product.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\10_load_dim_products\ole_dest_gold_dim_product.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\10_load_dim_products\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\10_load_dim_products\ole_dest_gold_dim_product.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -2155,11 +2155,11 @@ WHERE product_id = ?</property>
               </outputs>
             </component>
             <component
-              refId="Package\10_load_dim_products\OLE DB Source"
+              refId="Package\10_load_dim_products\ole_src_silver_products"
               componentClassID="Microsoft.OLEDBSource"
               contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
               description="OLE DB Source"
-              name="OLE DB Source"
+              name="ole_src_silver_products"
               usesDispositions="true"
               version="7">
               <properties>
@@ -2221,7 +2221,7 @@ LEFT JOIN [silver].[product_category_name_translation] AS t
               </properties>
               <connections>
                 <connection
-                  refId="Package\10_load_dim_products\OLE DB Source.Connections[OleDbConnection]"
+                  refId="Package\10_load_dim_products\ole_src_silver_products.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -2229,239 +2229,239 @@ LEFT JOIN [silver].[product_category_name_translation] AS t
               </connections>
               <outputs>
                 <output
-                  refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output]"
+                  refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output]"
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_id]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_id]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_id]"
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_id]"
                       length="50"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_id]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_id]"
                       name="product_id"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_category_name]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_category_name]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_category_name]"
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_category_name]"
                       length="255"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_category_name]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_category_name]"
                       name="product_category_name"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_name_length]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_name_length]"
                       dataType="i4"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_name_length]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_name_length]"
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_name_length]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_name_length]"
                       name="product_name_length"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_description_length]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_description_length]"
                       dataType="i4"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_description_length]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_description_length]"
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_description_length]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_description_length]"
                       name="product_description_length"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_photos_qty]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_photos_qty]"
                       dataType="i4"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_photos_qty]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_photos_qty]"
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_photos_qty]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_photos_qty]"
                       name="product_photos_qty"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_weight_g]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_weight_g]"
                       dataType="i4"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_weight_g]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_weight_g]"
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_weight_g]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_weight_g]"
                       name="product_weight_g"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_length_cm]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_length_cm]"
                       dataType="numeric"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_length_cm]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_length_cm]"
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_length_cm]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_length_cm]"
                       name="product_length_cm"
                       precision="10"
                       scale="2"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_height_cm]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_height_cm]"
                       dataType="numeric"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_height_cm]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_height_cm]"
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_height_cm]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_height_cm]"
                       name="product_height_cm"
                       precision="10"
                       scale="2"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_width_cm]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_width_cm]"
                       dataType="numeric"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_width_cm]"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_width_cm]"
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_width_cm]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_width_cm]"
                       name="product_width_cm"
                       precision="10"
                       scale="2"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_category_name_english]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_category_name_english]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_category_name_english]"
+                      externalMetadataColumnId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_category_name_english]"
                       length="255"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].Columns[product_category_name_english]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].Columns[product_category_name_english]"
                       name="product_category_name_english"
                       truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_id]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_id]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="product_id" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_category_name]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_category_name]"
                       dataType="wstr"
                       length="255"
                       name="product_category_name" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_name_length]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_name_length]"
                       dataType="i4"
                       name="product_name_length" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_description_length]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_description_length]"
                       dataType="i4"
                       name="product_description_length" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_photos_qty]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_photos_qty]"
                       dataType="i4"
                       name="product_photos_qty" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_weight_g]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_weight_g]"
                       dataType="i4"
                       name="product_weight_g" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_length_cm]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_length_cm]"
                       dataType="numeric"
                       name="product_length_cm"
                       precision="10"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_height_cm]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_height_cm]"
                       dataType="numeric"
                       name="product_height_cm"
                       precision="10"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_width_cm]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_width_cm]"
                       dataType="numeric"
                       name="product_width_cm"
                       precision="10"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[product_category_name_english]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output].ExternalColumns[product_category_name_english]"
                       dataType="wstr"
                       length="255"
                       name="product_category_name_english" />
                   </externalMetadataColumns>
                 </output>
                 <output
-                  refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output]"
                   isErrorOut="true"
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_id]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_id]"
                       codePage="1252"
                       dataType="str"
                       length="50"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_id]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_id]"
                       name="product_id" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_category_name]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_category_name]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_category_name]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_category_name]"
                       name="product_category_name" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_category_name_english]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_category_name_english]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_category_name_english]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_category_name_english]"
                       name="product_category_name_english" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_name_length]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_name_length]"
                       dataType="i4"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_name_length]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_name_length]"
                       name="product_name_length" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_description_length]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_description_length]"
                       dataType="i4"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_description_length]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_description_length]"
                       name="product_description_length" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_photos_qty]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_photos_qty]"
                       dataType="i4"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_photos_qty]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_photos_qty]"
                       name="product_photos_qty" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_weight_g]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_weight_g]"
                       dataType="i4"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_weight_g]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_weight_g]"
                       name="product_weight_g" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_length_cm]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_length_cm]"
                       dataType="numeric"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_length_cm]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_length_cm]"
                       name="product_length_cm"
                       precision="10"
                       scale="2" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_height_cm]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_height_cm]"
                       dataType="numeric"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_height_cm]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_height_cm]"
                       name="product_height_cm"
                       precision="10"
                       scale="2" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_width_cm]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_width_cm]"
                       dataType="numeric"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[product_width_cm]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[product_width_cm]"
                       name="product_width_cm"
                       precision="10"
                       scale="2" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      refId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -2473,24 +2473,24 @@ LEFT JOIN [silver].[product_category_name_translation] AS t
           <paths>
             <path
               refId="Package\10_load_dim_products.Paths[Derived Column Output]"
-              endId="Package\10_load_dim_products\Lookup.Inputs[Lookup Input]"
+              endId="Package\10_load_dim_products\lookup_existing_product.Inputs[Lookup Input]"
               name="Derived Column Output"
-              startId="Package\10_load_dim_products\Derived Column.Outputs[Derived Column Output]" />
+              startId="Package\10_load_dim_products\derived_standardize_product_category.Outputs[Derived Column Output]" />
             <path
               refId="Package\10_load_dim_products.Paths[Lookup Match Output]"
-              endId="Package\10_load_dim_products\OLE DB Command.Inputs[OLE DB Command Input]"
+              endId="Package\10_load_dim_products\ole_cmd_update_product_category.Inputs[OLE DB Command Input]"
               name="Lookup Match Output"
-              startId="Package\10_load_dim_products\Lookup.Outputs[Lookup Match Output]" />
+              startId="Package\10_load_dim_products\lookup_existing_product.Outputs[Lookup Match Output]" />
             <path
               refId="Package\10_load_dim_products.Paths[Lookup No Match Output]"
-              endId="Package\10_load_dim_products\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              endId="Package\10_load_dim_products\ole_dest_gold_dim_product.Inputs[OLE DB Destination Input]"
               name="Lookup No Match Output"
-              startId="Package\10_load_dim_products\Lookup.Outputs[Lookup No Match Output]" />
+              startId="Package\10_load_dim_products\lookup_existing_product.Outputs[Lookup No Match Output]" />
             <path
               refId="Package\10_load_dim_products.Paths[OLE DB Source Output]"
-              endId="Package\10_load_dim_products\Derived Column.Inputs[Derived Column Input]"
+              endId="Package\10_load_dim_products\derived_standardize_product_category.Inputs[Derived Column Input]"
               name="OLE DB Source Output"
-              startId="Package\10_load_dim_products\OLE DB Source.Outputs[OLE DB Source Output]" />
+              startId="Package\10_load_dim_products\ole_src_silver_products.Outputs[OLE DB Source Output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -4208,130 +4208,138 @@ WHERE payment_type IS NOT NULL
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="171.2,41.6"
-          Id="Package\10_load_dim_products\OLE DB Destination"
-          TopLeft="196.923073988694,312.307687653945" />
+          Size="206.4,41.6"
+          Id="Package\10_load_dim_products\ole_dest_gold_dim_product"
+          TopLeft="87.9230756129206,292.807687944518" />
         <NodeLayout
-          Size="148.8,41.6"
-          Id="Package\10_load_dim_products\Lookup"
-          TopLeft="209.999996870756,203.076920050841" />
+          Size="256,41.6"
+          Id="Package\10_load_dim_products\lookup_existing_product"
+          TopLeft="223.49999666959,193.576920192402" />
         <NodeLayout
-          Size="152,41.6"
-          Id="Package\10_load_dim_products\OLE DB Source"
-          TopLeft="207.692304597451,46.769230072315" />
+          Size="260.8,41.6"
+          Id="Package\10_load_dim_products\ole_src_silver_products"
+          TopLeft="218.192304440989,32.7692302809313" />
         <NodeLayout
-          Size="152.8,41.6"
-          Id="Package\10_load_dim_products\Derived Column"
-          TopLeft="209.230766112988,131.538459578386" />
+          Size="258.4,41.6"
+          Id="Package\10_load_dim_products\derived_standardize_product_category"
+          TopLeft="221.730765926723,113.038459854058" />
         <NodeLayout
-          Size="167.2,41.6"
-          Id="Package\10_load_dim_products\OLE DB Command"
-          TopLeft="493.333306378789,262.599998173912" />
+          Size="241.6,41.6"
+          Id="Package\10_load_dim_products\ole_cmd_update_product_category"
+          TopLeft="486.333306483097,285.599997831185" />
         <EdgeLayout
           Id="Package\10_load_dim_products.Paths[Derived Column Output]"
-          TopLeft="285.015381491872,173.138459578386">
+          TopLeft="351.215381298157,154.638459854058">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,29.9384604724554"
+              EndConnector="0,38.9384603383445"
               Start="0,0"
-              End="0,22.4384604724554">
+              End="0,31.4384603383445">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,22.4384604724554" />
+                    End="0,31.4384603383445" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\10_load_dim_products.Paths[OLE DB Source Output]"
-          TopLeft="284.661535355219,88.369230072315">
+          TopLeft="349.761535183856,74.3692302809313">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,43.1692295060708"
+              EndConnector="0,38.6692295731262"
               Start="0,0"
-              End="0,35.6692295060708">
+              End="0,31.1692295731262">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,35.6692295060708" />
+                    End="0,31.1692295731262" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\10_load_dim_products.Paths[Lookup No Match Output]"
-          TopLeft="283.461535429725,244.676920050841">
+          TopLeft="310.166663336257,235.176920192402">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,67.6307676031039"
+              EndConnector="-119.043587723336,57.6307677521155"
               Start="0,0"
-              End="0,60.1307676031039">
+              End="-119.043587723336,50.1307677521155">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,60.1307676031039" />
+                    End="0,19.2670801483696" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.2670801483696"
+                    Point2="0,23.2670801483696"
+                    Point3="-4,23.2670801483696" />
+                  <mssgle:LineSegment
+                    End="-115.043587723336,23.2670801483696" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-115.043587723336,23.2670801483696"
+                    Point2="-119.043587723336,23.2670801483696"
+                    Point3="-119.043587723336,27.2670801483696" />
+                  <mssgle:LineSegment
+                    End="-119.043587723336,50.1307677521155" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-55.80638671875,24.260696301552,111.6127734375,11.609375"
+              BoundingBox="-115.328180580418,28.2670801483696,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\10_load_dim_products.Paths[Lookup Match Output]"
-          TopLeft="358.799996870756,223.876920050841">
+          TopLeft="392.833330002924,235.176920192402">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="134.533309508033,59.5230781230713"
+              EndConnector="214.299976480173,50.4230776387833"
               Start="0,0"
-              End="127.033309508033,59.5230781230713">
+              End="214.299976480173,42.9230776387833">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="63.2666547540167,0" />
+                    End="0,16.3571431460926" />
                   <mssgle:CubicBezierSegment
-                    Point1="63.2666547540167,0"
-                    Point2="67.2666547540167,0"
-                    Point3="67.2666547540167,4" />
+                    Point1="0,16.3571431460926"
+                    Point2="0,20.3571431460926"
+                    Point3="4,20.3571431460926" />
                   <mssgle:LineSegment
-                    End="67.2666547540167,55.5230781230713" />
+                    End="210.299976480173,20.3571431460926" />
                   <mssgle:CubicBezierSegment
-                    Point1="67.2666547540167,55.5230781230713"
-                    Point2="67.2666547540167,59.5230781230713"
-                    Point3="71.2666547540167,59.5230781230713" />
+                    Point1="210.299976480173,20.3571431460926"
+                    Point2="214.299976480173,20.3571431460926"
+                    Point3="214.299976480173,24.3571431460926" />
                   <mssgle:LineSegment
-                    End="127.033309508033,59.5230781230713" />
+                    End="214.299976480173,42.9230776387833" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="19.0752680352667,-17.609375,96.3827734375,11.609375"
+              BoundingBox="58.9586015213366,25.3571431460926,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -4339,7 +4347,7 @@ WHERE payment_type IS NOT NULL
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\10_load_dim_products\Lookup">
+    design-time-name="Package\10_load_dim_products\lookup_existing_product">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -4362,7 +4370,7 @@ WHERE payment_type IS NOT NULL
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\10_load_dim_products\OLE DB Source">
+    design-time-name="Package\10_load_dim_products\ole_src_silver_products">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -4370,7 +4378,7 @@ WHERE payment_type IS NOT NULL
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\10_load_dim_products\OLE DB Destination">
+    design-time-name="Package\10_load_dim_products\ole_dest_gold_dim_product">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
