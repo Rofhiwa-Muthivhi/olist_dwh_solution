@@ -56,3 +56,45 @@ SSIS controls the execution sequence through precedence constraints, ensuring th
 Since the calendar generation and loading operations are handled directly in SQL Server, no SSIS Data Flow Task is required for this dimension.
 
 The resulting date dimension provides a common calendar reference for the Gold fact tables and supports consistent time-based business analysis.
+
+
+
+## 2. Geography Dimension (dim_geography)
+
+### 1. SQL Implementation
+
+**Table:** [gold].[dim_geography]  
+**Database:** [olist_dwh]  
+**Source:** Silver geography data (exact source object to be confirmed).
+
+The geography dimension stores geographical information used to identify customer and seller locations.
+
+The table uses geography_key as an automatically generated surrogate primary key and geography_zip_code_prefix as its business key.
+
+The implementation includes:
+
+- A unique nonclustered index on geography_zip_code_prefix to prevent duplicate geographical prefixes.
+- Latitude and longitude coordinates to provide geographical location details.
+- City and state attributes for geographical analysis.
+- An Unknown record with geography_key = -1 for unmatched customer and seller locations.
+- An IF NOT EXISTS check to prevent duplicate insertion of the Unknown record.
+
+### 2. SSIS Implementation
+
+**Package:** 03_gold_dimensions.dtsx  
+**Data Flow Task:** 04_load_dim_geography
+
+The geography dimension is populated using an SSIS Data Flow Task containing an OLE DB Source and an OLE DB Destination.
+
+| Component | Responsibility |
+|---|---|
+| ole_src_silver_geography | Reads geography records from the configured Silver source. |
+| ole_dest_gold_dim_geography | Inserts the geography records into [gold].[dim_geography]. |
+
+### 3. How the Approach Works
+
+The SQL creation script establishes the geography dimension structure, including its surrogate key, business key constraint, and Unknown record.
+
+SSIS then reads the geography records through the OLE DB Source and transfers them to the Gold dimension through the OLE DB Destination.
+
+The unique index ensures that each ZIP code prefix is represented only once in the dimension, while the Unknown record provides a reference for locations that cannot be matched during fact table loading.
