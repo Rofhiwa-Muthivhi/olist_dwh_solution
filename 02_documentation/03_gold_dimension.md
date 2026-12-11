@@ -328,3 +328,49 @@ The source retrieves standardized, distinct order statuses from the Silver order
 The Lookup compares incoming statuses against the existing Gold dimension. Existing statuses are not inserted again, while unmatched statuses are sent to the OLE DB Destination.
 
 SQL Server automatically generates the surrogate key for each newly inserted status.
+
+
+
+## 7. Payment Type Dimension (dim_payment_type)
+
+### Insert-Only Loading Approach
+
+The payment type dimension stores distinct payment methods used in customer transactions. Each payment method is identified by its business value, while payment_type_key provides the warehouse surrogate key.
+
+### 1. SQL Table Creation
+
+**Script:** 05_create_dim_payment_type.sql  
+**Target:** [olist_dwh].[gold].[dim_payment_type]
+
+- Creates the payment type dimension if it does not exist.
+- Defines payment_type_key as an identity-based primary key.
+- Uses payment_type as the business key.
+- Creates a unique index to prevent duplicate payment types.
+- Inserts an Unknown payment type record with payment_type_key = -1.
+
+### 2. SSIS Implementation
+
+**Package:** 03_gold_dimensions.dtsx  
+**Data Flow Task:** 14_load_dim_payment_type
+
+| SSIS component | Responsibility |
+|---|---|
+| ole_src_silver_payment_type | Retrieves distinct payment types from silver.order_payments. |
+| lkp_existing_payment_type | Checks whether each incoming payment type already exists in gold.dim_payment_type. |
+| ole_dest_gold_dim_payment_type | Inserts new payment types received through the Lookup No Match Output. |
+
+### 3. Payment Type Extraction and Transformation
+
+The OLE DB Source uses a SQL query to:
+
+- Retrieve distinct payment types.
+- Remove leading and trailing spaces using LTRIM() and RTRIM().
+- Convert values to VARCHAR(50) to match the Gold column data type.
+
+### 4. How the Approach Works
+
+The source retrieves distinct payment types from the Silver payment records.
+
+The Lookup compares incoming payment types against the existing Gold dimension. Existing payment types are not inserted again, while unmatched payment types are sent to the OLE DB Destination.
+
+SQL Server automatically generates the surrogate key for each newly inserted payment type.
