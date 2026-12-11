@@ -167,3 +167,54 @@ No Data Flow Task is required for this implementation because the creation and t
 The first task creates the customer dimension structure and its supporting constraints and indexes. The second task executes the SQL logic to identify customer location changes and generate historical versions.
 
 This approach keeps the transformation logic in SQL Server while SSIS manages execution order and orchestration.
+
+
+
+## 4. Seller Dimension (dim_seller)
+
+### Insert-Only Dimension Loading Approach
+
+The seller dimension uses an insert-only loading approach. Each seller is identified by the source system's seller_id, while seller_key provides the warehouse surrogate key.
+
+The dimension also connects sellers to the shared geography dimension through geography_key.
+
+### 1. SQL Table Creation
+
+**Script:** 01_create_dim_seller.sql  
+**Target:** [olist_dwh].[gold].[dim_seller]
+
+- Creates the seller dimension table if it does not exist.
+- Defines seller_key as an identity-based primary key.
+- Uses seller_id as the business key.
+- Includes geography_key as a foreign key to dim_geography.
+- Stores seller city and state.
+- Creates a unique index on seller_id.
+- Inserts an Unknown seller record with seller_key = -1.
+
+### 2. SSIS Implementation
+
+**Package:** 03_gold_dimensions.dtsx  
+**Data Flow Task:** 08_load_dim_sellers
+
+The seller loading process uses the following components:
+
+| SSIS component | Responsibility |
+|---|---|
+| ole_src_silver_sellers | Provides the incoming seller records. |
+| lkp_geography_key | Matches seller ZIP code prefixes against dim_geography and retrieves geography_key. |
+| drv_unknown_geography_key | Processes records that do not match the geography Lookup. |
+| union_seller_records | Combines the geography Lookup match output and the Derived Column output. |
+| lkp_existing_seller | Checks whether each seller already exists in dim_seller. |
+| ole_dest_gold_dim_seller | Receives seller records from the second Lookup's no-match output for insertion. |
+
+Both Lookup transformations use Full Cache and redirect unmatched records to their respective no-match outputs.
+
+### 3. How the Approach Works
+
+The incoming seller records are first matched against the geography dimension to resolve their geographical surrogate keys.
+
+The two geography output paths are combined through Union All. The resulting records are checked against the existing seller dimension.
+
+Only records that do not match an existing seller_id are sent to the destination. This prevents existing sellers from being inserted again.
+
+The process is orchestrated through SSIS, while the Lookup transformations handle geography resolution and duplicate seller detection.
