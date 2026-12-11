@@ -321,3 +321,139 @@ flowchart TB
     class M,D,C,G,SL,P,OS,PT process;
     class GD,GC,GG,GS,GP,GOS,GPT gold;
 ```
+
+
+
+# Gold Facts Data Lineage
+
+## 1. Purpose
+
+I created this document to show how data moves from the Silver layer into the Gold fact tables of the Olist Data Warehouse.
+
+The Gold fact layer receives transactional data from the Silver tables and processes it through SQL scripts and SSIS Data Flow Tasks. The resulting records are loaded into fact tables within the Gold schema.
+
+The process includes dimension Lookup transformations, surrogate key resolution, Unknown key assignment, calculated business measures, and error handling.
+
+This document focuses on the movement of data from its sources, through the Gold processing stage, and into its final fact table destinations.
+
+## 2. Source-to-Destination Mapping
+
+The Gold layer contains three fact tables. Each fact table represents a different business process and has its own defined grain.
+
+| Source / Input | Processing Approach | Gold Destination |
+|---|---|---|
+| olist_dwh.silver.order_items, silver.orders, and silver.customers | SQL source query, customer SCD Type 2 matching, product, seller, date and order status Lookups, and delivery measure calculations | olist_dwh.gold.fact_sales |
+| olist_dwh.silver.order_payments | Date and payment type Lookups, Unknown key assignment, and unmatched lookup error handling | olist_dwh.gold.fact_payments |
+| olist_dwh.silver.order_reviews | Review-level processing and dimension key resolution | olist_dwh.gold.fact_reviews |
+
+The sales fact table stores one record per order item.
+
+The payments fact table stores one record per payment line per order.
+
+The reviews fact table stores one record per review.
+
+The three fact tables are maintained separately to preserve their individual grains and prevent duplication when analysing different transactional processes.
+
+## 3. Data Movement and Processing Flow
+
+The Gold fact loading process is managed through the 04_gold_facts.dtsx SSIS package, which is executed by the Master Package.
+
+The process follows these steps:
+
+1. SQL scripts create the Gold fact tables and their supporting primary keys, foreign keys, and constraints.
+2. The fact tables are cleared before the loading process begins.
+3. OLE DB Sources retrieve transactional records from the relevant Silver tables.
+4. Lookup transformations resolve incoming business keys against the existing Gold dimensions.
+5. The sales fact process resolves customer, product, seller, date, and order status keys.
+6. The payments fact process resolves date and payment type keys.
+7. Unknown surrogate keys are assigned where applicable when dimension lookups return no matching record.
+8. Conditional Split and Derived Column transformations prepare unmatched lookup records for ETL error logging.
+9. OLE DB Destinations load the transformed records into their respective Gold fact tables.
+10. Error records are written to etl.error_rows for auditing and investigation.
+
+Each fact table has its own loading process, allowing sales, payments, and reviews to maintain their separate transactional grains.
+
+### 4. Gold Facts Data Lineage Diagram
+
+```mermaid
+flowchart TB
+
+    subgraph SILVER["SILVER LAYER | olist_dwh"]
+        S1["silver.order_items"]
+        S2["silver.orders"]
+        S3["silver.customers"]
+        S4["silver.order_payments"]
+        S5["silver.order_reviews"]
+    end
+
+    subgraph DIMENSIONS["GOLD DIMENSIONS | Lookup Sources"]
+        D1["gold.dim_customer"]
+        D2["gold.dim_product"]
+        D3["gold.dim_seller"]
+        D4["gold.dim_date"]
+        D5["gold.dim_order_status"]
+        D6["gold.dim_payment_type"]
+    end
+
+    subgraph PROCESS["GOLD FACT PROCESSING | 04_gold_facts.dtsx"]
+        M["SQL Fact Table Creation"]
+        CL["Clear Fact Tables"]
+
+        FS["Sales Extraction<br/>Customer SCD Type 2 Matching<br/>Product, Seller, Date and Status Lookups<br/>Delivery Measure Calculations"]
+
+        FP["Payment Extraction<br/>Date and Payment Type Lookups<br/>Unknown Key Assignment"]
+
+        FR["Review-Level Processing<br/>Dimension Key Resolution"]
+
+        ER["Unmatched Lookup Handling<br/>Conditional Split and Derived Column"]
+    end
+
+    subgraph GOLD["GOLD FACT TABLES | olist_dwh"]
+        F1["gold.fact_sales"]
+        F2["gold.fact_payments"]
+        F3["gold.fact_reviews"]
+        E["etl.error_rows"]
+    end
+
+    S1 --> FS
+    S2 --> FS
+    S3 --> FS
+
+    D1 --> FS
+    D2 --> FS
+    D3 --> FS
+    D4 --> FS
+    D5 --> FS
+
+    S4 --> FP
+    D4 --> FP
+    D6 --> FP
+
+    S5 --> FR
+
+    FS --> F1
+    FP --> F2
+    FR --> F3
+
+    FS -.-> ER
+    FP -.-> ER
+    FR -.-> ER
+    ER --> E
+
+    M --> CL
+    CL --> FS
+    CL --> FP
+    CL --> FR
+
+    classDef silver fill:#7D8993,stroke:#59656E,color:#FFFFFF,stroke-width:2px;
+    classDef dimensions fill:#D4AF37,stroke:#997C20,color:#000000,stroke-width:2px;
+    classDef process fill:#858D95,stroke:#59656E,color:#FFFFFF,stroke-width:2px;
+    classDef gold fill:#D4AF37,stroke:#997C20,color:#000000,stroke-width:2px;
+    classDef audit fill:#6B7280,stroke:#374151,color:#FFFFFF,stroke-width:2px;
+
+    class S1,S2,S3,S4,S5 silver;
+    class D1,D2,D3,D4,D5,D6 dimensions;
+    class M,CL,FS,FP,FR,ER process;
+    class F1,F2,F3 gold;
+    class E audit;
+```
