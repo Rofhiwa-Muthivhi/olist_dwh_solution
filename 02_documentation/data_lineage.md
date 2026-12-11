@@ -213,15 +213,15 @@ The Gold layer contains seven dimensions. Each dimension has its own loading app
 
 | Source / Input | Processing Approach | Gold Destination |
 |---|---|---|
-| Independent SQL calendar generation | Recursive CTE and SQL date calculations | `olist_dwh.gold.dim_date` |
-| Silver customer records and orders | SQL profiling, chronological observations, and SCD Type 2 processing | `olist_dwh.gold.dim_customer` |
-| Silver seller records | Geography Lookup and existing seller Lookup | `olist_dwh.gold.dim_seller` |
-| Silver product and category translation data | SQL source query, category standardization, existing product Lookup, and insert/update processing | `olist_dwh.gold.dim_product` |
-| `olist_dwh.silver.orders` | DISTINCT, trimming, data type conversion, and existing status Lookup | `olist_dwh.gold.dim_order_status` |
-| `olist_dwh.silver.order_payments` | DISTINCT, trimming, data type conversion, and existing payment type Lookup | `olist_dwh.gold.dim_payment_type` |
-| Geography source records | Geography loading and dimension processing | `olist_dwh.gold.dim_geography` |
+| Independent SQL calendar generation | Recursive CTE and SQL date calculations | olist_dwh.gold.dim_date |
+| Silver customer records and orders | SQL profiling, chronological observations, and SCD Type 2 processing | olist_dwh.gold.dim_customer |
+| Silver seller records | Geography Lookup and existing seller Lookup | olist_dwh.gold.dim_seller |
+| Silver product and category translation data | SQL source query, category standardization, existing product Lookup, and insert/update processing | olist_dwh.gold.dim_product |
+| olist_dwh.silver.orders | DISTINCT, trimming, data type conversion, and existing status Lookup | olist_dwh.gold.dim_order_status |
+| olist_dwh.silver.order_payments | DISTINCT, trimming, data type conversion, and existing payment type Lookup | olist_dwh.gold.dim_payment_type |
+| Geography source records | Geography loading and dimension processing | olist_dwh.gold.dim_geography |
 
-The `dim_date` dimension is generated independently through SQL rather than extracted from the Silver layer.
+The dim_date dimension is generated independently through SQL rather than extracted from the Silver layer.
 
 The customer dimension uses customer observations and order purchase timestamps to establish historical versions.
 
@@ -229,7 +229,7 @@ The seller, product, order status, and payment type dimensions use Lookup transf
 
 ## 3. Data Movement and Processing Flow
 
-The Gold dimension loading process is managed through the `03_gold_dimensions.dtsx` SSIS package, which is executed by the Master Package.
+The Gold dimension loading process is managed through the 03_gold_dimensions.dtsx SSIS package, which is executed by the Master Package.
 
 The process follows these steps:
 
