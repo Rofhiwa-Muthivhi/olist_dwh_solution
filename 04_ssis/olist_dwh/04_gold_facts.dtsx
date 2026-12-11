@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="85"
-  DTS:VersionGUID="{F60E1361-96FA-4146-BD1B-E8C595575C99}">
+  DTS:VersionBuild="87"
+  DTS:VersionGUID="{A0572F35-C3C9-45DE-B009-28844D9B52C1}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -4260,11 +4260,11 @@ WHERE oi.order_id IS NOT NULL;</property>
           version="1">
           <components>
             <component
-              refId="Package\06_load_fact_reviews\Lookup"
+              refId="Package\06_load_fact_reviews\lookup_dim_date"
               componentClassID="Microsoft.Lookup"
               contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
               description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
-              name="Lookup"
+              name="lookup_dim_date"
               usesDispositions="true"
               version="6">
               <properties>
@@ -4322,7 +4322,7 @@ where [refTable].[full_date] = ?</property>
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_purchase_date]};</property>
+                  name="ParameterMap">#{Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[order_purchase_date]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -4334,7 +4334,7 @@ where [refTable].[full_date] = ?</property>
               </properties>
               <connections>
                 <connection
-                  refId="Package\06_load_fact_reviews\Lookup.Connections[OleDbConnection]"
+                  refId="Package\06_load_fact_reviews\lookup_dim_date.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="Connection manager used to access lookup data."
@@ -4342,15 +4342,15 @@ where [refTable].[full_date] = ?</property>
               </connections>
               <inputs>
                 <input
-                  refId="Package\06_load_fact_reviews\Lookup.Inputs[Lookup Input]"
+                  refId="Package\06_load_fact_reviews\lookup_dim_date.Inputs[Lookup Input]"
                   name="Lookup Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\06_load_fact_reviews\Lookup.Inputs[Lookup Input].Columns[order_purchase_date]"
+                      refId="Package\06_load_fact_reviews\lookup_dim_date.Inputs[Lookup Input].Columns[order_purchase_date]"
                       cachedDataType="wstr"
                       cachedLength="10"
                       cachedName="order_purchase_date"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_purchase_date]">
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[order_purchase_date]">
                       <properties>
                         <property
                           dataType="System.String"
@@ -4368,17 +4368,17 @@ where [refTable].[full_date] = ?</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\06_load_fact_reviews\Lookup.Outputs[Lookup Match Output]"
+                  refId="Package\06_load_fact_reviews\lookup_dim_date.Outputs[Lookup Match Output]"
                   errorOrTruncationOperation="Lookup"
                   exclusionGroup="1"
                   name="Lookup Match Output"
-                  synchronousInputId="Package\06_load_fact_reviews\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\06_load_fact_reviews\lookup_dim_date.Inputs[Lookup Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\Lookup.Outputs[Lookup Match Output].Columns[date_key]"
+                      refId="Package\06_load_fact_reviews\lookup_dim_date.Outputs[Lookup Match Output].Columns[date_key]"
                       dataType="i4"
                       errorOrTruncationOperation="Copy Column"
-                      lineageId="Package\06_load_fact_reviews\Lookup.Outputs[Lookup Match Output].Columns[date_key]"
+                      lineageId="Package\06_load_fact_reviews\lookup_dim_date.Outputs[Lookup Match Output].Columns[date_key]"
                       name="date_key"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -4392,30 +4392,30 @@ where [refTable].[full_date] = ?</property>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\06_load_fact_reviews\Lookup.Outputs[Lookup No Match Output]"
+                  refId="Package\06_load_fact_reviews\lookup_dim_date.Outputs[Lookup No Match Output]"
                   description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
                   exclusionGroup="1"
                   name="Lookup No Match Output"
-                  synchronousInputId="Package\06_load_fact_reviews\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\06_load_fact_reviews\lookup_dim_date.Inputs[Lookup Input]">
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\06_load_fact_reviews\Lookup.Outputs[Lookup Error Output]"
+                  refId="Package\06_load_fact_reviews\lookup_dim_date.Outputs[Lookup Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Lookup Error Output"
-                  synchronousInputId="Package\06_load_fact_reviews\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\06_load_fact_reviews\lookup_dim_date.Inputs[Lookup Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      refId="Package\06_load_fact_reviews\lookup_dim_date.Outputs[Lookup Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\06_load_fact_reviews\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      lineageId="Package\06_load_fact_reviews\lookup_dim_date.Outputs[Lookup Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      refId="Package\06_load_fact_reviews\lookup_dim_date.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\06_load_fact_reviews\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\06_load_fact_reviews\lookup_dim_date.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -4424,11 +4424,11 @@ where [refTable].[full_date] = ?</property>
               </outputs>
             </component>
             <component
-              refId="Package\06_load_fact_reviews\OLE DB Destination"
+              refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
-              name="OLE DB Destination"
+              name="ole_dest_gold_fact_reviews"
               usesDispositions="true"
               version="4">
               <properties>
@@ -4481,7 +4481,7 @@ where [refTable].[full_date] = ?</property>
               </properties>
               <connections>
                 <connection
-                  refId="Package\06_load_fact_reviews\OLE DB Destination.Connections[OleDbConnection]"
+                  refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -4489,118 +4489,118 @@ where [refTable].[full_date] = ?</property>
               </connections>
               <inputs>
                 <input
-                  refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[review_id]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].Columns[review_id]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="review_id"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[review_id]"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_id]" />
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_id]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_id]" />
                     <inputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[order_id]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].Columns[order_id]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="order_id"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[order_id]"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_id]" />
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[order_id]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[order_id]" />
                     <inputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[customer_key]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].Columns[customer_key]"
                       cachedDataType="i4"
                       cachedName="customer_key"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_key]"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[customer_key]" />
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[customer_key]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[customer_key]" />
                     <inputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[review_score]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].Columns[review_score]"
                       cachedDataType="ui1"
                       cachedName="review_score"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[review_score]"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_score]" />
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_score]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_score]" />
                     <inputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[review_comment_title]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].Columns[review_comment_title]"
                       cachedDataType="nText"
                       cachedName="review_comment_title"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[review_comment_title]"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_comment_title]" />
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_comment_title]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_comment_title]" />
                     <inputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[review_comment_message]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].Columns[review_comment_message]"
                       cachedDataType="nText"
                       cachedName="review_comment_message"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[review_comment_message]"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_comment_message]" />
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_comment_message]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_comment_message]" />
                     <inputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[review_creation_date]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].Columns[review_creation_date]"
                       cachedDataType="wstr"
                       cachedLength="27"
                       cachedName="review_creation_date"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[review_creation_date]"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_creation_date]" />
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_creation_date]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_creation_date]" />
                     <inputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[review_answer_timestamp]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].Columns[review_answer_timestamp]"
                       cachedDataType="wstr"
                       cachedLength="27"
                       cachedName="review_answer_timestamp"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[review_answer_timestamp]"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_answer_timestamp]" />
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_answer_timestamp]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_answer_timestamp]" />
                     <inputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[date_key]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].Columns[date_key]"
                       cachedDataType="i4"
                       cachedName="date_key"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[date_key]"
-                      lineageId="Package\06_load_fact_reviews\Lookup.Outputs[Lookup Match Output].Columns[date_key]" />
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[date_key]"
+                      lineageId="Package\06_load_fact_reviews\lookup_dim_date.Outputs[Lookup Match Output].Columns[date_key]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[review_key]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_key]"
                       dataType="i8"
                       name="review_key" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[review_id]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_id]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="review_id" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[order_id]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[order_id]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="order_id" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_key]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[customer_key]"
                       dataType="i4"
                       name="customer_key" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[date_key]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[date_key]"
                       dataType="i4"
                       name="date_key" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[review_score]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_score]"
                       dataType="ui1"
                       name="review_score" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[review_comment_title]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_comment_title]"
                       dataType="nText"
                       name="review_comment_title" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[review_comment_message]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_comment_message]"
                       dataType="nText"
                       name="review_comment_message" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[review_creation_date]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_creation_date]"
                       dataType="wstr"
                       length="27"
                       name="review_creation_date" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[review_answer_timestamp]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input].ExternalColumns[review_answer_timestamp]"
                       dataType="wstr"
                       length="27"
                       name="review_answer_timestamp" />
@@ -4609,22 +4609,22 @@ where [refTable].[full_date] = ?</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\06_load_fact_reviews\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -4633,11 +4633,11 @@ where [refTable].[full_date] = ?</property>
               </outputs>
             </component>
             <component
-              refId="Package\06_load_fact_reviews\OLE DB Source"
+              refId="Package\06_load_fact_reviews\ole_src_silver_reviews"
               componentClassID="Microsoft.OLEDBSource"
               contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
               description="OLE DB Source"
-              name="OLE DB Source"
+              name="ole_src_silver_reviews"
               usesDispositions="true"
               version="7">
               <properties>
@@ -4715,7 +4715,7 @@ LEFT JOIN [gold].[dim_customer] AS dc
               </properties>
               <connections>
                 <connection
-                  refId="Package\06_load_fact_reviews\OLE DB Source.Connections[OleDbConnection]"
+                  refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -4723,257 +4723,257 @@ LEFT JOIN [gold].[dim_customer] AS dc
               </connections>
               <outputs>
                 <output
-                  refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output]"
+                  refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output]"
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_id]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_id]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[review_id]"
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_id]"
                       length="50"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_id]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_id]"
                       name="review_id"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_id]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[order_id]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[order_id]"
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[order_id]"
                       length="50"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_id]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[order_id]"
                       name="order_id"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[customer_unique_id]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[customer_unique_id]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[customer_unique_id]"
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[customer_unique_id]"
                       length="50"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[customer_unique_id]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[customer_unique_id]"
                       name="customer_unique_id"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_purchase_timestamp]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[order_purchase_timestamp]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[order_purchase_timestamp]"
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[order_purchase_timestamp]"
                       length="27"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_purchase_timestamp]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[order_purchase_timestamp]"
                       name="order_purchase_timestamp"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_purchase_date]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[order_purchase_date]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[order_purchase_date]"
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[order_purchase_date]"
                       length="10"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_purchase_date]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[order_purchase_date]"
                       name="order_purchase_date"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[customer_key]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[customer_key]"
                       dataType="i4"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[customer_key]"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[customer_key]"
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[customer_key]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[customer_key]"
                       name="customer_key"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_score]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_score]"
                       dataType="ui1"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[review_score]"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_score]"
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_score]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_score]"
                       name="review_score"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_comment_title]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_comment_title]"
                       dataType="nText"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[review_comment_title]"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_comment_title]"
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_comment_title]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_comment_title]"
                       name="review_comment_title"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_comment_message]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_comment_message]"
                       dataType="nText"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[review_comment_message]"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_comment_message]"
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_comment_message]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_comment_message]"
                       name="review_comment_message"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_creation_date]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_creation_date]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[review_creation_date]"
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_creation_date]"
                       length="27"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_creation_date]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_creation_date]"
                       name="review_creation_date"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_answer_timestamp]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_answer_timestamp]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[review_answer_timestamp]"
+                      externalMetadataColumnId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_answer_timestamp]"
                       length="27"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].Columns[review_answer_timestamp]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].Columns[review_answer_timestamp]"
                       name="review_answer_timestamp"
                       truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[review_id]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_id]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="review_id" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[order_id]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[order_id]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="order_id" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[customer_unique_id]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[customer_unique_id]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="customer_unique_id" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[order_purchase_timestamp]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[order_purchase_timestamp]"
                       dataType="wstr"
                       length="27"
                       name="order_purchase_timestamp" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[order_purchase_date]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[order_purchase_date]"
                       dataType="wstr"
                       length="10"
                       name="order_purchase_date" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[customer_key]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[customer_key]"
                       dataType="i4"
                       name="customer_key" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[review_score]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_score]"
                       dataType="ui1"
                       name="review_score" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[review_comment_title]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_comment_title]"
                       dataType="nText"
                       name="review_comment_title" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[review_comment_message]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_comment_message]"
                       dataType="nText"
                       name="review_comment_message" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[review_creation_date]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_creation_date]"
                       dataType="wstr"
                       length="27"
                       name="review_creation_date" />
                     <externalMetadataColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[review_answer_timestamp]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output].ExternalColumns[review_answer_timestamp]"
                       dataType="wstr"
                       length="27"
                       name="review_answer_timestamp" />
                   </externalMetadataColumns>
                 </output>
                 <output
-                  refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output]"
                   isErrorOut="true"
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[review_id]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[review_id]"
                       codePage="1252"
                       dataType="str"
                       length="50"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[review_id]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[review_id]"
                       name="review_id" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[order_id]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[order_id]"
                       codePage="1252"
                       dataType="str"
                       length="50"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[order_id]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[order_id]"
                       name="order_id" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[customer_unique_id]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[customer_unique_id]"
                       codePage="1252"
                       dataType="str"
                       length="50"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[customer_unique_id]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[customer_unique_id]"
                       name="customer_unique_id" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[order_purchase_timestamp]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[order_purchase_timestamp]"
                       dataType="wstr"
                       length="27"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[order_purchase_timestamp]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[order_purchase_timestamp]"
                       name="order_purchase_timestamp" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[order_purchase_date]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[order_purchase_date]"
                       dataType="wstr"
                       length="10"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[order_purchase_date]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[order_purchase_date]"
                       name="order_purchase_date" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[customer_key]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[customer_key]"
                       dataType="i4"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[customer_key]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[customer_key]"
                       name="customer_key" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[review_score]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[review_score]"
                       dataType="ui1"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[review_score]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[review_score]"
                       name="review_score" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[review_comment_title]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[review_comment_title]"
                       dataType="nText"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[review_comment_title]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[review_comment_title]"
                       name="review_comment_title" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[review_comment_message]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[review_comment_message]"
                       dataType="nText"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[review_comment_message]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[review_comment_message]"
                       name="review_comment_message" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[review_creation_date]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[review_creation_date]"
                       dataType="wstr"
                       length="27"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[review_creation_date]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[review_creation_date]"
                       name="review_creation_date" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[review_answer_timestamp]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[review_answer_timestamp]"
                       dataType="wstr"
                       length="27"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[review_answer_timestamp]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[review_answer_timestamp]"
                       name="review_answer_timestamp" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      refId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -4982,11 +4982,11 @@ LEFT JOIN [gold].[dim_customer] AS dc
               </outputs>
             </component>
             <component
-              refId="Package\06_load_fact_reviews\Row Count"
+              refId="Package\06_load_fact_reviews\row_count_reviews_matched"
               componentClassID="Microsoft.RowCount"
               contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
-              name="Row Count">
+              name="row_count_reviews_matched">
               <properties>
                 <property
                   dataType="System.String"
@@ -4995,7 +4995,7 @@ LEFT JOIN [gold].[dim_customer] AS dc
               </properties>
               <inputs>
                 <input
-                  refId="Package\06_load_fact_reviews\Row Count.Inputs[Row Count Input 1]"
+                  refId="Package\06_load_fact_reviews\row_count_reviews_matched.Inputs[Row Count Input 1]"
                   hasSideEffects="true"
                   name="Row Count Input 1">
                   <externalMetadataColumns />
@@ -5003,9 +5003,9 @@ LEFT JOIN [gold].[dim_customer] AS dc
               </inputs>
               <outputs>
                 <output
-                  refId="Package\06_load_fact_reviews\Row Count.Outputs[Row Count Output 1]"
+                  refId="Package\06_load_fact_reviews\row_count_reviews_matched.Outputs[Row Count Output 1]"
                   name="Row Count Output 1"
-                  synchronousInputId="Package\06_load_fact_reviews\Row Count.Inputs[Row Count Input 1]">
+                  synchronousInputId="Package\06_load_fact_reviews\row_count_reviews_matched.Inputs[Row Count Input 1]">
                   <externalMetadataColumns />
                 </output>
               </outputs>
@@ -5014,19 +5014,19 @@ LEFT JOIN [gold].[dim_customer] AS dc
           <paths>
             <path
               refId="Package\06_load_fact_reviews.Paths[Lookup Match Output]"
-              endId="Package\06_load_fact_reviews\Row Count.Inputs[Row Count Input 1]"
+              endId="Package\06_load_fact_reviews\row_count_reviews_matched.Inputs[Row Count Input 1]"
               name="Lookup Match Output"
-              startId="Package\06_load_fact_reviews\Lookup.Outputs[Lookup Match Output]" />
+              startId="Package\06_load_fact_reviews\lookup_dim_date.Outputs[Lookup Match Output]" />
             <path
               refId="Package\06_load_fact_reviews.Paths[OLE DB Source Output]"
-              endId="Package\06_load_fact_reviews\Lookup.Inputs[Lookup Input]"
+              endId="Package\06_load_fact_reviews\lookup_dim_date.Inputs[Lookup Input]"
               name="OLE DB Source Output"
-              startId="Package\06_load_fact_reviews\OLE DB Source.Outputs[OLE DB Source Output]" />
+              startId="Package\06_load_fact_reviews\ole_src_silver_reviews.Outputs[OLE DB Source Output]" />
             <path
               refId="Package\06_load_fact_reviews.Paths[Row Count Output 1]"
-              endId="Package\06_load_fact_reviews\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              endId="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews.Inputs[OLE DB Destination Input]"
               name="Row Count Output 1"
-              startId="Package\06_load_fact_reviews\Row Count.Outputs[Row Count Output 1]" />
+              startId="Package\06_load_fact_reviews\row_count_reviews_matched.Outputs[Row Count Output 1]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -6111,114 +6111,86 @@ LEFT JOIN [gold].[dim_customer] dc
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="171.2,41.6"
-          Id="Package\06_load_fact_reviews\OLE DB Destination"
-          TopLeft="241.499996401369,253.599996215105" />
+          Size="206.4,41.6"
+          Id="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews"
+          TopLeft="293.499995626509,260.599996110797" />
         <NodeLayout
-          Size="129.6,41.6"
-          Id="Package\06_load_fact_reviews\Row Count"
-          TopLeft="543.499991901219,213.499996818602" />
+          Size="212.8,41.6"
+          Id="Package\06_load_fact_reviews\row_count_reviews_matched"
+          TopLeft="286.999995723367,180.49999731034" />
         <NodeLayout
-          Size="151.2,41.6"
-          Id="Package\06_load_fact_reviews\Lookup"
-          TopLeft="246.999996319413,135.599997973442" />
+          Size="180,41.6"
+          Id="Package\06_load_fact_reviews\lookup_dim_date"
+          TopLeft="295.999995589256,95.099998576939" />
         <NodeLayout
-          Size="152,41.6"
-          Id="Package\06_load_fact_reviews\OLE DB Source"
-          TopLeft="247.071424889777,46.3571421663676" />
+          Size="183.2,41.6"
+          Id="Package\06_load_fact_reviews\ole_src_silver_reviews"
+          TopLeft="295.571424167071,26.3571424643908" />
         <EdgeLayout
           Id="Package\06_load_fact_reviews.Paths[Row Count Output 1]"
-          TopLeft="543.499991901219,234.299996818602">
+          TopLeft="395.049995674938,222.09999731034">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-130.79999549985,40.099999396503"
+              EndConnector="0,38.4999988004566"
               Start="0,0"
-              End="-123.29999549985,40.099999396503">
+              End="0,30.9999988004566">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="-61.3999977499248,0" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-61.3999977499248,0"
-                    Point2="-65.3999977499248,0"
-                    Point3="-65.3999977499248,4" />
-                  <mssgle:LineSegment
-                    End="-65.3999977499248,36.099999396503" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-65.3999977499248,36.099999396503"
-                    Point2="-65.3999977499248,40.099999396503"
-                    Point3="-69.3999977499248,40.099999396503" />
-                  <mssgle:LineSegment
-                    End="-123.29999549985,40.099999396503" />
+                    End="0,30.9999988004566" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\06_load_fact_reviews.Paths[OLE DB Source Output]"
-          TopLeft="322.835710604595,87.9571421663676">
+          TopLeft="386.585709878163,67.9571424643908">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,47.6428558070745"
+              EndConnector="0,27.1428561125482"
               Start="0,0"
-              End="0,40.1428558070745">
+              End="0,19.6428561125482">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,40.1428558070745" />
+                    End="0,19.6428561125482" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\06_load_fact_reviews.Paths[Lookup Match Output]"
-          TopLeft="322.599996319413,177.199997973442">
+          TopLeft="389.699995656311,136.699998576939">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="285.699995581806,36.29999884516"
+              EndConnector="0,43.7999987334013"
               Start="0,0"
-              End="285.699995581806,28.79999884516">
+              End="0,36.2999987334013">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,14.14999942258" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,14.14999942258"
-                    Point2="0,18.14999942258"
-                    Point3="4,18.14999942258" />
-                  <mssgle:LineSegment
-                    End="281.699995581806,18.14999942258" />
-                  <mssgle:CubicBezierSegment
-                    Point1="281.699995581806,18.14999942258"
-                    Point2="285.699995581806,18.14999942258"
-                    Point3="285.699995581806,22.14999942258" />
-                  <mssgle:LineSegment
-                    End="285.699995581806,28.79999884516" />
+                    End="0,36.2999987334013" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="94.6586110721529,23.14999942258,96.3827734375,11.609375"
+              BoundingBox="-48.19138671875,12.3453118667006,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -6226,7 +6198,7 @@ LEFT JOIN [gold].[dim_customer] dc
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\06_load_fact_reviews\OLE DB Destination">
+    design-time-name="Package\06_load_fact_reviews\ole_dest_gold_fact_reviews">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6239,7 +6211,7 @@ LEFT JOIN [gold].[dim_customer] dc
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\06_load_fact_reviews\Lookup">
+    design-time-name="Package\06_load_fact_reviews\lookup_dim_date">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -6262,7 +6234,7 @@ LEFT JOIN [gold].[dim_customer] dc
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\06_load_fact_reviews\OLE DB Source">
+    design-time-name="Package\06_load_fact_reviews\ole_src_silver_reviews">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6539,7 +6511,7 @@ LEFT JOIN [gold].[dim_customer] dc
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,55.5854273424986,96.3827734375,11.609375"
+              BoundingBox="-48.19138671875,55.5854273424985,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -6587,7 +6559,7 @@ LEFT JOIN [gold].[dim_customer] dc
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,10.5806657506941,96.3827734375,11.609375"
+              BoundingBox="-48.19138671875,10.580665750694,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -6611,7 +6583,7 @@ LEFT JOIN [gold].[dim_customer] dc
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,5.67359507774664,96.3827734375,11.609375"
+              BoundingBox="-48.19138671875,5.67359507774665,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
