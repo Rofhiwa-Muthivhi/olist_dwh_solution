@@ -156,7 +156,7 @@ The matched records pass through the Row Count transformation before being inser
 
 
 
-## 3. Fact Payment (fact_payments)
+## 3. Fact Payments (fact_payments)
 
 ### Payment-Level Fact Loading Approach
 
