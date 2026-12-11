@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="65"
-  DTS:VersionGUID="{BE4A8DD0-7A95-41A9-87C8-3DF5D602AEC4}">
+  DTS:VersionBuild="66"
+  DTS:VersionGUID="{5BFA6B2B-3E1B-4FBF-B358-3FB8DF82B192}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
