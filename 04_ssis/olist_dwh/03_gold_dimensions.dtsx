@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="70"
-  DTS:VersionGUID="{131AEE0D-BBFB-4512-8E11-45BC855584BB}">
+  DTS:VersionBuild="72"
+  DTS:VersionGUID="{393A0F35-E5F7-4DA8-8970-3BD92605457C}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -2529,11 +2529,11 @@ LEFT JOIN [silver].[product_category_name_translation] AS t
           version="1">
           <components>
             <component
-              refId="Package\12_load_dim_order_status\Lookup"
+              refId="Package\12_load_dim_order_status\lookup_existing_order_status"
               componentClassID="Microsoft.Lookup"
               contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
               description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
-              name="Lookup"
+              name="lookup_existing_order_status"
               usesDispositions="true"
               version="6">
               <properties>
@@ -2589,7 +2589,7 @@ where [refTable].[order_status] = ?</property>
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\12_load_dim_order_status\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_status]};</property>
+                  name="ParameterMap">#{Package\12_load_dim_order_status\ole_src_silver_orders.Outputs[OLE DB Source Output].Columns[order_status]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -2601,7 +2601,7 @@ where [refTable].[order_status] = ?</property>
               </properties>
               <connections>
                 <connection
-                  refId="Package\12_load_dim_order_status\Lookup.Connections[OleDbConnection]"
+                  refId="Package\12_load_dim_order_status\lookup_existing_order_status.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="Connection manager used to access lookup data."
@@ -2609,16 +2609,16 @@ where [refTable].[order_status] = ?</property>
               </connections>
               <inputs>
                 <input
-                  refId="Package\12_load_dim_order_status\Lookup.Inputs[Lookup Input]"
+                  refId="Package\12_load_dim_order_status\lookup_existing_order_status.Inputs[Lookup Input]"
                   name="Lookup Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\12_load_dim_order_status\Lookup.Inputs[Lookup Input].Columns[order_status]"
+                      refId="Package\12_load_dim_order_status\lookup_existing_order_status.Inputs[Lookup Input].Columns[order_status]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="order_status"
-                      lineageId="Package\12_load_dim_order_status\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_status]">
+                      lineageId="Package\12_load_dim_order_status\ole_src_silver_orders.Outputs[OLE DB Source Output].Columns[order_status]">
                       <properties>
                         <property
                           dataType="System.String"
@@ -2636,38 +2636,38 @@ where [refTable].[order_status] = ?</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\12_load_dim_order_status\Lookup.Outputs[Lookup Match Output]"
+                  refId="Package\12_load_dim_order_status\lookup_existing_order_status.Outputs[Lookup Match Output]"
                   errorOrTruncationOperation="Lookup"
                   exclusionGroup="1"
                   name="Lookup Match Output"
-                  synchronousInputId="Package\12_load_dim_order_status\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\12_load_dim_order_status\lookup_existing_order_status.Inputs[Lookup Input]">
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\12_load_dim_order_status\Lookup.Outputs[Lookup No Match Output]"
+                  refId="Package\12_load_dim_order_status\lookup_existing_order_status.Outputs[Lookup No Match Output]"
                   description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
                   exclusionGroup="1"
                   name="Lookup No Match Output"
-                  synchronousInputId="Package\12_load_dim_order_status\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\12_load_dim_order_status\lookup_existing_order_status.Inputs[Lookup Input]">
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\12_load_dim_order_status\Lookup.Outputs[Lookup Error Output]"
+                  refId="Package\12_load_dim_order_status\lookup_existing_order_status.Outputs[Lookup Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Lookup Error Output"
-                  synchronousInputId="Package\12_load_dim_order_status\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\12_load_dim_order_status\lookup_existing_order_status.Inputs[Lookup Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\12_load_dim_order_status\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      refId="Package\12_load_dim_order_status\lookup_existing_order_status.Outputs[Lookup Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\12_load_dim_order_status\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      lineageId="Package\12_load_dim_order_status\lookup_existing_order_status.Outputs[Lookup Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\12_load_dim_order_status\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      refId="Package\12_load_dim_order_status\lookup_existing_order_status.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\12_load_dim_order_status\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\12_load_dim_order_status\lookup_existing_order_status.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -2676,11 +2676,11 @@ where [refTable].[order_status] = ?</property>
               </outputs>
             </component>
             <component
-              refId="Package\12_load_dim_order_status\OLE DB Destination"
+              refId="Package\12_load_dim_order_status\ole_dest_gold_dim_order_status"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
-              name="OLE DB Destination"
+              name="ole_dest_gold_dim_order_status"
               usesDispositions="true"
               version="4">
               <properties>
@@ -2733,7 +2733,7 @@ where [refTable].[order_status] = ?</property>
               </properties>
               <connections>
                 <connection
-                  refId="Package\12_load_dim_order_status\OLE DB Destination.Connections[OleDbConnection]"
+                  refId="Package\12_load_dim_order_status\ole_dest_gold_dim_order_status.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -2741,29 +2741,29 @@ where [refTable].[order_status] = ?</property>
               </connections>
               <inputs>
                 <input
-                  refId="Package\12_load_dim_order_status\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  refId="Package\12_load_dim_order_status\ole_dest_gold_dim_order_status.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\12_load_dim_order_status\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[order_status]"
+                      refId="Package\12_load_dim_order_status\ole_dest_gold_dim_order_status.Inputs[OLE DB Destination Input].Columns[order_status]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="order_status"
-                      externalMetadataColumnId="Package\12_load_dim_order_status\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[order_status]"
-                      lineageId="Package\12_load_dim_order_status\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_status]" />
+                      externalMetadataColumnId="Package\12_load_dim_order_status\ole_dest_gold_dim_order_status.Inputs[OLE DB Destination Input].ExternalColumns[order_status]"
+                      lineageId="Package\12_load_dim_order_status\ole_src_silver_orders.Outputs[OLE DB Source Output].Columns[order_status]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\12_load_dim_order_status\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[order_status_key]"
+                      refId="Package\12_load_dim_order_status\ole_dest_gold_dim_order_status.Inputs[OLE DB Destination Input].ExternalColumns[order_status_key]"
                       dataType="i4"
                       name="order_status_key" />
                     <externalMetadataColumn
-                      refId="Package\12_load_dim_order_status\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[order_status]"
+                      refId="Package\12_load_dim_order_status\ole_dest_gold_dim_order_status.Inputs[OLE DB Destination Input].ExternalColumns[order_status]"
                       codePage="1252"
                       dataType="str"
                       length="50"
@@ -2773,22 +2773,22 @@ where [refTable].[order_status] = ?</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\12_load_dim_order_status\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\12_load_dim_order_status\ole_dest_gold_dim_order_status.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\12_load_dim_order_status\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\12_load_dim_order_status\ole_dest_gold_dim_order_status.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\12_load_dim_order_status\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\12_load_dim_order_status\ole_dest_gold_dim_order_status.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\12_load_dim_order_status\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\12_load_dim_order_status\ole_dest_gold_dim_order_status.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\12_load_dim_order_status\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\12_load_dim_order_status\ole_dest_gold_dim_order_status.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\12_load_dim_order_status\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\12_load_dim_order_status\ole_dest_gold_dim_order_status.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -2797,11 +2797,11 @@ where [refTable].[order_status] = ?</property>
               </outputs>
             </component>
             <component
-              refId="Package\12_load_dim_order_status\OLE DB Source"
+              refId="Package\12_load_dim_order_status\ole_src_silver_orders"
               componentClassID="Microsoft.OLEDBSource"
               contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
               description="OLE DB Source"
-              name="OLE DB Source"
+              name="ole_src_silver_orders"
               usesDispositions="true"
               version="7">
               <properties>
@@ -2856,7 +2856,7 @@ WHERE order_status IS NOT NULL
               </properties>
               <connections>
                 <connection
-                  refId="Package\12_load_dim_order_status\OLE DB Source.Connections[OleDbConnection]"
+                  refId="Package\12_load_dim_order_status\ole_src_silver_orders.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -2864,25 +2864,25 @@ WHERE order_status IS NOT NULL
               </connections>
               <outputs>
                 <output
-                  refId="Package\12_load_dim_order_status\OLE DB Source.Outputs[OLE DB Source Output]"
+                  refId="Package\12_load_dim_order_status\ole_src_silver_orders.Outputs[OLE DB Source Output]"
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\12_load_dim_order_status\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_status]"
+                      refId="Package\12_load_dim_order_status\ole_src_silver_orders.Outputs[OLE DB Source Output].Columns[order_status]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\12_load_dim_order_status\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[order_status]"
+                      externalMetadataColumnId="Package\12_load_dim_order_status\ole_src_silver_orders.Outputs[OLE DB Source Output].ExternalColumns[order_status]"
                       length="50"
-                      lineageId="Package\12_load_dim_order_status\OLE DB Source.Outputs[OLE DB Source Output].Columns[order_status]"
+                      lineageId="Package\12_load_dim_order_status\ole_src_silver_orders.Outputs[OLE DB Source Output].Columns[order_status]"
                       name="order_status"
                       truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\12_load_dim_order_status\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[order_status]"
+                      refId="Package\12_load_dim_order_status\ole_src_silver_orders.Outputs[OLE DB Source Output].ExternalColumns[order_status]"
                       codePage="1252"
                       dataType="str"
                       length="50"
@@ -2890,27 +2890,27 @@ WHERE order_status IS NOT NULL
                   </externalMetadataColumns>
                 </output>
                 <output
-                  refId="Package\12_load_dim_order_status\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  refId="Package\12_load_dim_order_status\ole_src_silver_orders.Outputs[OLE DB Source Error Output]"
                   isErrorOut="true"
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\12_load_dim_order_status\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[order_status]"
+                      refId="Package\12_load_dim_order_status\ole_src_silver_orders.Outputs[OLE DB Source Error Output].Columns[order_status]"
                       codePage="1252"
                       dataType="str"
                       length="50"
-                      lineageId="Package\12_load_dim_order_status\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[order_status]"
+                      lineageId="Package\12_load_dim_order_status\ole_src_silver_orders.Outputs[OLE DB Source Error Output].Columns[order_status]"
                       name="order_status" />
                     <outputColumn
-                      refId="Package\12_load_dim_order_status\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      refId="Package\12_load_dim_order_status\ole_src_silver_orders.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\12_load_dim_order_status\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      lineageId="Package\12_load_dim_order_status\ole_src_silver_orders.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\12_load_dim_order_status\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      refId="Package\12_load_dim_order_status\ole_src_silver_orders.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\12_load_dim_order_status\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\12_load_dim_order_status\ole_src_silver_orders.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -2922,14 +2922,14 @@ WHERE order_status IS NOT NULL
           <paths>
             <path
               refId="Package\12_load_dim_order_status.Paths[Lookup No Match Output]"
-              endId="Package\12_load_dim_order_status\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              endId="Package\12_load_dim_order_status\ole_dest_gold_dim_order_status.Inputs[OLE DB Destination Input]"
               name="Lookup No Match Output"
-              startId="Package\12_load_dim_order_status\Lookup.Outputs[Lookup No Match Output]" />
+              startId="Package\12_load_dim_order_status\lookup_existing_order_status.Outputs[Lookup No Match Output]" />
             <path
               refId="Package\12_load_dim_order_status.Paths[OLE DB Source Output]"
-              endId="Package\12_load_dim_order_status\Lookup.Inputs[Lookup Input]"
+              endId="Package\12_load_dim_order_status\lookup_existing_order_status.Inputs[Lookup Input]"
               name="OLE DB Source Output"
-              startId="Package\12_load_dim_order_status\OLE DB Source.Outputs[OLE DB Source Output]" />
+              startId="Package\12_load_dim_order_status\ole_src_silver_orders.Outputs[OLE DB Source Output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -4396,62 +4396,60 @@ WHERE payment_type IS NOT NULL
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="171.2,41.6"
-          Id="Package\12_load_dim_order_status\OLE DB Destination"
-          TopLeft="292.857126856135,319.428569207305" />
+          Size="229.6,41.6"
+          Id="Package\12_load_dim_order_status\ole_dest_gold_dim_order_status"
+          TopLeft="273.857127139257,223.428570637816" />
         <NodeLayout
-          Size="152,41.6"
-          Id="Package\12_load_dim_order_status\OLE DB Source"
-          TopLeft="298.809507483292,117.619046801139" />
+          Size="177.6,41.6"
+          Id="Package\12_load_dim_order_status\ole_src_silver_orders"
+          TopLeft="297.309507505644,51.1190477920662" />
         <NodeLayout
-          Size="148.8,41.6"
-          Id="Package\12_load_dim_order_status\Lookup"
-          TopLeft="299.404745546008,209.23809378308" />
+          Size="213.6,41.6"
+          Id="Package\12_load_dim_order_status\lookup_existing_order_status"
+          TopLeft="278.904745851482,133.738094908118" />
         <EdgeLayout
           Id="Package\12_load_dim_order_status.Paths[OLE DB Source Output]"
-          TopLeft="374.30712651465,159.219046801139">
+          TopLeft="385.907126678563,92.7190477920662">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,50.0190469819402"
+              EndConnector="0,41.0190471160514"
               Start="0,0"
-              End="0,42.5190469819402">
+              End="0,33.5190471160514">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,42.5190469819402" />
+                    End="0,33.5190471160514" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\12_load_dim_order_status.Paths[Lookup No Match Output]"
-          TopLeft="376.130936201071,250.83809378308">
+          TopLeft="387.180936495369,175.338094908118">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,68.5904754242255"
+              EndConnector="0,48.0904757296987"
               Start="0,0"
-              End="0,61.0904754242255">
+              End="0,40.5904757296987">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,61.0904754242255" />
+                    End="0,40.5904757296987" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-55.80638671875,24.7405502121127,111.6127734375,11.609375"
+              BoundingBox="-55.80638671875,14.4905503648494,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -4459,7 +4457,7 @@ WHERE payment_type IS NOT NULL
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\12_load_dim_order_status\OLE DB Destination">
+    design-time-name="Package\12_load_dim_order_status\ole_dest_gold_dim_order_status">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -4472,7 +4470,7 @@ WHERE payment_type IS NOT NULL
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\12_load_dim_order_status\OLE DB Source">
+    design-time-name="Package\12_load_dim_order_status\ole_src_silver_orders">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -4480,7 +4478,7 @@ WHERE payment_type IS NOT NULL
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\12_load_dim_order_status\Lookup">
+    design-time-name="Package\12_load_dim_order_status\lookup_existing_order_status">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
