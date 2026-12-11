@@ -153,3 +153,72 @@ The OLE DB Source retrieves review information from the Silver layer and resolve
 The records then pass through the date dimension Lookup, which retrieves the corresponding date_key.
 
 The matched records pass through the Row Count transformation before being inserted into gold.fact_reviews. The review_key is generated automatically by SQL Server through its identity property.
+
+
+
+## 3. Fact Payment (fact_payments)
+
+### Payment-Level Fact Loading Approach
+
+The payment fact table is designed to capture payment transactions from the Silver layer at payment-line level. Each record represents one payment line associated with an order.
+
+The implementation uses SQL Server and SSIS to create, transform, resolve dimension keys, handle unmatched lookup records, and load payment data into the Gold layer.
+
+### 1. SQL Table Creation
+
+**Target:** [olist_dwh].[gold].[fact_payments]
+
+The table is created through the Gold fact creation process.
+
+The fact table stores payment transaction information and foreign keys linking payment records to the relevant dimensions.
+
+### 2. SSIS Data Flow Implementation
+
+**Package:** 04_gold_facts.dtsx  
+**Data Flow Task:** 07_load_fact_payments
+
+The Data Flow uses the following components:
+
+| Component | Responsibility |
+|---|---|
+| ole_src_silver_order_payments | Extracts payment records from the Silver layer. |
+| lookup_dim_date | Resolves the payment date against gold.dim_date. |
+| multicast_date_lookup | Duplicates the data stream for date processing and error identification. |
+| conditional_split_date_lookup | Identifies records with unmatched date keys. |
+| derived_error_order_purchase_date | Creates error metadata for unmatched dates. |
+| ole_dest_etl_error_rows_date | Writes date lookup errors to etl.error_rows. |
+| derived_set_unknown_date_key | Assigns the Unknown date key (-1) where the lookup returns NULL. |
+| lookup_dim_payment_type | Resolves payment types against gold.dim_payment_type. |
+| multicast_payment_type_lookup | Duplicates the stream for payment-type processing and error identification. |
+| conditional_split_payment_type_lookup | Identifies unmatched payment types. |
+| derived_error_payment_type | Creates error metadata for unmatched payment types. |
+| ole_dest_etl_error_rows_payment_type | Writes payment-type errors to etl.error_rows. |
+| derived_set_unknown_payment_type_key | Assigns the Unknown payment-type key (-1) where necessary. |
+| ole_dest_gold_fact_payments | Loads the transformed payment records into the Gold fact table. |
+
+### 3. Error Handling and Unknown-Key Management
+
+The implementation uses Multicast components to create separate processing branches.
+
+Conditional Split components identify unmatched dimension lookups. These records are sent to the ETL error logging destination with relevant error metadata.
+
+The main processing branches assign the Unknown surrogate key (-1) when a date or payment type cannot be matched. This allows the payment record to continue through the loading process rather than being excluded solely because of an unmatched dimension lookup.
+
+### 4. Execution and Validation
+
+The 07_load_fact_payments Data Flow Task executed successfully.
+
+The successful execution confirms that the package completed its configured payment-loading workflow.
+
+Further validation records will capture:
+- Source rows read.
+- Rows matched and unmatched by each lookup.
+- Rows written to the Gold fact table.
+- Records written to etl.error_rows.
+- Final fact table row count.
+
+### 5. How the Approach Works
+
+The process extracts payment records from Silver, resolves their date and payment-type surrogate keys, handles unmatched lookups through error logging and Unknown-key assignment, and loads the resulting records into gold.fact_payments.
+
+This provides a structured payment-level fact table for analysing payment methods, transaction values, and payment activity.
