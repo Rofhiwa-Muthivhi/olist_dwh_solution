@@ -97,3 +97,59 @@ The final execution reported 112,650 records written to gold.fact_sales, with ze
 
 This confirmed that the sales fact load completed successfully for the execution batch.
 
+
+
+## 2. Fact Reviews (fact_reviews)
+
+### Implementation Approach
+
+I implemented the Reviews Fact table with a declared grain of **one row per review**.
+
+The purpose of this fact table is to bring together customer review information, including review scores, comments and timestamps. I use the Silver layer as the source and retrieve the relevant customer and date surrogate keys from the Gold dimensions.
+
+### 1. SQL Table Creation
+
+**Script:** 02_create_fact_reviews.sql  
+**Target:** [olist_dwh].[gold].[fact_reviews]
+
+- Creates the fact table structure.
+- Uses review_key as the identity-based primary key.
+- Stores the source review_id and associated order_id`.
+- Includes foreign keys to dim_customer and dim_date.
+- Stores the review score, title and comment.
+- Retains review creation and answer timestamps.
+
+### 2. Source Extraction and Transformation
+
+**Source:** Silver layer  
+**Tables:** silver.order_reviews, silver.orders, silver.customers
+
+The source query performs the following operations:
+
+- Joins reviews to orders using order_id.
+- Joins orders to customers using customer_id.
+- Retrieves the customer's business identifier, customer_unique_id.
+- Extracts the order purchase date from order_purchase_timestamp.
+- Resolves the customer surrogate key using the SCD Type 2 validity dates.
+- Uses COALESCE to assign the Unknown customer key (-1) when no matching customer version is found.
+- Retrieves the review score, comments and review timestamps.
+
+### 3. SSIS Implementation
+
+**Package:** 04_gold_facts.dtsx  
+**Data Flow Task:** 06_load_fact_reviews
+
+| Component | Responsibility |
+|---|---|
+| ole_src_silver_reviews | Extracts review records and customer information using the source SQL query. |
+| lookup_dim_date | Matches the incoming date against gold.dim_date and retrieves date_key. |
+| row_count_reviews_matched | Counts records passing through the Lookup Match Output. |
+| ole_dest_gold_fact_reviews | Loads the review records into the Gold fact table. |
+
+### 4. How the Approach Works
+
+The OLE DB Source retrieves review information from the Silver layer and resolves the customer surrogate key using the customer's SCD Type 2 history.
+
+The records then pass through the date dimension Lookup, which retrieves the corresponding date_key.
+
+The matched records pass through the Row Count transformation before being inserted into gold.fact_reviews. The review_key is generated automatically by SQL Server through its identity property.
