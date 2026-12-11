@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="67"
-  DTS:VersionGUID="{A77EF94B-3100-4707-8E90-B51ECDD0BE34}">
+  DTS:VersionBuild="68"
+  DTS:VersionGUID="{480A59B9-13A8-4D7F-B0E4-C8A58B1F4D51}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -583,15 +583,15 @@ WHERE NOT EXISTS
           version="1">
           <components>
             <component
-              refId="Package\08_load_dim_sellers\Derived Column"
+              refId="Package\08_load_dim_sellers\derived_unkown_geography_key"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="Derived Column"
+              name="derived_unkown_geography_key"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\08_load_dim_sellers\Derived Column.Inputs[Derived Column Input]"
+                  refId="Package\08_load_dim_sellers\derived_unkown_geography_key.Inputs[Derived Column Input]"
                   description="Input to the Derived Column Transformation"
                   name="Derived Column Input">
                   <externalMetadataColumns />
@@ -599,18 +599,18 @@ WHERE NOT EXISTS
               </inputs>
               <outputs>
                 <output
-                  refId="Package\08_load_dim_sellers\Derived Column.Outputs[Derived Column Output]"
+                  refId="Package\08_load_dim_sellers\derived_unkown_geography_key.Outputs[Derived Column Output]"
                   description="Default Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   name="Derived Column Output"
-                  synchronousInputId="Package\08_load_dim_sellers\Derived Column.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\08_load_dim_sellers\derived_unkown_geography_key.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\Derived Column.Outputs[Derived Column Output].Columns[geography_key]"
+                      refId="Package\08_load_dim_sellers\derived_unkown_geography_key.Outputs[Derived Column Output].Columns[geography_key]"
                       dataType="i4"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      lineageId="Package\08_load_dim_sellers\Derived Column.Outputs[Derived Column Output].Columns[geography_key]"
+                      lineageId="Package\08_load_dim_sellers\derived_unkown_geography_key.Outputs[Derived Column Output].Columns[geography_key]"
                       name="geography_key"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -631,23 +631,23 @@ WHERE NOT EXISTS
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\08_load_dim_sellers\Derived Column.Outputs[Derived Column Error Output]"
+                  refId="Package\08_load_dim_sellers\derived_unkown_geography_key.Outputs[Derived Column Error Output]"
                   description="Error Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Derived Column Error Output"
-                  synchronousInputId="Package\08_load_dim_sellers\Derived Column.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\08_load_dim_sellers\derived_unkown_geography_key.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      refId="Package\08_load_dim_sellers\derived_unkown_geography_key.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\08_load_dim_sellers\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      lineageId="Package\08_load_dim_sellers\derived_unkown_geography_key.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      refId="Package\08_load_dim_sellers\derived_unkown_geography_key.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\08_load_dim_sellers\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\08_load_dim_sellers\derived_unkown_geography_key.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -656,11 +656,158 @@ WHERE NOT EXISTS
               </outputs>
             </component>
             <component
-              refId="Package\08_load_dim_sellers\Lookup"
+              refId="Package\08_load_dim_sellers\lookup_existing_seller"
               componentClassID="Microsoft.Lookup"
               contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
               description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
-              name="Lookup"
+              name="lookup_existing_seller"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    seller_id
+FROM gold.dim_seller;</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT
+    seller_id
+FROM gold.dim_seller;) [refTable]
+where [refTable].[seller_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="seller_id" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\08_load_dim_sellers\lookup_existing_seller.Connections[OleDbConnection]"
+                  connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\08_load_dim_sellers\lookup_existing_seller.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\08_load_dim_sellers\lookup_existing_seller.Inputs[Lookup Input].Columns[seller_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="seller_id"
+                      lineageId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">seller_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\08_load_dim_sellers\lookup_existing_seller.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\08_load_dim_sellers\lookup_existing_seller.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\08_load_dim_sellers\lookup_existing_seller.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\08_load_dim_sellers\lookup_existing_seller.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\08_load_dim_sellers\lookup_existing_seller.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\08_load_dim_sellers\lookup_existing_seller.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\08_load_dim_sellers\lookup_existing_seller.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\08_load_dim_sellers\lookup_existing_seller.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\08_load_dim_sellers\lookup_existing_seller.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\08_load_dim_sellers\lookup_existing_seller.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\08_load_dim_sellers\lookup_geography_key"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="lookup_geography_key"
               usesDispositions="true"
               version="6">
               <properties>
@@ -718,7 +865,7 @@ where [refTable].[geography_zip_code_prefix] = ?</property>
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_zip_code_prefix]};</property>
+                  name="ParameterMap">#{Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_zip_code_prefix]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -730,7 +877,7 @@ where [refTable].[geography_zip_code_prefix] = ?</property>
               </properties>
               <connections>
                 <connection
-                  refId="Package\08_load_dim_sellers\Lookup.Connections[OleDbConnection]"
+                  refId="Package\08_load_dim_sellers\lookup_geography_key.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="Connection manager used to access lookup data."
@@ -738,16 +885,16 @@ where [refTable].[geography_zip_code_prefix] = ?</property>
               </connections>
               <inputs>
                 <input
-                  refId="Package\08_load_dim_sellers\Lookup.Inputs[Lookup Input]"
+                  refId="Package\08_load_dim_sellers\lookup_geography_key.Inputs[Lookup Input]"
                   name="Lookup Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\08_load_dim_sellers\Lookup.Inputs[Lookup Input].Columns[seller_zip_code_prefix]"
+                      refId="Package\08_load_dim_sellers\lookup_geography_key.Inputs[Lookup Input].Columns[seller_zip_code_prefix]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="seller_zip_code_prefix"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_zip_code_prefix]">
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_zip_code_prefix]">
                       <properties>
                         <property
                           dataType="System.String"
@@ -765,17 +912,17 @@ where [refTable].[geography_zip_code_prefix] = ?</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\08_load_dim_sellers\Lookup.Outputs[Lookup Match Output]"
+                  refId="Package\08_load_dim_sellers\lookup_geography_key.Outputs[Lookup Match Output]"
                   errorOrTruncationOperation="Lookup"
                   exclusionGroup="1"
                   name="Lookup Match Output"
-                  synchronousInputId="Package\08_load_dim_sellers\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\08_load_dim_sellers\lookup_geography_key.Inputs[Lookup Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\Lookup.Outputs[Lookup Match Output].Columns[geography_key]"
+                      refId="Package\08_load_dim_sellers\lookup_geography_key.Outputs[Lookup Match Output].Columns[geography_key]"
                       dataType="i4"
                       errorOrTruncationOperation="Copy Column"
-                      lineageId="Package\08_load_dim_sellers\Lookup.Outputs[Lookup Match Output].Columns[geography_key]"
+                      lineageId="Package\08_load_dim_sellers\lookup_geography_key.Outputs[Lookup Match Output].Columns[geography_key]"
                       name="geography_key"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -789,30 +936,30 @@ where [refTable].[geography_zip_code_prefix] = ?</property>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\08_load_dim_sellers\Lookup.Outputs[Lookup No Match Output]"
+                  refId="Package\08_load_dim_sellers\lookup_geography_key.Outputs[Lookup No Match Output]"
                   description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
                   exclusionGroup="1"
                   name="Lookup No Match Output"
-                  synchronousInputId="Package\08_load_dim_sellers\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\08_load_dim_sellers\lookup_geography_key.Inputs[Lookup Input]">
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\08_load_dim_sellers\Lookup.Outputs[Lookup Error Output]"
+                  refId="Package\08_load_dim_sellers\lookup_geography_key.Outputs[Lookup Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Lookup Error Output"
-                  synchronousInputId="Package\08_load_dim_sellers\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\08_load_dim_sellers\lookup_geography_key.Inputs[Lookup Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      refId="Package\08_load_dim_sellers\lookup_geography_key.Outputs[Lookup Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\08_load_dim_sellers\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      lineageId="Package\08_load_dim_sellers\lookup_geography_key.Outputs[Lookup Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      refId="Package\08_load_dim_sellers\lookup_geography_key.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\08_load_dim_sellers\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\08_load_dim_sellers\lookup_geography_key.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -821,158 +968,11 @@ where [refTable].[geography_zip_code_prefix] = ?</property>
               </outputs>
             </component>
             <component
-              refId="Package\08_load_dim_sellers\Lookup 1"
-              componentClassID="Microsoft.Lookup"
-              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
-              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
-              name="Lookup 1"
-              usesDispositions="true"
-              version="6">
-              <properties>
-                <property
-                  dataType="System.String"
-                  description="Specifies the SQL statement that generates the lookup table."
-                  expressionType="Notify"
-                  name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
-    seller_id
-FROM gold.dim_seller;</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
-                  expressionType="Notify"
-                  name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT
-    seller_id
-FROM gold.dim_seller;) [refTable]
-where [refTable].[seller_id] = ?</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the type of connection used to access the reference dataset."
-                  name="ConnectionType"
-                  typeConverter="LookupConnectionType">0</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the cache type of the lookup table."
-                  name="CacheType"
-                  typeConverter="CacheType">0</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
-                  name="NoMatchBehavior"
-                  typeConverter="LookupNoMatchBehavior">1</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
-                  name="NoMatchCachePercentage">0</property>
-                <property
-                  dataType="System.Int32"
-                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
-                  name="MaxMemoryUsage">25</property>
-                <property
-                  dataType="System.Int64"
-                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
-                  name="MaxMemoryUsage64">25</property>
-                <property
-                  dataType="System.String"
-                  description="Indicates whether to reference metadata in an XML format."
-                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="seller_id" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
-                <property
-                  containsID="true"
-                  dataType="System.String"
-                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_id]};</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the column code page to use when code page information is unavailable from the data source."
-                  name="DefaultCodePage">1252</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
-                  name="TreatDuplicateKeysAsError">false</property>
-              </properties>
-              <connections>
-                <connection
-                  refId="Package\08_load_dim_sellers\Lookup 1.Connections[OleDbConnection]"
-                  connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
-                  connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
-                  description="Connection manager used to access lookup data."
-                  name="OleDbConnection" />
-              </connections>
-              <inputs>
-                <input
-                  refId="Package\08_load_dim_sellers\Lookup 1.Inputs[Lookup Input]"
-                  name="Lookup Input">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\08_load_dim_sellers\Lookup 1.Inputs[Lookup Input].Columns[seller_id]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="50"
-                      cachedName="seller_id"
-                      lineageId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_id]">
-                      <properties>
-                        <property
-                          dataType="System.String"
-                          description="Specifies the column in the reference table that a column joins."
-                          name="JoinToReferenceColumn">seller_id</property>
-                        <property
-                          dataType="System.Null"
-                          description="Specifies the column in the reference table from which a column is copied."
-                          name="CopyFromReferenceColumn" />
-                      </properties>
-                    </inputColumn>
-                  </inputColumns>
-                  <externalMetadataColumns />
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\08_load_dim_sellers\Lookup 1.Outputs[Lookup Match Output]"
-                  errorOrTruncationOperation="Lookup"
-                  exclusionGroup="1"
-                  name="Lookup Match Output"
-                  synchronousInputId="Package\08_load_dim_sellers\Lookup 1.Inputs[Lookup Input]">
-                  <externalMetadataColumns />
-                </output>
-                <output
-                  refId="Package\08_load_dim_sellers\Lookup 1.Outputs[Lookup No Match Output]"
-                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
-                  exclusionGroup="1"
-                  name="Lookup No Match Output"
-                  synchronousInputId="Package\08_load_dim_sellers\Lookup 1.Inputs[Lookup Input]">
-                  <externalMetadataColumns />
-                </output>
-                <output
-                  refId="Package\08_load_dim_sellers\Lookup 1.Outputs[Lookup Error Output]"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="Lookup Error Output"
-                  synchronousInputId="Package\08_load_dim_sellers\Lookup 1.Inputs[Lookup Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\08_load_dim_sellers\Lookup 1.Outputs[Lookup Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\08_load_dim_sellers\Lookup 1.Outputs[Lookup Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\08_load_dim_sellers\Lookup 1.Outputs[Lookup Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\08_load_dim_sellers\Lookup 1.Outputs[Lookup Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
-              refId="Package\08_load_dim_sellers\OLE DB Destination"
+              refId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
-              name="OLE DB Destination"
+              name="ole_dest_gold_dim_seller"
               usesDispositions="true"
               version="4">
               <properties>
@@ -1025,7 +1025,7 @@ where [refTable].[seller_id] = ?</property>
               </properties>
               <connections>
                 <connection
-                  refId="Package\08_load_dim_sellers\OLE DB Destination.Connections[OleDbConnection]"
+                  refId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -1033,64 +1033,64 @@ where [refTable].[seller_id] = ?</property>
               </connections>
               <inputs>
                 <input
-                  refId="Package\08_load_dim_sellers\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  refId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[seller_id]"
+                      refId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Inputs[OLE DB Destination Input].Columns[seller_id]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="seller_id"
-                      externalMetadataColumnId="Package\08_load_dim_sellers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[seller_id]"
-                      lineageId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_id]" />
+                      externalMetadataColumnId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Inputs[OLE DB Destination Input].ExternalColumns[seller_id]"
+                      lineageId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_id]" />
                     <inputColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[seller_city]"
+                      refId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Inputs[OLE DB Destination Input].Columns[seller_city]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="seller_city"
-                      externalMetadataColumnId="Package\08_load_dim_sellers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[seller_city]"
-                      lineageId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_city]" />
+                      externalMetadataColumnId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Inputs[OLE DB Destination Input].ExternalColumns[seller_city]"
+                      lineageId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_city]" />
                     <inputColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[seller_state]"
+                      refId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Inputs[OLE DB Destination Input].Columns[seller_state]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="seller_state"
-                      externalMetadataColumnId="Package\08_load_dim_sellers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[seller_state]"
-                      lineageId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_state]" />
+                      externalMetadataColumnId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Inputs[OLE DB Destination Input].ExternalColumns[seller_state]"
+                      lineageId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_state]" />
                     <inputColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[geography_key]"
+                      refId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Inputs[OLE DB Destination Input].Columns[geography_key]"
                       cachedDataType="i4"
                       cachedName="geography_key"
-                      externalMetadataColumnId="Package\08_load_dim_sellers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[geography_key]"
-                      lineageId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[geography_key]" />
+                      externalMetadataColumnId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Inputs[OLE DB Destination Input].ExternalColumns[geography_key]"
+                      lineageId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[geography_key]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[seller_key]"
+                      refId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Inputs[OLE DB Destination Input].ExternalColumns[seller_key]"
                       dataType="i4"
                       name="seller_key" />
                     <externalMetadataColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[seller_id]"
+                      refId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Inputs[OLE DB Destination Input].ExternalColumns[seller_id]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="seller_id" />
                     <externalMetadataColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[geography_key]"
+                      refId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Inputs[OLE DB Destination Input].ExternalColumns[geography_key]"
                       dataType="i4"
                       name="geography_key" />
                     <externalMetadataColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[seller_city]"
+                      refId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Inputs[OLE DB Destination Input].ExternalColumns[seller_city]"
                       dataType="wstr"
                       length="255"
                       name="seller_city" />
                     <externalMetadataColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[seller_state]"
+                      refId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Inputs[OLE DB Destination Input].ExternalColumns[seller_state]"
                       dataType="wstr"
                       length="255"
                       name="seller_state" />
@@ -1099,22 +1099,22 @@ where [refTable].[seller_id] = ?</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\08_load_dim_sellers\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\08_load_dim_sellers\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1123,11 +1123,11 @@ where [refTable].[seller_id] = ?</property>
               </outputs>
             </component>
             <component
-              refId="Package\08_load_dim_sellers\OLE DB Source"
+              refId="Package\08_load_dim_sellers\ole_src_silver_sellers"
               componentClassID="Microsoft.OLEDBSource"
               contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
               description="OLE DB Source"
-              name="OLE DB Source"
+              name="ole_src_silver_sellers"
               usesDispositions="true"
               version="7">
               <properties>
@@ -1180,7 +1180,7 @@ FROM silver.sellers;</property>
               </properties>
               <connections>
                 <connection
-                  refId="Package\08_load_dim_sellers\OLE DB Source.Connections[OleDbConnection]"
+                  refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -1188,119 +1188,119 @@ FROM silver.sellers;</property>
               </connections>
               <outputs>
                 <output
-                  refId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output]"
+                  refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output]"
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_id]"
+                      refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_id]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[seller_id]"
+                      externalMetadataColumnId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].ExternalColumns[seller_id]"
                       length="50"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_id]"
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_id]"
                       name="seller_id"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_zip_code_prefix]"
+                      refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_zip_code_prefix]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[seller_zip_code_prefix]"
+                      externalMetadataColumnId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].ExternalColumns[seller_zip_code_prefix]"
                       length="10"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_zip_code_prefix]"
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_zip_code_prefix]"
                       name="seller_zip_code_prefix"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_city]"
+                      refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_city]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[seller_city]"
+                      externalMetadataColumnId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].ExternalColumns[seller_city]"
                       length="255"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_city]"
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_city]"
                       name="seller_city"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_state]"
+                      refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_state]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[seller_state]"
+                      externalMetadataColumnId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].ExternalColumns[seller_state]"
                       length="255"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_state]"
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_state]"
                       name="seller_state"
                       truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[seller_id]"
+                      refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].ExternalColumns[seller_id]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="seller_id" />
                     <externalMetadataColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[seller_zip_code_prefix]"
+                      refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].ExternalColumns[seller_zip_code_prefix]"
                       codePage="1252"
                       dataType="str"
                       length="10"
                       name="seller_zip_code_prefix" />
                     <externalMetadataColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[seller_city]"
+                      refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].ExternalColumns[seller_city]"
                       dataType="wstr"
                       length="255"
                       name="seller_city" />
                     <externalMetadataColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[seller_state]"
+                      refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].ExternalColumns[seller_state]"
                       dataType="wstr"
                       length="255"
                       name="seller_state" />
                   </externalMetadataColumns>
                 </output>
                 <output
-                  refId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Error Output]"
                   isErrorOut="true"
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[seller_id]"
+                      refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Error Output].Columns[seller_id]"
                       codePage="1252"
                       dataType="str"
                       length="50"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[seller_id]"
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Error Output].Columns[seller_id]"
                       name="seller_id" />
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[seller_zip_code_prefix]"
+                      refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Error Output].Columns[seller_zip_code_prefix]"
                       codePage="1252"
                       dataType="str"
                       length="10"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[seller_zip_code_prefix]"
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Error Output].Columns[seller_zip_code_prefix]"
                       name="seller_zip_code_prefix" />
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[seller_city]"
+                      refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Error Output].Columns[seller_city]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[seller_city]"
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Error Output].Columns[seller_city]"
                       name="seller_city" />
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[seller_state]"
+                      refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Error Output].Columns[seller_state]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[seller_state]"
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Error Output].Columns[seller_state]"
                       name="seller_state" />
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      refId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1309,172 +1309,172 @@ FROM silver.sellers;</property>
               </outputs>
             </component>
             <component
-              refId="Package\08_load_dim_sellers\Union All"
+              refId="Package\08_load_dim_sellers\union_seller_records"
               componentClassID="Microsoft.UnionAll"
               contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
               description="Combines rows from multiple data flows without sorting. For example, add rows back to a data flow after correction of errors. If sorting is important, we recommend using the Merge transformation."
-              name="Union All"
+              name="union_seller_records"
               version="1">
               <inputs>
                 <input
-                  refId="Package\08_load_dim_sellers\Union All.Inputs[Union All Input 1]"
+                  refId="Package\08_load_dim_sellers\union_seller_records.Inputs[Union All Input 1]"
                   name="Union All Input 1">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\08_load_dim_sellers\Union All.Inputs[Union All Input 1].Columns[seller_id]"
+                      refId="Package\08_load_dim_sellers\union_seller_records.Inputs[Union All Input 1].Columns[seller_id]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="seller_id"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_id]">
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_id]">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.Int32"
                           description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_id]}</property>
+                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_id]}</property>
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\08_load_dim_sellers\Union All.Inputs[Union All Input 1].Columns[seller_zip_code_prefix]"
+                      refId="Package\08_load_dim_sellers\union_seller_records.Inputs[Union All Input 1].Columns[seller_zip_code_prefix]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="seller_zip_code_prefix"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_zip_code_prefix]">
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_zip_code_prefix]">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.Int32"
                           description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_zip_code_prefix]}</property>
+                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_zip_code_prefix]}</property>
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\08_load_dim_sellers\Union All.Inputs[Union All Input 1].Columns[seller_city]"
+                      refId="Package\08_load_dim_sellers\union_seller_records.Inputs[Union All Input 1].Columns[seller_city]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="seller_city"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_city]">
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_city]">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.Int32"
                           description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_city]}</property>
+                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_city]}</property>
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\08_load_dim_sellers\Union All.Inputs[Union All Input 1].Columns[seller_state]"
+                      refId="Package\08_load_dim_sellers\union_seller_records.Inputs[Union All Input 1].Columns[seller_state]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="seller_state"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_state]">
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_state]">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.Int32"
                           description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_state]}</property>
+                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_state]}</property>
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\08_load_dim_sellers\Union All.Inputs[Union All Input 1].Columns[geography_key]"
+                      refId="Package\08_load_dim_sellers\union_seller_records.Inputs[Union All Input 1].Columns[geography_key]"
                       cachedDataType="i4"
                       cachedName="geography_key"
-                      lineageId="Package\08_load_dim_sellers\Lookup.Outputs[Lookup Match Output].Columns[geography_key]">
+                      lineageId="Package\08_load_dim_sellers\lookup_geography_key.Outputs[Lookup Match Output].Columns[geography_key]">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.Int32"
                           description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[geography_key]}</property>
+                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[geography_key]}</property>
                       </properties>
                     </inputColumn>
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
                 <input
-                  refId="Package\08_load_dim_sellers\Union All.Inputs[Union All Input 2]"
+                  refId="Package\08_load_dim_sellers\union_seller_records.Inputs[Union All Input 2]"
                   hasSideEffects="true"
                   name="Union All Input 2">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\08_load_dim_sellers\Union All.Inputs[Union All Input 2].Columns[seller_id]"
+                      refId="Package\08_load_dim_sellers\union_seller_records.Inputs[Union All Input 2].Columns[seller_id]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="seller_id"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_id]">
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_id]">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.Int32"
                           description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_id]}</property>
+                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_id]}</property>
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\08_load_dim_sellers\Union All.Inputs[Union All Input 2].Columns[seller_zip_code_prefix]"
+                      refId="Package\08_load_dim_sellers\union_seller_records.Inputs[Union All Input 2].Columns[seller_zip_code_prefix]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="seller_zip_code_prefix"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_zip_code_prefix]">
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_zip_code_prefix]">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.Int32"
                           description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_zip_code_prefix]}</property>
+                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_zip_code_prefix]}</property>
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\08_load_dim_sellers\Union All.Inputs[Union All Input 2].Columns[seller_city]"
+                      refId="Package\08_load_dim_sellers\union_seller_records.Inputs[Union All Input 2].Columns[seller_city]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="seller_city"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_city]">
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_city]">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.Int32"
                           description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_city]}</property>
+                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_city]}</property>
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\08_load_dim_sellers\Union All.Inputs[Union All Input 2].Columns[seller_state]"
+                      refId="Package\08_load_dim_sellers\union_seller_records.Inputs[Union All Input 2].Columns[seller_state]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="seller_state"
-                      lineageId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output].Columns[seller_state]">
+                      lineageId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output].Columns[seller_state]">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.Int32"
                           description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_state]}</property>
+                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_state]}</property>
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\08_load_dim_sellers\Union All.Inputs[Union All Input 2].Columns[geography_key]"
+                      refId="Package\08_load_dim_sellers\union_seller_records.Inputs[Union All Input 2].Columns[geography_key]"
                       cachedDataType="i4"
                       cachedName="geography_key"
-                      lineageId="Package\08_load_dim_sellers\Derived Column.Outputs[Derived Column Output].Columns[geography_key]">
+                      lineageId="Package\08_load_dim_sellers\derived_unkown_geography_key.Outputs[Derived Column Output].Columns[geography_key]">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.Int32"
                           description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[geography_key]}</property>
+                          name="OutputColumnLineageID">#{Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[geography_key]}</property>
                       </properties>
                     </inputColumn>
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
                 <input
-                  refId="Package\08_load_dim_sellers\Union All.Inputs[Union All Input 3]"
+                  refId="Package\08_load_dim_sellers\union_seller_records.Inputs[Union All Input 3]"
                   dangling="true"
                   hasSideEffects="true"
                   name="Union All Input 3">
@@ -1483,39 +1483,39 @@ FROM silver.sellers;</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1]"
+                  refId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1]"
                   name="Union All Output 1">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_id]"
+                      refId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_id]"
                       codePage="1252"
                       dataType="str"
                       length="50"
-                      lineageId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_id]"
+                      lineageId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_id]"
                       name="seller_id" />
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_zip_code_prefix]"
+                      refId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_zip_code_prefix]"
                       codePage="1252"
                       dataType="str"
                       length="10"
-                      lineageId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_zip_code_prefix]"
+                      lineageId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_zip_code_prefix]"
                       name="seller_zip_code_prefix" />
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_city]"
+                      refId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_city]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_city]"
+                      lineageId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_city]"
                       name="seller_city" />
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_state]"
+                      refId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_state]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[seller_state]"
+                      lineageId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[seller_state]"
                       name="seller_state" />
                     <outputColumn
-                      refId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[geography_key]"
+                      refId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[geography_key]"
                       dataType="i4"
-                      lineageId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1].Columns[geography_key]"
+                      lineageId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1].Columns[geography_key]"
                       name="geography_key" />
                   </outputColumns>
                   <externalMetadataColumns />
@@ -1526,34 +1526,34 @@ FROM silver.sellers;</property>
           <paths>
             <path
               refId="Package\08_load_dim_sellers.Paths[Derived Column Output]"
-              endId="Package\08_load_dim_sellers\Union All.Inputs[Union All Input 2]"
+              endId="Package\08_load_dim_sellers\union_seller_records.Inputs[Union All Input 2]"
               name="Derived Column Output"
-              startId="Package\08_load_dim_sellers\Derived Column.Outputs[Derived Column Output]" />
+              startId="Package\08_load_dim_sellers\derived_unkown_geography_key.Outputs[Derived Column Output]" />
             <path
               refId="Package\08_load_dim_sellers.Paths[Lookup Match Output]"
-              endId="Package\08_load_dim_sellers\Union All.Inputs[Union All Input 1]"
+              endId="Package\08_load_dim_sellers\union_seller_records.Inputs[Union All Input 1]"
               name="Lookup Match Output"
-              startId="Package\08_load_dim_sellers\Lookup.Outputs[Lookup Match Output]" />
+              startId="Package\08_load_dim_sellers\lookup_geography_key.Outputs[Lookup Match Output]" />
             <path
               refId="Package\08_load_dim_sellers.Paths[Lookup No Match Output]"
-              endId="Package\08_load_dim_sellers\Derived Column.Inputs[Derived Column Input]"
+              endId="Package\08_load_dim_sellers\derived_unkown_geography_key.Inputs[Derived Column Input]"
               name="Lookup No Match Output"
-              startId="Package\08_load_dim_sellers\Lookup.Outputs[Lookup No Match Output]" />
+              startId="Package\08_load_dim_sellers\lookup_geography_key.Outputs[Lookup No Match Output]" />
             <path
               refId="Package\08_load_dim_sellers.Paths[Lookup No Match Output1]"
-              endId="Package\08_load_dim_sellers\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              endId="Package\08_load_dim_sellers\ole_dest_gold_dim_seller.Inputs[OLE DB Destination Input]"
               name="Lookup No Match Output"
-              startId="Package\08_load_dim_sellers\Lookup 1.Outputs[Lookup No Match Output]" />
+              startId="Package\08_load_dim_sellers\lookup_existing_seller.Outputs[Lookup No Match Output]" />
             <path
               refId="Package\08_load_dim_sellers.Paths[OLE DB Source Output]"
-              endId="Package\08_load_dim_sellers\Lookup.Inputs[Lookup Input]"
+              endId="Package\08_load_dim_sellers\lookup_geography_key.Inputs[Lookup Input]"
               name="OLE DB Source Output"
-              startId="Package\08_load_dim_sellers\OLE DB Source.Outputs[OLE DB Source Output]" />
+              startId="Package\08_load_dim_sellers\ole_src_silver_sellers.Outputs[OLE DB Source Output]" />
             <path
               refId="Package\08_load_dim_sellers.Paths[Union All Output 1]"
-              endId="Package\08_load_dim_sellers\Lookup 1.Inputs[Lookup Input]"
+              endId="Package\08_load_dim_sellers\lookup_existing_seller.Inputs[Lookup Input]"
               name="Union All Output 1"
-              startId="Package\08_load_dim_sellers\Union All.Outputs[Union All Output 1]" />
+              startId="Package\08_load_dim_sellers\union_seller_records.Outputs[Union All Output 1]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -3942,170 +3942,166 @@ WHERE payment_type IS NOT NULL
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="152.8,41.6"
-          Id="Package\08_load_dim_sellers\Derived Column"
+          Size="231.2,41.6"
+          Id="Package\08_load_dim_sellers\derived_unkown_geography_key"
           TopLeft="427.428566447326,247.142853460142" />
         <NodeLayout
-          Size="156,41.6"
-          Id="Package\08_load_dim_sellers\Lookup"
+          Size="185.6,41.6"
+          Id="Package\08_load_dim_sellers\lookup_geography_key"
           TopLeft="242.85713923829,149.285712061184" />
         <NodeLayout
-          Size="120,41.6"
-          Id="Package\08_load_dim_sellers\Union All"
+          Size="175.2,41.6"
+          Id="Package\08_load_dim_sellers\union_seller_records"
           TopLeft="107.142855546304,245.714282052858" />
         <NodeLayout
-          Size="171.2,41.6"
-          Id="Package\08_load_dim_sellers\OLE DB Destination"
-          TopLeft="82.1428559188332,439.142852778946" />
+          Size="196.8,41.6"
+          Id="Package\08_load_dim_sellers\ole_dest_gold_dim_seller"
+          TopLeft="94.8095223967518,435.809519495283" />
         <NodeLayout
-          Size="120.8,41.6"
-          Id="Package\08_load_dim_sellers\Lookup 1"
+          Size="180.8,41.6"
+          Id="Package\08_load_dim_sellers\lookup_existing_seller"
           TopLeft="104.285712731736,333.571423600827" />
         <NodeLayout
-          Size="152,41.6"
-          Id="Package\08_load_dim_sellers\OLE DB Source"
+          Size="177.6,41.6"
+          Id="Package\08_load_dim_sellers\ole_src_silver_sellers"
           TopLeft="245.428567771401,42.285713655608" />
         <EdgeLayout
           Id="Package\08_load_dim_sellers.Paths[Union All Output 1]"
-          TopLeft="165.91428413902,287.314282052858">
+          TopLeft="194.71428413902,287.314282052858">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,46.2571415479694"
+              EndConnector="0,46.257141547969"
               Start="0,0"
-              End="0,38.7571415479694">
+              End="0,38.757141547969">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,38.7571415479694" />
+                    End="0,38.757141547969" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\08_load_dim_sellers.Paths[OLE DB Source Output]"
-          TopLeft="321.142853504845,83.885713655608">
+          TopLeft="334.942853504845,83.885713655608">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,65.3999984055758"
+              EndConnector="0,65.399998405576"
               Start="0,0"
-              End="0,57.8999984055758">
+              End="0,57.899998405576">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,57.8999984055758" />
+                    End="0,57.899998405576" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\08_load_dim_sellers.Paths[Lookup No Match Output1]"
-          TopLeft="166.214284325285,375.171423600827">
+          TopLeft="193.947617564244,375.171423600827">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,63.9714291781189"
+              EndConnector="0,60.6380958944562"
               Start="0,0"
-              End="0,56.4714291781189">
+              End="0,53.1380958944562">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,56.4714291781189" />
+                    End="0,53.1380958944562" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-55.80638671875,22.4310270890595,111.6127734375,11.609375"
+              BoundingBox="-55.80638671875,20.7643604472281,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\08_load_dim_sellers.Paths[Lookup No Match Output]"
-          TopLeft="345.523805904956,190.885712061184">
+          TopLeft="365.25713923829,190.885712061184">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="158.30476054237,56.2571413989578"
+              EndConnector="177.771427209036,56.257141398958"
               Start="0,0"
-              End="158.30476054237,48.7571413989578">
+              End="177.771427209036,48.757141398958">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,18.8455396543991" />
+                    End="0,18.7913547206035" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,18.8455396543991"
-                    Point2="0,22.8455396543991"
-                    Point3="4,22.8455396543991" />
+                    Point1="0,18.7913547206035"
+                    Point2="0,22.7913547206035"
+                    Point3="4,22.7913547206035" />
                   <mssgle:LineSegment
-                    End="154.30476054237,22.8455396543991" />
+                    End="173.771427209036,22.7913547206035" />
                   <mssgle:CubicBezierSegment
-                    Point1="154.30476054237,22.8455396543991"
-                    Point2="158.30476054237,22.8455396543991"
-                    Point3="158.30476054237,26.8455396543991" />
+                    Point1="173.771427209036,22.7913547206035"
+                    Point2="177.771427209036,22.7913547206035"
+                    Point3="177.771427209036,26.7913547206035" />
                   <mssgle:LineSegment
-                    End="158.30476054237,48.7571413989578" />
+                    End="177.771427209036,48.757141398958" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="23.345993552435,27.8455396543991,111.6127734375,11.609375"
+              BoundingBox="33.0793268857681,27.7913547206035,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\08_load_dim_sellers.Paths[Lookup Match Output]"
-          TopLeft="296.190472571623,190.885712061184">
+          TopLeft="306.05713923829,190.885712061184">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-129.047617025319,54.8285699916737"
+              EndConnector="-111.314283691986,54.828569991674"
               Start="0,0"
-              End="-129.047617025319,47.3285699916737">
+              End="-111.314283691986,47.328569991674">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,18.2654091336746" />
+                    End="0,18.212600150473" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,18.2654091336746"
-                    Point2="0,22.2654091336746"
-                    Point3="-4,22.2654091336746" />
+                    Point1="0,18.212600150473"
+                    Point2="0,22.212600150473"
+                    Point3="-4,22.212600150473" />
                   <mssgle:LineSegment
-                    End="-125.047617025319,22.2654091336746" />
+                    End="-107.314283691986,22.212600150473" />
                   <mssgle:CubicBezierSegment
-                    Point1="-125.047617025319,22.2654091336746"
-                    Point2="-129.047617025319,22.2654091336746"
-                    Point3="-129.047617025319,26.2654091336746" />
+                    Point1="-107.314283691986,22.212600150473"
+                    Point2="-111.314283691986,22.212600150473"
+                    Point3="-111.314283691986,26.212600150473" />
                   <mssgle:LineSegment
-                    End="-129.047617025319,47.3285699916737" />
+                    End="-111.314283691986,47.328569991674" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-112.715195231409,27.2654091336746,96.3827734375,11.609375"
+              BoundingBox="-103.848528564743,27.212600150473,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -4115,29 +4111,27 @@ WHERE payment_type IS NOT NULL
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-200.285710901022,0"
+              EndConnector="-145.085710901022,0"
               Start="0,0"
-              End="-192.785710901022,0">
+              End="-137.585710901022,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="-192.785710901022,0" />
+                    End="-137.585710901022,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\08_load_dim_sellers\Lookup">
+    design-time-name="Package\08_load_dim_sellers\lookup_geography_key">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -4160,7 +4154,7 @@ WHERE payment_type IS NOT NULL
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\08_load_dim_sellers\OLE DB Destination">
+    design-time-name="Package\08_load_dim_sellers\ole_dest_gold_dim_seller">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -4173,7 +4167,7 @@ WHERE payment_type IS NOT NULL
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\08_load_dim_sellers\Lookup 1">
+    design-time-name="Package\08_load_dim_sellers\lookup_existing_seller">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -4196,7 +4190,7 @@ WHERE payment_type IS NOT NULL
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\08_load_dim_sellers\OLE DB Source">
+    design-time-name="Package\08_load_dim_sellers\ole_src_silver_sellers">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
