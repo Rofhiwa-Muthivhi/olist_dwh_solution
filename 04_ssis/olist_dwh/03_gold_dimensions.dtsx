@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="66"
-  DTS:VersionGUID="{5BFA6B2B-3E1B-4FBF-B358-3FB8DF82B192}">
+  DTS:VersionBuild="67"
+  DTS:VersionGUID="{A77EF94B-3100-4707-8E90-B51ECDD0BE34}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -112,11 +112,11 @@
           version="1">
           <components>
             <component
-              refId="Package\04_load_dim_geography\OLE DB Destination"
+              refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
-              name="OLE DB Destination"
+              name="ole_dest_gold_dim_geography"
               usesDispositions="true"
               version="4">
               <properties>
@@ -169,7 +169,7 @@
               </properties>
               <connections>
                 <connection
-                  refId="Package\04_load_dim_geography\OLE DB Destination.Connections[OleDbConnection]"
+                  refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -177,82 +177,82 @@
               </connections>
               <inputs>
                 <input
-                  refId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[geolocation_zip_code_prefix]"
+                      refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input].Columns[geolocation_zip_code_prefix]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="5"
                       cachedName="geolocation_zip_code_prefix"
-                      externalMetadataColumnId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[geography_zip_code_prefix]"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]" />
+                      externalMetadataColumnId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input].ExternalColumns[geography_zip_code_prefix]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]" />
                     <inputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[geolocation_lat]"
+                      refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input].Columns[geolocation_lat]"
                       cachedDataType="numeric"
                       cachedName="geolocation_lat"
                       cachedPrecision="10"
                       cachedScale="8"
-                      externalMetadataColumnId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[latitude]"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].Columns[geolocation_lat]" />
+                      externalMetadataColumnId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input].ExternalColumns[latitude]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].Columns[geolocation_lat]" />
                     <inputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[geolocation_lng]"
+                      refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input].Columns[geolocation_lng]"
                       cachedDataType="numeric"
                       cachedName="geolocation_lng"
                       cachedPrecision="11"
                       cachedScale="8"
-                      externalMetadataColumnId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[longitude]"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].Columns[geolocation_lng]" />
+                      externalMetadataColumnId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input].ExternalColumns[longitude]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].Columns[geolocation_lng]" />
                     <inputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[geolocation_city]"
+                      refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input].Columns[geolocation_city]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="geolocation_city"
-                      externalMetadataColumnId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[city]"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].Columns[geolocation_city]" />
+                      externalMetadataColumnId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].Columns[geolocation_city]" />
                     <inputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[geolocation_state]"
+                      refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input].Columns[geolocation_state]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="geolocation_state"
-                      externalMetadataColumnId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[state]"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].Columns[geolocation_state]" />
+                      externalMetadataColumnId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input].ExternalColumns[state]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].Columns[geolocation_state]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[geography_key]"
+                      refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input].ExternalColumns[geography_key]"
                       dataType="i4"
                       name="geography_key" />
                     <externalMetadataColumn
-                      refId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[geography_zip_code_prefix]"
+                      refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input].ExternalColumns[geography_zip_code_prefix]"
                       codePage="1252"
                       dataType="str"
                       length="10"
                       name="geography_zip_code_prefix" />
                     <externalMetadataColumn
-                      refId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[latitude]"
+                      refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input].ExternalColumns[latitude]"
                       dataType="numeric"
                       name="latitude"
                       precision="10"
                       scale="8" />
                     <externalMetadataColumn
-                      refId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[longitude]"
+                      refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input].ExternalColumns[longitude]"
                       dataType="numeric"
                       name="longitude"
                       precision="11"
                       scale="8" />
                     <externalMetadataColumn
-                      refId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                      refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input].ExternalColumns[city]"
                       dataType="wstr"
                       length="255"
                       name="city" />
                     <externalMetadataColumn
-                      refId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[state]"
+                      refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input].ExternalColumns[state]"
                       dataType="wstr"
                       length="255"
                       name="state" />
@@ -261,22 +261,22 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\04_load_dim_geography\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\04_load_dim_geography\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\04_load_dim_geography\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -285,11 +285,11 @@
               </outputs>
             </component>
             <component
-              refId="Package\04_load_dim_geography\OLE DB Source"
+              refId="Package\04_load_dim_geography\ole_src_silver_georaphy"
               componentClassID="Microsoft.OLEDBSource"
               contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
               description="OLE DB Source"
-              name="OLE DB Source"
+              name="ole_src_silver_georaphy"
               usesDispositions="true"
               version="7">
               <properties>
@@ -350,7 +350,7 @@ WHERE NOT EXISTS
               </properties>
               <connections>
                 <connection
-                  refId="Package\04_load_dim_geography\OLE DB Source.Connections[OleDbConnection]"
+                  refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Connections[OleDbConnection]"
                   connectionManagerID="{310CC007-85DA-4340-BD2B-8E52234DCCD9}:external"
                   connectionManagerRefId="Project.ConnectionManagers[ROF0207.olist_dwh]"
                   description="The OLE DB runtime connection used to access the database."
@@ -358,143 +358,143 @@ WHERE NOT EXISTS
               </connections>
               <outputs>
                 <output
-                  refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output]"
+                  refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output]"
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[geolocation_zip_code_prefix]"
+                      externalMetadataColumnId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].ExternalColumns[geolocation_zip_code_prefix]"
                       length="5"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]"
                       name="geolocation_zip_code_prefix"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].Columns[geolocation_lat]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].Columns[geolocation_lat]"
                       dataType="numeric"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lat]"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].Columns[geolocation_lat]"
+                      externalMetadataColumnId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lat]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].Columns[geolocation_lat]"
                       name="geolocation_lat"
                       precision="10"
                       scale="8"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].Columns[geolocation_lng]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].Columns[geolocation_lng]"
                       dataType="numeric"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lng]"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].Columns[geolocation_lng]"
+                      externalMetadataColumnId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lng]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].Columns[geolocation_lng]"
                       name="geolocation_lng"
                       precision="11"
                       scale="8"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].Columns[geolocation_city]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].Columns[geolocation_city]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[geolocation_city]"
+                      externalMetadataColumnId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].ExternalColumns[geolocation_city]"
                       length="255"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].Columns[geolocation_city]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].Columns[geolocation_city]"
                       name="geolocation_city"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].Columns[geolocation_state]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].Columns[geolocation_state]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[geolocation_state]"
+                      externalMetadataColumnId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].ExternalColumns[geolocation_state]"
                       length="255"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].Columns[geolocation_state]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].Columns[geolocation_state]"
                       name="geolocation_state"
                       truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[geolocation_zip_code_prefix]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].ExternalColumns[geolocation_zip_code_prefix]"
                       codePage="1252"
                       dataType="str"
                       length="5"
                       name="geolocation_zip_code_prefix" />
                     <externalMetadataColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lat]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lat]"
                       dataType="numeric"
                       name="geolocation_lat"
                       precision="10"
                       scale="8" />
                     <externalMetadataColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lng]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lng]"
                       dataType="numeric"
                       name="geolocation_lng"
                       precision="11"
                       scale="8" />
                     <externalMetadataColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[geolocation_city]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].ExternalColumns[geolocation_city]"
                       dataType="wstr"
                       length="255"
                       name="geolocation_city" />
                     <externalMetadataColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[geolocation_state]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output].ExternalColumns[geolocation_state]"
                       dataType="wstr"
                       length="255"
                       name="geolocation_state" />
                   </externalMetadataColumns>
                 </output>
                 <output
-                  refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Error Output]"
                   isErrorOut="true"
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[geolocation_zip_code_prefix]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Error Output].Columns[geolocation_zip_code_prefix]"
                       codePage="1252"
                       dataType="str"
                       length="5"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[geolocation_zip_code_prefix]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Error Output].Columns[geolocation_zip_code_prefix]"
                       name="geolocation_zip_code_prefix" />
                     <outputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[geolocation_lat]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Error Output].Columns[geolocation_lat]"
                       dataType="numeric"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[geolocation_lat]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Error Output].Columns[geolocation_lat]"
                       name="geolocation_lat"
                       precision="10"
                       scale="8" />
                     <outputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[geolocation_lng]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Error Output].Columns[geolocation_lng]"
                       dataType="numeric"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[geolocation_lng]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Error Output].Columns[geolocation_lng]"
                       name="geolocation_lng"
                       precision="11"
                       scale="8" />
                     <outputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[geolocation_city]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Error Output].Columns[geolocation_city]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[geolocation_city]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Error Output].Columns[geolocation_city]"
                       name="geolocation_city" />
                     <outputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[geolocation_state]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Error Output].Columns[geolocation_state]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[geolocation_state]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Error Output].Columns[geolocation_state]"
                       name="geolocation_state" />
                     <outputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      refId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -506,9 +506,9 @@ WHERE NOT EXISTS
           <paths>
             <path
               refId="Package\04_load_dim_geography.Paths[OLE DB Source Output]"
-              endId="Package\04_load_dim_geography\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              endId="Package\04_load_dim_geography\ole_dest_gold_dim_geography.Inputs[OLE DB Destination Input]"
               name="OLE DB Source Output"
-              startId="Package\04_load_dim_geography\OLE DB Source.Outputs[OLE DB Source Output]" />
+              startId="Package\04_load_dim_geography\ole_src_silver_georaphy.Outputs[OLE DB Source Output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -3881,44 +3881,42 @@ WHERE payment_type IS NOT NULL
     design-time-name="Package\04_load_dim_geography">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="152,41.6"
-          Id="Package\04_load_dim_geography\OLE DB Source"
+          Size="191.2,41.6"
+          Id="Package\04_load_dim_geography\ole_src_silver_georaphy"
           TopLeft="308.999995395541,68.9999989718199" />
         <NodeLayout
-          Size="171.2,41.6"
-          Id="Package\04_load_dim_geography\OLE DB Destination"
+          Size="220.8,41.6"
+          Id="Package\04_load_dim_geography\ole_dest_gold_dim_geography"
           TopLeft="302.142852640578,207.142854056188" />
         <EdgeLayout
           Id="Package\04_load_dim_geography.Paths[OLE DB Source Output]"
-          TopLeft="386.37142401806,110.59999897182">
+          TopLeft="408.571424018059,110.59999897182">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,96.5428550843683"
+              EndConnector="0,96.5428550843681"
               Start="0,0"
-              End="0,89.0428550843683">
+              End="0,89.0428550843681">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,89.0428550843683" />
+                    End="0,89.0428550843681" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\04_load_dim_geography\OLE DB Destination">
+    design-time-name="Package\04_load_dim_geography\ole_dest_gold_dim_geography">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -3931,7 +3929,7 @@ WHERE payment_type IS NOT NULL
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\04_load_dim_geography\OLE DB Source">
+    design-time-name="Package\04_load_dim_geography\ole_src_silver_georaphy">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
