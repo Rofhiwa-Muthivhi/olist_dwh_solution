@@ -281,3 +281,50 @@ The source query retrieves product information together with English category tr
 The Lookup separates existing products from new products. Existing products follow the update path, while new products follow the insert path.
 
 This approach maintains one record per product business key while allowing English category translations to be updated.
+
+
+
+## 6. Order Status Dimension (dim_order_status)
+
+### Insert-Only Loading Approach
+
+The order status dimension stores distinct order statuses from the Silver layer. Each status is identified by its business value, while order_status_key provides the warehouse surrogate key.
+
+### 1. SQL Table Creation
+
+**Script:** 04_create_dim_order_status.sql  
+**Target:** [olist_dwh].[gold].[dim_order_status]
+
+- Creates the order status dimension if it does not exist.
+- Defines order_status_key as an identity-based primary key.
+- Uses order_status as the business key.
+- Creates a unique index to prevent duplicate status records.
+- Inserts an Unknown status record with order_status_key = -1.
+
+### 2. SSIS Implementation
+
+**Package:** 03_gold_dimensions.dtsx  
+**Data Flow Task:** 12_load_dim_order_status
+
+| SSIS component | Responsibility |
+|---|---|
+| ole_src_silver_order_status | Retrieves distinct order statuses from silver.orders. |
+| lkp_existing_order_status | Checks whether each incoming status already exists in gold.dim_order_status. |
+| ole_dest_gold_dim_order_status | Inserts new statuses received through the Lookup No Match Output. |
+
+### 3. Order Status Extraction and Transformation
+
+The OLE DB Source uses a SQL query to:
+
+- Retrieve distinct order statuses.
+- Remove leading and trailing spaces using LTRIM() and RTRIM().
+- Convert values to VARCHAR(50).
+- Exclude NULL and empty status values.
+
+### 4. How the Approach Works
+
+The source retrieves standardized, distinct order statuses from the Silver orders table.
+
+The Lookup compares incoming statuses against the existing Gold dimension. Existing statuses are not inserted again, while unmatched statuses are sent to the OLE DB Destination.
+
+SQL Server automatically generates the surrogate key for each newly inserted status.
