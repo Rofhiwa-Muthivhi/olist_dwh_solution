@@ -1,4 +1,4 @@
-## Bronze Data Lineage
+# Bronze Data Lineage
 
 ### 1. Purpose
 
@@ -80,9 +80,98 @@ I created SQL validation scripts to verify the Bronze ingestion process. The che
 
 These checks help establish that the source data has been loaded into the correct destination tables and can be traced through the ingestion process.
 
+### 7. Bronze Data Lineage Diagram
+
+```mermaid
+flowchart TB
+
+    subgraph SOURCE["SOURCE FILES | OLIST CSV DATASETS"]
+        F1["olist_customers_dataset.csv"]
+        F2["olist_geolocation_dataset.csv"]
+        F3["olist_order_items_dataset.csv"]
+        F4["olist_order_payments_dataset.csv"]
+        F5["olist_order_reviews_dataset.csv"]
+        F6["olist_orders_dataset.csv"]
+        F7["olist_products_dataset.csv"]
+        F8["olist_sellers_dataset.csv"]
+        F9["product_category_name_translation.csv"]
+    end
+
+    subgraph ORCHESTRATION["SSIS ORCHESTRATION"]
+        M["00_master.dtsx<br/>Master Package"]
+        P["01_bronze_load.dtsx<br/>Bronze Package"]
+        T["TRUNCATE TABLE<br/>Bronze Tables"]
+    end
+
+    subgraph PROCESS["BRONZE INGESTION | SSIS DATA FLOW TASKS"]
+        D["Flat File Source"]
+        DC["Derived Column<br/>dwh_load_ts<br/>dwh_source_file<br/>dwh_batch_id"]
+        RC["Row Count"]
+        OD["OLE DB Destination"]
+
+        D --> DC --> RC --> OD
+    end
+
+    subgraph BRONZE["BRONZE LAYER | olist_dwh"]
+        B1["bronze.customers"]
+        B2["bronze.geolocation"]
+        B3["bronze.order_items"]
+        B4["bronze.order_payments"]
+        B5["bronze.order_reviews"]
+        B6["bronze.orders"]
+        B7["bronze.products"]
+        B8["bronze.sellers"]
+        B9["bronze.product_category_name_translation"]
+    end
+
+    subgraph AUDIT["ETL AUDITING | olist_dwh"]
+        L["Execute SQL Tasks<br/>Record Dataset Load Results"]
+        E["etl.load_log"]
+    end
+
+    M --> P
+    P --> T
+    T --> D
+
+    F1 --> D
+    F2 --> D
+    F3 --> D
+    F4 --> D
+    F5 --> D
+    F6 --> D
+    F7 --> D
+    F8 --> D
+    F9 --> D
+
+    OD --> B1
+    OD --> B2
+    OD --> B3
+    OD --> B4
+    OD --> B5
+    OD --> B6
+    OD --> B7
+    OD --> B8
+    OD --> B9
+
+    OD --> L
+    L --> E
+
+    classDef source fill:#2563EB,stroke:#1D4ED8,color:#FFFFFF,stroke-width:2px;
+    classDef orchestration fill:#6B7280,stroke:#4B5563,color:#FFFFFF,stroke-width:2px;
+    classDef process fill:#858D95,stroke:#59656E,color:#FFFFFF,stroke-width:2px;
+    classDef bronze fill:#B18459,stroke:#805B38,color:#FFFFFF,stroke-width:2px;
+    classDef audit fill:#6B7280,stroke:#4B5563,color:#FFFFFF,stroke-width:2px;
+
+    class F1,F2,F3,F4,F5,F6,F7,F8,F9 source;
+    class M,P,T orchestration;
+    class D,DC,RC,OD process;
+    class B1,B2,B3,B4,B5,B6,B7,B8,B9 bronze;
+    class L,E audit;
+```
 
 
-## Silver Data Lineage
+
+# Silver Data Lineage
 
 ## 1. Purpose
 
@@ -195,7 +284,7 @@ flowchart TB
 
 
 
-## Gold Dimensions Data Lineage
+# Gold Dimensions Data Lineage
 
 ## 1. Purpose
 
