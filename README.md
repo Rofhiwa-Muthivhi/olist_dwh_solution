@@ -414,3 +414,32 @@ The customer dimension also implements Slowly Changing Dimension Type 2 (SCD Typ
 ![Gold Facts Execution](06_assets/04_gold_facts_execution.png)
 
 </details>
+
+---
+## 10. Design Decisions 🧠
+
+Several design decisions were made during the development of the Olist Data Warehouse to improve data integrity, maintainability, historical tracking and analytical accuracy.
+
+##### Medallion Architecture
+
+The Bronze, Silver and Gold architecture separates raw data ingestion, data cleansing and business-ready analytical data. This makes the ETL process easier to manage, troubleshoot and maintain.
+
+##### Fact Table Separation
+
+Sales, payments and reviews are stored in separate fact tables because they represent different business processes and have different grains. This prevents measure duplication and incorrect aggregations during analysis.
+
+##### Customer Identification
+
+The customer_unique_id was selected as the business key for dim_customer rather than customer_id. This allows customer activity to be tracked across multiple orders.
+
+##### Historical Data Tracking
+
+SCD Type 2 was implemented in dim_customer to preserve historical changes to selected customer attributes, including city and state, rather than simply overwriting previous values.
+
+##### Unknown Dimension Members
+
+Each dimension contains an Unknown record with a surrogate key of `-1`. This ensures that fact records can retain valid dimension references when corresponding descriptive information is unavailable.
+
+##### Shared Geography Dimension
+
+A shared dim_geography was implemented to represent geographical information for both customers and sellers. This reduces duplication and promotes consistency in geographical analysis.
