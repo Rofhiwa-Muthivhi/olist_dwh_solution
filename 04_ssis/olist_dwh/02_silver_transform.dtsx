@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="234"
-  DTS:VersionGUID="{20191366-1030-44F4-8A7E-DD47ACBE02B2}">
+  DTS:VersionBuild="235"
+  DTS:VersionGUID="{BB985A73-93AF-4165-B0CA-FE7FC663B9E3}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -12025,9 +12025,9 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
           Id="Package\03_create_clean_customer_view"
           TopLeft="91.5909040866027,164.430301886875" />
         <NodeLayout
-          Size="199.2,60"
+          Size="228.8,60"
           Id="Package\04_load_silver_customers"
-          TopLeft="392.80300884122,163.563635226235" />
+          TopLeft="391.136342265616,160.096968583675" />
         <NodeLayout
           Size="217.6,60"
           Id="Package\05_create_clean_sellers_view"
@@ -12041,7 +12041,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
           Id="Package\07_create_clean_orders_view"
           TopLeft="91.9696919446944,283.636361663992" />
         <NodeLayout
-          Size="180.8,61.6"
+          Size="229.6,61.6"
           Id="Package\08_load_silver_orders"
           TopLeft="389.318160546775,286.551513158872" />
         <NodeLayout
@@ -12051,7 +12051,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
         <NodeLayout
           Size="206.4,60"
           Id="Package\10_load_silver_order_items"
-          TopLeft="975.555502253553,281.351513195032" />
+          TopLeft="975.555502253553,283.084846516312" />
         <NodeLayout
           Size="262.4,63.2"
           Id="Package\11_create_clean_order_payments_view"
@@ -12067,13 +12067,13 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
         <NodeLayout
           Size="216.8,57.6"
           Id="Package\14_load_silver_order_reviews"
-          TopLeft="961.691866647391,405.599997179509" />
+          TopLeft="972.525199388817,406.466663840149" />
         <NodeLayout
           Size="227.2,64"
           Id="Package\15_create_clean_products_view"
           TopLeft="92.0454495163128,507.393935865586" />
         <NodeLayout
-          Size="191.2,60"
+          Size="222.4,60"
           Id="Package\16_load_silver_products"
           TopLeft="397.87876613965,509.599996456306" />
         <NodeLayout
@@ -12128,18 +12128,18 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="321.990904086603,193.796968556555">
+          TopLeft="321.990904086603,192.063635235275">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="70.8121047546172,0"
+              EndConnector="69.1454381790131,0"
               Start="0,0"
-              End="63.3121047546172,0">
+              End="61.6454381790131,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="63.3121047546172,0" />
+                    End="61.6454381790131,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -12172,18 +12172,18 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 11]"
-          TopLeft="909.202992996319,432.627269919108">
+          TopLeft="909.202992996319,433.060603249428">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="52.4888736510721,0"
+              EndConnector="63.3222063924983,0"
               Start="0,0"
-              End="44.9888736510721,0">
+              End="55.8222063924983,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="44.9888736510721,0" />
+                    End="55.8222063924983,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -12194,30 +12194,30 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 12]"
-          TopLeft="1070.09186664739,463.199997179509">
+          TopLeft="1080.92519938882,464.066663840149">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-864.446417131078,44.1939386860769"
+              EndConnector="-875.279749872504,43.327272025437"
               Start="0,0"
-              End="-864.446417131078,36.6939386860769">
+              End="-875.279749872504,35.827272025437">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,18.0969693430385" />
+                    End="0,17.6636360127185" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,18.0969693430385"
-                    Point2="0,22.0969693430385"
-                    Point3="-4,22.0969693430385" />
+                    Point1="0,17.6636360127185"
+                    Point2="0,21.6636360127185"
+                    Point3="-4,21.6636360127185" />
                   <mssgle:LineSegment
-                    End="-860.446417131078,22.0969693430385" />
+                    End="-871.279749872504,21.6636360127185" />
                   <mssgle:CubicBezierSegment
-                    Point1="-860.446417131078,22.0969693430385"
-                    Point2="-864.446417131078,22.0969693430385"
-                    Point3="-864.446417131078,26.0969693430385" />
+                    Point1="-871.279749872504,21.6636360127185"
+                    Point2="-875.279749872504,21.6636360127185"
+                    Point3="-875.279749872504,25.6636360127185" />
                   <mssgle:LineSegment
-                    End="-864.446417131078,36.6939386860769" />
+                    End="-875.279749872504,35.827272025437" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -12250,18 +12250,18 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 14]"
-          TopLeft="589.07876613965,538.67120968095">
+          TopLeft="620.27876613965,538.67120968095">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="94.9303596878269,0"
+              EndConnector="63.730359687827,0"
               Start="0,0"
-              End="87.4303596878269,0">
+              End="56.230359687827,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="87.4303596878269,0" />
+                    End="56.230359687827,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -12372,18 +12372,18 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="592.00300884122,192.618180687355">
+          TopLeft="619.936342265616,190.884847366075">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="90.118166010534,0"
+              EndConnector="62.1848325861381,0"
               Start="0,0"
-              End="82.618166010534,0">
+              End="54.6848325861381,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="82.618166010534,0" />
+                    End="54.6848325861381,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -12454,14 +12454,14 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="80.5484686020807,0"
+              EndConnector="80.5484686020806,0"
               Start="0,0"
-              End="73.0484686020807,0">
+              End="73.0484686020806,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="73.0484686020807,0" />
+                    End="73.0484686020806,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -12472,18 +12472,18 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 6]"
-          TopLeft="570.118160546775,316.587876793592">
+          TopLeft="618.918160546775,316.587876793592">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="106.699984291693,0"
+              EndConnector="57.899984291693,0"
               Start="0,0"
-              End="99.199984291693,0">
+              End="50.399984291693,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="99.199984291693,0" />
+                    End="50.399984291693,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -12494,18 +12494,18 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 7]"
-          TopLeft="919.218144838468,313.587876811672">
+          TopLeft="919.218144838468,314.454543472312">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="56.3373574150845,0"
+              EndConnector="56.337357415085,0"
               Start="0,0"
-              End="48.8373574150845,0">
+              End="48.837357415085,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="48.8373574150845,0" />
+                    End="48.837357415085,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -12516,30 +12516,30 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 8]"
-          TopLeft="1078.75550225355,341.351513195032">
+          TopLeft="1078.75550225355,343.084846516312">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-854.600961877819,54.321211326236"
+              EndConnector="-854.60096187782,52.5878780049561"
               Start="0,0"
-              End="-854.600961877819,46.821211326236">
+              End="-854.60096187782,45.0878780049561">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,23.160605663118" />
+                    End="0,22.2939390024781" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,23.160605663118"
-                    Point2="0,27.160605663118"
-                    Point3="-4,27.160605663118" />
+                    Point1="0,22.2939390024781"
+                    Point2="0,26.2939390024781"
+                    Point3="-4,26.2939390024781" />
                   <mssgle:LineSegment
-                    End="-850.600961877819,27.160605663118" />
+                    End="-850.60096187782,26.2939390024781" />
                   <mssgle:CubicBezierSegment
-                    Point1="-850.600961877819,27.160605663118"
-                    Point2="-854.600961877819,27.160605663118"
-                    Point3="-854.600961877819,31.160605663118" />
+                    Point1="-850.60096187782,26.2939390024781"
+                    Point2="-854.60096187782,26.2939390024781"
+                    Point3="-854.60096187782,30.2939390024781" />
                   <mssgle:LineSegment
-                    End="-854.600961877819,46.821211326236" />
+                    End="-854.60096187782,45.0878780049561" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>

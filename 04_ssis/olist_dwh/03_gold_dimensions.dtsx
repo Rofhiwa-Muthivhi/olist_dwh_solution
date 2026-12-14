@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="73"
-  DTS:VersionGUID="{25C8C8A9-A6A4-4C29-892F-5DB18604BF21}">
+  DTS:VersionBuild="74"
+  DTS:VersionGUID="{0B242959-B69C-444C-B8A8-9A56B4EA98F7}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -3497,17 +3497,17 @@ WHERE payment_type IS NOT NULL
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="172.8,56"
+          Size="193.6,56"
           Id="Package\01_create_dim_date"
           TopLeft="41.4178854049144,26.7714283852634" />
         <NodeLayout
-          Size="164,59.2"
+          Size="189.6,59.2"
           Id="Package\02_load_dim_date"
-          TopLeft="262.084845265175,24.7253966534595" />
+          TopLeft="269.136126931192,25.3920633154903" />
         <NodeLayout
           Size="217.6,54.4"
           Id="Package\03_create_dim_geography"
-          TopLeft="473.899546756842,25.0698410955089" />
+          TopLeft="504.027750238915,24.4031744334781" />
         <NodeLayout
           Size="192.8,52.8"
           Id="Package\04_load_dim_geography"
@@ -3523,7 +3523,7 @@ WHERE payment_type IS NOT NULL
         <NodeLayout
           Size="218.4,56"
           Id="Package\07_create_dim_sellers"
-          TopLeft="482.718227593692,135.365078423767" />
+          TopLeft="505.154123803746,138.698411733921" />
         <NodeLayout
           Size="186.4,64.8"
           Id="Package\08_load_dim_sellers"
@@ -3539,11 +3539,11 @@ WHERE payment_type IS NOT NULL
         <NodeLayout
           Size="210.4,59.2"
           Id="Package\11_create_dim_order_status"
-          TopLeft="489.464258971138,235.299998363753" />
+          TopLeft="506.130924727178,239.299998335938" />
         <NodeLayout
           Size="201.6,70.4"
           Id="Package\12_load_dim_order_status"
-          TopLeft="735.722182273906,237.56983961781" />
+          TopLeft="758.799104089962,233.569839645626" />
         <NodeLayout
           Size="218.4,68.8"
           Id="Package\13_create_dim_payment_type"
@@ -3554,18 +3554,18 @@ WHERE payment_type IS NOT NULL
           TopLeft="313.313474944798,334.780950052928" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="214.217885404914,54.5484125193614">
+          TopLeft="235.017885404914,54.8817458503768">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="47.8669598602607,0"
+              EndConnector="34.1182415262776,0"
               Start="0,0"
-              End="40.3669598602607,0">
+              End="26.6182415262776,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="40.3669598602607,0" />
+                    End="26.6182415262776,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3576,18 +3576,18 @@ WHERE payment_type IS NOT NULL
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="426.084845265175,53.2976188744842">
+          TopLeft="458.736126931192,53.2976188744842">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="47.8147014916673,0"
+              EndConnector="45.2916233077225,0"
               Start="0,0"
-              End="40.3147014916673,0">
+              End="37.7916233077225,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="40.3147014916673,0" />
+                    End="37.7916233077225,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3598,18 +3598,18 @@ WHERE payment_type IS NOT NULL
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 10]"
-          TopLeft="699.864258971138,268.834918990781">
+          TopLeft="716.530924727178,268.834918990782">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="35.8579233027681,0"
+              EndConnector="42.2681793627834,0"
               Start="0,0"
-              End="28.3579233027681,0">
+              End="34.7681793627834,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="28.3579233027681,0" />
+                    End="34.7681793627834,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3620,30 +3620,30 @@ WHERE payment_type IS NOT NULL
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 11]"
-          TopLeft="836.522182273906,307.96983961781">
+          TopLeft="859.599104089962,303.969839645625">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-682.738851376499,23.241269190101"
+              EndConnector="-705.815773192554,27.2412691622855"
               Start="0,0"
-              End="-682.738851376499,15.741269190101">
+              End="-705.815773192554,19.7412691622855">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,7.62063459505049" />
+                    End="0,9.62063458114275" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,7.62063459505049"
-                    Point2="0,11.6206345950505"
-                    Point3="-4,11.6206345950505" />
+                    Point1="0,9.62063458114275"
+                    Point2="0,13.6206345811428"
+                    Point3="-4,13.6206345811428" />
                   <mssgle:LineSegment
-                    End="-678.738851376499,11.6206345950505" />
+                    End="-701.815773192554,13.6206345811428" />
                   <mssgle:CubicBezierSegment
-                    Point1="-678.738851376499,11.6206345950505"
-                    Point2="-682.738851376499,11.6206345950505"
-                    Point3="-682.738851376499,15.6206345950505" />
+                    Point1="-701.815773192554,13.6206345811428"
+                    Point2="-705.815773192554,13.6206345811428"
+                    Point3="-705.815773192554,17.6206345811428" />
                   <mssgle:LineSegment
-                    End="-682.738851376499,15.741269190101" />
+                    End="-705.815773192554,19.7412691622855" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3676,18 +3676,18 @@ WHERE payment_type IS NOT NULL
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="691.499546756842,51.6976188744841">
+          TopLeft="721.627750238914,51.3642855434688">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="58.0929031297222,0"
+              EndConnector="27.9646996476505,0"
               Start="0,0"
-              End="50.5929031297222,0">
+              End="20.4646996476505,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="50.5929031297222,0" />
+                    End="20.4646996476505,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3754,18 +3754,18 @@ WHERE payment_type IS NOT NULL
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 5]"
-          TopLeft="459.202678865971,163.137300655918">
+          TopLeft="459.202678865971,164.803967310995">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="23.5155487277211,0"
+              EndConnector="45.9514449377751,0"
               Start="0,0"
-              End="16.0155487277211,0">
+              End="38.4514449377751,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="16.0155487277211,0" />
+                    End="38.4514449377751,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3776,18 +3776,18 @@ WHERE payment_type IS NOT NULL
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 6]"
-          TopLeft="701.118227593692,165.616665724996">
+          TopLeft="723.554123803746,167.283332380072">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="53.4452232422698,0"
+              EndConnector="31.0093270322159,0"
               Start="0,0"
-              End="45.9452232422698,0">
+              End="23.5093270322159,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="45.9452232422698,0" />
+                    End="23.5093270322159,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3854,18 +3854,18 @@ WHERE payment_type IS NOT NULL
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 9]"
-          TopLeft="454.665186632998,264.354760273697">
+          TopLeft="454.665186632998,266.354760259789">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="34.7990723381399,0"
+              EndConnector="51.4657380941802,0"
               Start="0,0"
-              End="27.2990723381399,0">
+              End="43.9657380941802,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="27.2990723381399,0" />
+                    End="43.9657380941802,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4131,7 +4131,7 @@ WHERE payment_type IS NOT NULL
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\08_load_dim_sellers\lookup_geography_key">
+    design-time-name="Package\08_load_dim_sellers\lookup_existing_seller">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -4167,7 +4167,7 @@ WHERE payment_type IS NOT NULL
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\08_load_dim_sellers\lookup_existing_seller">
+    design-time-name="Package\08_load_dim_sellers\lookup_geography_key">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>

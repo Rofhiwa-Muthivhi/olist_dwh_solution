@@ -12,8 +12,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="169"
-  DTS:VersionGUID="{8F4943A6-982F-4382-BC2D-D7CE37A6EB68}">
+  DTS:VersionBuild="171"
+  DTS:VersionGUID="{C44F9F57-9444-45B3-81FF-7E7CFC506427}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -6108,7 +6108,7 @@
         <NodeLayout
           Size="204,55.2"
           Id="Package\02_truncate_bronze_tables"
-          TopLeft="338.64591889314,34.6968251555477" />
+          TopLeft="321.9792531371,32.5301585039478" />
         <NodeLayout
           Size="196,53.6"
           Id="Package\03_dft_load_customers"
@@ -6118,7 +6118,7 @@
           Id="Package\04_log_customers"
           TopLeft="323.989326287345,127.342856257331" />
         <NodeLayout
-          Size="192,50.4"
+          Size="211.2,50.4"
           Id="Package\05_dft_load_geolocation"
           TopLeft="610.06989673718,128.13333244231" />
         <NodeLayout
@@ -6140,7 +6140,7 @@
         <NodeLayout
           Size="193.6,57.6"
           Id="Package\10_log_order_payments"
-          TopLeft="864.161458320462,219.82856989991" />
+          TopLeft="865.828124896066,218.96190323927" />
         <NodeLayout
           Size="204,53.6"
           Id="Package\11_dft_load_order_reviews"
@@ -6162,7 +6162,7 @@
           Id="Package\15_dft_load_products"
           TopLeft="73.1265823669438,416.866663767827" />
         <NodeLayout
-          Size="185.6,53.6"
+          Size="190.4,53.6"
           Id="Package\16_log_products"
           TopLeft="328.559304225333,419.179362164445" />
         <NodeLayout
@@ -6183,18 +6183,18 @@
           TopLeft="478.313495898752,512.533329769242" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="263.364099145751,61.2484124588626">
+          TopLeft="263.364099145751,60.1650791330626">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="75.2818197473889,0"
+              EndConnector="58.6151539913489,0"
               Start="0,0"
-              End="67.7818197473889,0">
+              End="51.1151539913489,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="67.7818197473889,0" />
+                    End="51.1151539913489,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6205,30 +6205,30 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="440.64591889314,89.8968251555477">
+          TopLeft="423.9792531371,87.7301585039478">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-277.026541859046,37.5698406247323"
+              EndConnector="-260.359876103006,39.7365072763322"
               Start="0,0"
-              End="-277.026541859046,30.0698406247323">
+              End="-260.359876103006,32.2365072763322">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,14.7849203123661" />
+                    End="0,15.8682536381661" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,14.7849203123661"
-                    Point2="0,18.7849203123661"
-                    Point3="-4,18.7849203123661" />
+                    Point1="0,15.8682536381661"
+                    Point2="0,19.8682536381661"
+                    Point3="-4,19.8682536381661" />
                   <mssgle:LineSegment
-                    End="-273.026541859046,18.7849203123661" />
+                    End="-256.359876103006,19.8682536381661" />
                   <mssgle:CubicBezierSegment
-                    Point1="-273.026541859046,18.7849203123661"
-                    Point2="-277.026541859046,18.7849203123661"
-                    Point3="-277.026541859046,22.7849203123661" />
+                    Point1="-256.359876103006,19.8682536381661"
+                    Point2="-260.359876103006,19.8682536381661"
+                    Point3="-260.359876103006,23.8682536381661" />
                   <mssgle:LineSegment
-                    End="-277.026541859046,30.0698406247323" />
+                    End="-260.359876103006,32.2365072763322" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6361,18 +6361,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 15]"
-          TopLeft="514.159304225333,443.58967964277">
+          TopLeft="518.959304225333,443.58967964277">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="102.192643450666,0"
+              EndConnector="97.392643450666,0"
               Start="0,0"
-              End="94.6926434506661,0">
+              End="89.892643450666,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="94.6926434506661,0" />
+                    End="89.892643450666,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6505,18 +6505,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-          TopLeft="802.06989673718,153.333332446483">
+          TopLeft="821.26989673718,153.333332446483">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="62.102565517535,0"
+              EndConnector="42.902565517535,0"
               Start="0,0"
-              End="54.602565517535,0">
+              End="35.402565517535,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="54.602565517535,0" />
+                    End="35.402565517535,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6605,18 +6605,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 8]"
-          TopLeft="827.360372726016,248.447617514653">
+          TopLeft="827.360372726016,248.014284184333">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="36.8010855944465,0"
+              EndConnector="38.4677521700501,0"
               Start="0,0"
-              End="29.3010855944465,0">
+              End="30.9677521700501,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="29.3010855944465,0" />
+                    End="30.9677521700501,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6627,30 +6627,30 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 9]"
-          TopLeft="960.961458320462,277.42856989991">
+          TopLeft="962.628124896066,276.56190323927">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-790.686403775788,46.2857135633068"
+              EndConnector="-792.353070351392,47.152380223947"
               Start="0,0"
-              End="-790.686403775788,38.7857135633068">
+              End="-792.353070351392,39.652380223947">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,19.1428567816534" />
+                    End="0,19.5761901119735" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,19.1428567816534"
-                    Point2="0,23.1428567816534"
-                    Point3="-4,23.1428567816534" />
+                    Point1="0,19.5761901119735"
+                    Point2="0,23.5761901119735"
+                    Point3="-4,23.5761901119735" />
                   <mssgle:LineSegment
-                    End="-786.686403775788,23.1428567816534" />
+                    End="-788.353070351392,23.5761901119735" />
                   <mssgle:CubicBezierSegment
-                    Point1="-786.686403775788,23.1428567816534"
-                    Point2="-790.686403775788,23.1428567816534"
-                    Point3="-790.686403775788,27.1428567816534" />
+                    Point1="-788.353070351392,23.5761901119735"
+                    Point2="-792.353070351392,23.5761901119735"
+                    Point3="-792.353070351392,27.5761901119735" />
                   <mssgle:LineSegment
-                    End="-790.686403775788,38.7857135633068" />
+                    End="-792.353070351392,39.652380223947" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6666,19 +6666,19 @@
     design-time-name="Package\03_dft_load_customers">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="220,41.6"
           Id="Package\03_dft_load_customers\bronze_customers_destination"
           TopLeft="109.35897553642,375.133327959048" />
         <NodeLayout
           Size="204.8,41.6"
-          Id="Package\03_dft_load_customers\customers_flat_file_ source"
-          TopLeft="123.333333945936,65.1999989664555" />
-        <NodeLayout
-          Size="204.8,41.6"
           Id="Package\03_dft_load_customers\add_metadata_columns"
           TopLeft="120.717949354241,170.599997168581" />
+        <NodeLayout
+          Size="204.8,41.6"
+          Id="Package\03_dft_load_customers\customers_flat_file_ source"
+          TopLeft="123.333333945936,65.1999989664555" />
         <NodeLayout
           Size="204.8,41.6"
           Id="Package\03_dft_load_customers\customers_row_count"
@@ -6702,7 +6702,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -6724,7 +6726,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -6746,7 +6750,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -6769,19 +6775,19 @@
     design-time-name="Package\05_dft_load_geolocation">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="225.6,41.6"
           Id="Package\05_dft_load_geolocation\bronze_geolocation_destination"
           TopLeft="96.666661385033,344.06666427407" />
         <NodeLayout
-          Size="207.2,41.6"
-          Id="Package\05_dft_load_geolocation\geolocation_flat_file_source"
-          TopLeft="99.9999945362411,33.799999764959" />
-        <NodeLayout
           Size="205.6,41.6"
           Id="Package\05_dft_load_geolocation\add_metadata_columns"
           TopLeft="103.333327687449,141.933332435356" />
+        <NodeLayout
+          Size="207.2,41.6"
+          Id="Package\05_dft_load_geolocation\geolocation_flat_file_source"
+          TopLeft="99.9999945362411,33.799999764959" />
         <NodeLayout
           Size="209.6,41.6"
           Id="Package\05_dft_load_geolocation\geolocation_row_count"
@@ -6805,7 +6811,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -6827,7 +6835,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -6849,7 +6859,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -6872,15 +6884,15 @@
     design-time-name="Package\07_dft_load_order_items">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="227.2,41.6"
-          Id="Package\07_dft_load_order_items\bronze_order_items_destination"
-          TopLeft="144.666658682956,343.666664610638" />
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="208.8,41.6"
           Id="Package\07_dft_load_order_items\order_items_flat_file_source"
           TopLeft="150.833325092164,54.5999996203184" />
+        <NodeLayout
+          Size="227.2,41.6"
+          Id="Package\07_dft_load_order_items\bronze_order_items_destination"
+          TopLeft="144.666658682956,343.666664610638" />
         <NodeLayout
           Size="189.6,41.6"
           Id="Package\07_dft_load_order_items\add_metadata_columns"
@@ -6908,7 +6920,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -6930,7 +6944,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -6952,7 +6968,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -6975,19 +6993,19 @@
     design-time-name="Package\09_dft_load_order_payments">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="247.2,41.6"
           Id="Package\09_dft_load_order_payments\bronze_order_payments_destination"
           TopLeft="205.999996930361,421.333327054977" />
         <NodeLayout
-          Size="229.6,41.6"
-          Id="Package\09_dft_load_order_payments\order_payments_flat_file_source"
-          TopLeft="211.999996840954,91.9999986290932" />
-        <NodeLayout
           Size="220.8,41.6"
           Id="Package\09_dft_load_order_payments\add_metadata_columns"
           TopLeft="217.333330094815,201.333330333233" />
+        <NodeLayout
+          Size="229.6,41.6"
+          Id="Package\09_dft_load_order_payments\order_payments_flat_file_source"
+          TopLeft="211.999996840954,91.9999986290932" />
         <NodeLayout
           Size="223.2,41.6"
           Id="Package\09_dft_load_order_payments\order_payments_row_counts"
@@ -7011,7 +7029,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7033,7 +7053,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7055,7 +7077,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -7078,15 +7102,15 @@
     design-time-name="Package\11_dft_load_order_reviews">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="237.6,41.6"
-          Id="Package\11_dft_load_order_reviews\bronze_order_reviews_destination"
-          TopLeft="199.285711316126,410.142851031252" />
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="219.2,41.6"
           Id="Package\11_dft_load_order_reviews\order_reviews_flat_file_source"
           TopLeft="202.285711271423,111.714284049613" />
+        <NodeLayout
+          Size="237.6,41.6"
+          Id="Package\11_dft_load_order_reviews\bronze_order_reviews_destination"
+          TopLeft="199.285711316126,410.142851031252" />
         <NodeLayout
           Size="189.6,41.6"
           Id="Package\11_dft_load_order_reviews\add_metadata_columns"
@@ -7114,7 +7138,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7136,7 +7162,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7158,7 +7186,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -7181,7 +7211,7 @@
     design-time-name="Package\13_dft_load_orders">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="190.4,41.6"
           Id="Package\13_dft_load_orders\orders_row_count"
@@ -7191,13 +7221,13 @@
           Id="Package\13_dft_load_orders\bronze_orders_destination"
           TopLeft="234.999996498227,405.499993957579" />
         <NodeLayout
-          Size="184,41.6"
-          Id="Package\13_dft_load_orders\orders_flat_file_source"
-          TopLeft="237.999996453524,87.4999986961481" />
-        <NodeLayout
           Size="189.6,41.6"
           Id="Package\13_dft_load_orders\add_metadata_columns"
           TopLeft="237.666663125157,194.166663773358" />
+        <NodeLayout
+          Size="184,41.6"
+          Id="Package\13_dft_load_orders\orders_flat_file_source"
+          TopLeft="237.999996453524,87.4999986961481" />
         <EdgeLayout
           Id="Package\13_dft_load_orders.Paths[Row Count Output 1]"
           TopLeft="335.166663132608,344.766662149131">
@@ -7217,7 +7247,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7239,7 +7271,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7261,7 +7295,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -7284,19 +7320,19 @@
     design-time-name="Package\15_dft_load_products">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="212,41.6"
-          Id="Package\15_dft_load_products\bronze_products_destination"
-          TopLeft="157.999997645617,496.999992594123" />
+          Size="194.4,41.6"
+          Id="Package\15_dft_load_products\products_flat_file_source"
+          TopLeft="168.999997481704,118.999998226762" />
         <NodeLayout
           Size="172,41.6"
           Id="Package\15_dft_load_products\products_row_count"
           TopLeft="172.999997422099,372.999994441867" />
         <NodeLayout
-          Size="194.4,41.6"
-          Id="Package\15_dft_load_products\products_flat_file_source"
-          TopLeft="168.999997481704,118.999998226762" />
+          Size="212,41.6"
+          Id="Package\15_dft_load_products\bronze_products_destination"
+          TopLeft="157.999997645617,496.999992594123" />
         <NodeLayout
           Size="189.6,41.6"
           Id="Package\15_dft_load_products\add_metadata_coulmns"
@@ -7320,7 +7356,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7342,7 +7380,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7364,7 +7404,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -7387,23 +7429,23 @@
     design-time-name="Package\17_dft_load_sellers">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="197.6,41.6"
-          Id="Package\17_dft_load_sellers\sellers_flat_file_source"
-          TopLeft="435.999993503093,87.4999986961481" />
-        <NodeLayout
-          Size="189.6,41.6"
-          Id="Package\17_dft_load_sellers\add_metadata_columns"
-          TopLeft="442.999993398786,192.999997124076" />
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="195.2,41.6"
           Id="Package\17_dft_load_sellers\products_row_count"
           TopLeft="443.999993383885,289.499995686115" />
         <NodeLayout
+          Size="197.6,41.6"
+          Id="Package\17_dft_load_sellers\sellers_flat_file_source"
+          TopLeft="435.999993503093,87.4999986961481" />
+        <NodeLayout
           Size="212,41.6"
           Id="Package\17_dft_load_sellers\bronze_products_destination"
           TopLeft="436.999993488192,376.499994389713" />
+        <NodeLayout
+          Size="189.6,41.6"
+          Id="Package\17_dft_load_sellers\add_metadata_columns"
+          TopLeft="442.999993398786,192.999997124076" />
         <EdgeLayout
           Id="Package\17_dft_load_sellers.Paths[Row Count Output 1]"
           TopLeft="542.299993436039,331.099995686115">
@@ -7423,7 +7465,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7445,7 +7489,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7467,7 +7513,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -7490,23 +7538,23 @@
     design-time-name="Package\19_dft_load_product_category_name_translation">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="337.6,41.6"
-          Id="Package\19_dft_load_product_category_name_translation\bronze_product_category_name_translation_destination"
-          TopLeft="126.28571240391,472.999992951751" />
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="297.6,41.6"
           Id="Package\19_dft_load_product_category_name_translation\product_category_name_translation_row_count"
           TopLeft="153.285712001579,352.714280458434" />
         <NodeLayout
-          Size="320,41.6"
-          Id="Package\19_dft_load_product_category_name_translation\product_category_name_translation_flat_file_source"
-          TopLeft="134.999997988343,111.99999833107" />
+          Size="337.6,41.6"
+          Id="Package\19_dft_load_product_category_name_translation\bronze_product_category_name_translation_destination"
+          TopLeft="126.28571240391,472.999992951751" />
         <NodeLayout
           Size="189.6,41.6"
           Id="Package\19_dft_load_product_category_name_translation\add_metadata_columns"
           TopLeft="201.428568427052,232.142853683659" />
+        <NodeLayout
+          Size="320,41.6"
+          Id="Package\19_dft_load_product_category_name_translation\product_category_name_translation_flat_file_source"
+          TopLeft="134.999997988343,111.99999833107" />
         <EdgeLayout
           Id="Package\19_dft_load_product_category_name_translation.Paths[Row Count Output 1]"
           TopLeft="298.585712202745,394.314280458434">
@@ -7526,7 +7574,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7548,7 +7598,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7570,7 +7622,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>

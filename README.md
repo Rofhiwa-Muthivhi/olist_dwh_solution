@@ -2,7 +2,7 @@
   <img src="06_assets/banner.png" alt="Project Banner" width="100%">
 </div>
 
-## 📌 1. Project Overview
+## 1. Project Overview 📌
 
 In this project, I take on the role of a Data Engineer at Olist, a Brazilian e-commerce marketplace. My assignment is to design and build an end-to-end data warehouse that brings the company's e-commerce data together in one centralized environment.
 
@@ -10,7 +10,8 @@ Using SQL Server and SQL Server Integration Services (SSIS), I build an ETL pipe
 
 The overall goal is to develop a reliable data warehouse that brings together information from different areas of the business, improves data quality, and makes it easier to analyze business performance and generate meaningful insights.
 
-## 🏢 2. Business Context
+---
+## 2. Business Context 🏢
 
 Olist is a Brazilian online marketplace that connects small businesses with customers. Sellers list their products on the platform, customers place orders, and sellers fulfill those orders through delivery partners.
 
@@ -22,7 +23,8 @@ This information is important because it helps the business understand how diffe
 
 Bringing these different sources of information together creates an opportunity to gain a better understanding of the business as a whole and support informed decision-making.
 
-## ⚠️ 3. Business Problem
+---
+## 3. Business Problem ⚠️
 
 Olist generates a large amount of transactional data through its e-commerce operations between 2016 and 2018. However, turning this information into meaningful business insights presents several challenges.
 
@@ -41,21 +43,21 @@ As a result, management faces challenges in understanding important areas of bus
 
 The challenge, therefore, is to bring these different datasets together, address the data quality issues, and develop a centralized data warehouse that provides reliable information for business analysis and reporting.
 
-
-## 📂 4. Dataset
+---
+## 4. Datasets 📂
 
 This project uses the **Brazilian E-Commerce Public Dataset by Olist**, a real-world, anonymized dataset containing approximately 100,000 orders recorded between 2016 and 2018.
 
 The dataset provides the source information used to build the data warehouse and consists of nine CSV files representing different aspects of Olist's e-commerce operations.
 
-### 4.1 Dataset Source
+##### Dataset Source
 
 The original datasets were obtained from Kaggle and serve as the source data for the ETL pipeline.
 
 **Dataset:** Brazilian E-Commerce Public Dataset by Olist  
 **Platform:** Kaggle
 
-### 4.2 Source Datasets
+##### Source Datasets
 
 The following table provides an overview of the nine source datasets, their contents, and their respective grains.
 
@@ -71,7 +73,7 @@ The following table provides an overview of the nine source datasets, their cont
 | 8 | olist_geolocation_dataset.csv | Geographical coordinates associated with ZIP code prefixes. | Multiple rows per ZIP code prefix. |
 | 9 | product_category_name_translation.csv | Translations of product categories from Portuguese to English. | One row per category. |
 
-### 4.3 Source Data Considerations
+##### Source Data Considerations
 
 During the initial review of the source datasets, I identified several characteristics that needed to be considered when designing and implementing the data warehouse.
 
@@ -83,9 +85,8 @@ During the initial review of the source datasets, I identified several character
 
 These characteristics influence the data preparation, transformation, and modelling decisions implemented throughout the Bronze, Silver, and Gold layers.
 
-
-
-## 🧰 5. Technology Stack
+---
+## 5. Technology Stack 🧰
 
 <div align="center">
   <h3>Technologies & Tools</h3>
@@ -115,13 +116,13 @@ The project was developed using a combination of database management, ETL develo
 
 
 
-## 🏗️ 6. Solution Architecture
+## 6. Solution Architecture 🏗️
 
 My solution follows the Medallion Architecture, using three data layers: Bronze, Silver, and Gold. These layers are organized within a single SQL Server database called olist_dwh, with an additional etl schema supporting pipeline auditing and monitoring.
 
 The architecture provides a structured approach to moving data from its original source through successive stages of preparation and transformation until it is ready for business analysis.
 
-### 6.1 Data Architecture
+##### Data Architecture
 
 The data warehouse consists of three main layers:
 
@@ -131,7 +132,7 @@ The data warehouse consists of three main layers:
 
 A central SSIS Master Package coordinates the execution of the ETL process across these layers, while the etl schema provides centralized auditing and logging.
 
-### 6.2 Architecture Diagram
+##### Architecture Diagram
 
 The following diagram illustrates the movement of data through the warehouse, from the original source files to the business-ready analytical layer.
 
@@ -165,14 +166,14 @@ flowchart LR
 
 </details>
 
-
-## 📁 7. Repository Structure
+---
+## 7. Repository Structure 📁 
 
 The project repository is organized into clearly defined directories to separate the source datasets, technical documentation, SQL development, SSIS implementation, data quality testing, and supporting assets.
 
 This structure provides a clear overview of the project components and makes it easier to navigate and maintain the solution.
 
-### 7.1 Project Directory
+##### Project Directory
 
 <details>
 <summary><strong style="color:#0969DA;">📂 View Project Repository Structure</strong></summary>
@@ -227,9 +228,189 @@ olist_dwh_solution/
 
 </details>
 
+---
+## 8. Data Warehouse Design 🗄️
 
-### 7.2 Repository Organization
+The Olist Data Warehouse is implemented in a SQL Server database named `olist_dwh`, organised into four schemas: `bronze`, `silver`, `gold`, and `etl`.
 
-The repository separates SQL development from SSIS implementation while maintaining dedicated locations for documentation, testing, datasets, and supporting resources.
+The Gold Layer follows a Star Schema dimensional modelling approach, separating measurable business events into fact tables and descriptive business attributes into dimension tables. This structure supports analytical queries across sales, customers, products, sellers, payments, and customer reviews.
 
-This organization supports modular development, simplifies project navigation, and makes it easier to manage changes through Git and GitHub.
+##### Database Structure
+
+The database is organised into four schemas, each serving a specific purpose:
+
+| Schema | Responsibility |
+|---|---|
+| `bronze` | Stores raw source data as received from the original CSV files, together with ingestion metadata. |
+| `silver` | Stores cleansed, standardised, and transformed data prepared for analytical modelling. |
+| `gold` | Contains the dimensional model, including fact and dimension tables used for reporting and analytics. |
+| `etl` | Manages ETL batch execution, load tracking, auditing, and pipeline monitoring. |
+
+**Database Structure Diagram**
+
+<details>
+<summary><strong><span style="color:#0969DA;">🧜‍♀️ View SQL Server Database Structure</span></strong></summary>
+
+```mermaid
+flowchart TB
+    DB[("SQL SERVER DATABASE<br/>olist_dwh")]
+
+    subgraph DWH["OLIST DATA WAREHOUSE"]
+        direction LR
+
+        B["🥉 BRONZE<br/><br/>Raw Data<br/>9 Source Tables"]
+        S["🥈 SILVER<br/><br/>Cleansed &<br/>Standardised Data"]
+        G["🥇 GOLD<br/><br/>Fact Tables<br/>Dimension Tables"]
+        E["⚙️ ETL<br/><br/>Batch Logging<br/>Load Auditing"]
+
+        B --> S
+        S --> G
+    end
+
+    DB --> B
+    DB --> S
+    DB --> G
+    DB --> E
+
+    E -.-> B
+    E -.-> S
+    E -.-> G
+
+    classDef database fill:#263238,color:#FFFFFF,stroke:#263238,stroke-width:2px
+    classDef bronze fill:#B87333,color:#FFFFFF,stroke:#8B572A,stroke-width:2px
+    classDef silver fill:#D1D5DB,color:#1F2937,stroke:#9CA3AF,stroke-width:2px
+    classDef gold fill:#D4AF37,color:#1F2937,stroke:#A88925,stroke-width:2px
+    classDef etl fill:#374151,color:#FFFFFF,stroke:#1F2937,stroke-width:2px
+
+    class DB database
+    class B bronze
+    class S silver
+    class G gold
+    class E etl
+
+    style DWH fill:#F8FAFC,stroke:#CBD5E1,stroke-width:2px
+```
+
+**Diagram Legend**
+
+- Solid arrows represent data movement between the Medallion Architecture layers.
+- Dashed arrows represent ETL orchestration and control.
+
+</details>
+
+##### Gold Layer – Dimensional Modelling
+
+The Gold Layer consists of three fact tables and seven dimension tables.
+
+**Fact Tables**
+
+| Fact Table | Grain | Purpose |
+|---|---|---|
+| fact_sales | One row per order item | Supports sales, product, seller, and customer analysis. |
+| fact_payments | One row per payment line per order | Supports payment method and payment value analysis. |
+| fact_reviews | One row per review | Supports customer review and satisfaction analysis. |
+
+**Dimension Tables**
+
+| Dimension Table | Purpose |
+|---|---|
+| dim_date | Provides calendar attributes for time-based analysis. |
+| dim_customer | Stores customer attributes and historical changes. |
+| dim_product | Provides product and product category details. |
+| dim_seller | Stores seller-related descriptive information. |
+| dim_geography | Provides geographical attributes using Brazilian ZIP-code prefixes. |
+| dim_order_status | Describes the different order statuses. |
+| dim_payment_type | Describes the available payment methods. |
+
+##### Dimensional Modelling Principles
+
+The following dimensional modelling principles were applied:
+
+- **Fact table grain:** Each fact table has a clearly defined grain to ensure that measures are stored at the correct level of detail.
+- **Surrogate keys:** Dimension tables use surrogate keys to identify dimension records and support relationships with fact tables.
+- **Unknown members:** Each dimension includes an Unknown record with a surrogate key of -1, ensuring that fact records can be loaded without NULL dimension references.
+- **Slowly Changing Dimension Type 2:** The customer dimension implements SCD Type 2 to preserve historical changes to selected customer attributes, including city and state.
+- **Shared geography dimension:** Customer and seller geographical information is represented through a shared geography dimension based on Brazilian ZIP-code prefixes.
+
+##### Gold Layer – Star Schema
+
+The Gold Layer uses a Star Schema to organise business measurements around descriptive dimensions. This design supports analytical reporting while keeping the fact table grains separate.
+
+<details>
+<summary><strong><span style="color:#0969DA;">⭐ View Gold Layer Star Schema</span></strong></summary>
+
+<br>
+
+**Implemented Gold Layer Star Schema – SQL Server Management Studio**
+
+![Gold Layer Star Schema](06_assets/gold_star_schema.png)
+
+</details>
+
+---
+## 9. ETL Implementation ⚙️
+
+The ETL process was implemented using SQL Server Integration Services (SSIS). The implementation consists of a central Master Package and four supporting packages responsible for loading and transforming data across the warehouse layers.
+
+##### Master Package – Workflow Orchestration
+
+The 00_master.dtsx package coordinates the execution of the entire ETL workflow. It prepares the database environment, initializes ETL auditing and executes the individual packages in sequence.
+
+<details>
+<summary><strong style="color:#0969DA;">⚙️ View 00_master – Master Package Execution</strong></summary>
+
+<br>
+
+![00_master Execution](06_assets/00_master_execution.png)
+
+</details>
+
+##### Bronze Layer – Data Ingestion
+
+The 01_bronze_load.dtsx package ingests the nine source CSV datasets into the Bronze layer. The process uses Flat File Sources, Derived Column transformations and OLE DB Destinations, with additional metadata columns for load tracking.
+
+<details>
+<summary><strong style="color:#0969DA;">🥉 View 01_bronze_load – Bronze Package Execution</strong></summary>
+
+<br>
+
+![Bronze Execution](06_assets/01_bronze_execution.png)
+
+</details>
+
+##### Silver Layer – Data Transformation
+
+The 02_silver_transform.dtsx package performs data cleansing, standardisation, type conversions and other preparation steps before loading the transformed data into the Silver layer.
+
+<details>
+<summary><strong style="color:#0969DA;">🥈 View 02_silver_transform – Silver Package Execution</strong></summary>
+
+<br>
+
+![Silver Execution](06_assets/02_silver_execution.png)
+
+</details>
+
+##### Gold Layer – Dimensional Loading
+
+The Gold implementation is divided into two packages. The 03_gold_dimensions.dtsx package creates and loads the seven dimension tables, while 04_gold_facts.dtsx loads the three fact tables according to their defined grains.
+
+The customer dimension also implements Slowly Changing Dimension Type 2 (SCD Type 2) to preserve historical changes to selected customer attributes.
+
+<details>
+<summary><strong style="color:#0969DA;">🥇 View 03_gold_dimensions – Dimension Package Execution</strong></summary>
+
+<br>
+
+![Gold Dimensions Execution](06_assets/03_gold_dimensions_execution.png)
+
+</details>
+
+<details>
+<summary><strong style="color:#0969DA;">📊 View 04_gold_facts – Fact Package Execution</strong></summary>
+
+<br>
+
+![Gold Facts Execution](06_assets/04_gold_facts_execution.png)
+
+</details>
