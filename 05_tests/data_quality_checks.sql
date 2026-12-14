@@ -11,7 +11,7 @@
     - a test that returns rows needs investigation.
 
     database names:
-    - bronze: olist_stg
+    - bronze: olist_dwh
     - silver and gold: olist_dwh
 
   
@@ -35,7 +35,7 @@ SELECT
     'customers' AS table_name,
     99441 AS expected_rows,
     COUNT(*) AS actual_rows
-FROM [olist_stg].[bronze].[customers]
+FROM [olist_dwh].[bronze].[customers]
 HAVING COUNT(*) <> 99441
 
 UNION ALL
@@ -44,7 +44,7 @@ SELECT
     'geolocation',
     1000163,
     COUNT(*)
-FROM [olist_stg].[bronze].[geolocation]
+FROM [olist_dwh].[bronze].[geolocation]
 HAVING COUNT(*) <> 1000163
 
 UNION ALL
@@ -53,7 +53,7 @@ SELECT
     'order_items',
     112650,
     COUNT(*)
-FROM [olist_stg].[bronze].[order_items]
+FROM [olist_dwh].[bronze].[order_items]
 HAVING COUNT(*) <> 112650
 
 UNION ALL
@@ -62,7 +62,7 @@ SELECT
     'order_payments',
     103886,
     COUNT(*)
-FROM [olist_stg].[bronze].[order_payments]
+FROM [olist_dwh].[bronze].[order_payments]
 HAVING COUNT(*) <> 103886
 
 UNION ALL
@@ -71,7 +71,7 @@ SELECT
     'order_reviews',
     99224,
     COUNT(*)
-FROM [olist_stg].[bronze].[order_reviews]
+FROM [olist_dwh].[bronze].[order_reviews]
 HAVING COUNT(*) <> 99224
 
 UNION ALL
@@ -80,7 +80,7 @@ SELECT
     'orders',
     99441,
     COUNT(*)
-FROM [olist_stg].[bronze].[orders]
+FROM [olist_dwh].[bronze].[orders]
 HAVING COUNT(*) <> 99441
 
 UNION ALL
@@ -89,7 +89,7 @@ SELECT
     'products',
     32951,
     COUNT(*)
-FROM [olist_stg].[bronze].[products]
+FROM [olist_dwh].[bronze].[products]
 HAVING COUNT(*) <> 32951
 
 UNION ALL
@@ -98,7 +98,7 @@ SELECT
     'sellers',
     3095,
     COUNT(*)
-FROM [olist_stg].[bronze].[sellers]
+FROM [olist_dwh].[bronze].[sellers]
 HAVING COUNT(*) <> 3095
 
 UNION ALL
@@ -107,7 +107,7 @@ SELECT
     'category_translation',
     71,
     COUNT(*)
-FROM [olist_stg].[bronze].[product_category_name_translation]
+FROM [olist_dwh].[bronze].[product_category_name_translation]
 HAVING COUNT(*) <> 71;
 GO
 
