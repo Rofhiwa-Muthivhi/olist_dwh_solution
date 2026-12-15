@@ -39,12 +39,7 @@ ORDER BY
 GO
 
 
-/*==============================================================
-  q2: top 10 product categories by revenue
-==============================================================*/
 
--- business objective:
--- identify the product categories that generate the most revenue.
 /*==============================================================
   q2: top 10 product categories (english) by revenue
 ==============================================================*/
