@@ -231,7 +231,7 @@ olist_dwh_solution/
 ---
 ## 8. Data Warehouse Design 🗄️
 
-The Olist Data Warehouse is implemented in a SQL Server database named `olist_dwh`, organised into four schemas: `bronze`, `silver`, `gold`, and `etl`.
+The Olist Data Warehouse is implemented in a SQL Server database named olist_dwh, organised into four schemas: bronze, silver, gold, and etl.
 
 The Gold Layer follows a Star Schema dimensional modelling approach, separating measurable business events into fact tables and descriptive business attributes into dimension tables. This structure supports analytical queries across sales, customers, products, sellers, payments, and customer reviews.
 
@@ -241,10 +241,10 @@ The database is organised into four schemas, each serving a specific purpose:
 
 | Schema | Responsibility |
 |---|---|
-| `bronze` | Stores raw source data as received from the original CSV files, together with ingestion metadata. |
-| `silver` | Stores cleansed, standardised, and transformed data prepared for analytical modelling. |
-| `gold` | Contains the dimensional model, including fact and dimension tables used for reporting and analytics. |
-| `etl` | Manages ETL batch execution, load tracking, auditing, and pipeline monitoring. |
+| bronze | Stores raw source data as received from the original CSV files, together with ingestion metadata. |
+| silver | Stores cleansed, standardised, and transformed data prepared for analytical modelling. |
+| gold | Contains the dimensional model, including fact and dimension tables used for reporting and analytics. |
+| etl | Manages ETL batch execution, load tracking, auditing, and pipeline monitoring. |
 
 **Database Structure Diagram**
 
@@ -357,7 +357,7 @@ The ETL process was implemented using SQL Server Integration Services (SSIS). Th
 The 00_master.dtsx package coordinates the execution of the entire ETL workflow. It prepares the database environment, initializes ETL auditing and executes the individual packages in sequence.
 
 <details>
-<summary><strong style="color:#0969DA;">⚙️ View 00_master – Master Package Execution</strong></summary>
+<summary><strong style="color:#0969DA;"> View 00_master – Master Package Execution</strong></summary>
 
 <br>
 
@@ -370,7 +370,7 @@ The 00_master.dtsx package coordinates the execution of the entire ETL workflow.
 The 01_bronze_load.dtsx package ingests the nine source CSV datasets into the Bronze layer. The process uses Flat File Sources, Derived Column transformations and OLE DB Destinations, with additional metadata columns for load tracking.
 
 <details>
-<summary><strong style="color:#0969DA;">🥉 View 01_bronze_load – Bronze Package Execution</strong></summary>
+<summary><strong style="color:#0969DA;"> View 01_bronze_load – Bronze Package Execution</strong></summary>
 
 <br>
 
@@ -383,7 +383,7 @@ The 01_bronze_load.dtsx package ingests the nine source CSV datasets into the Br
 The 02_silver_transform.dtsx package performs data cleansing, standardisation, type conversions and other preparation steps before loading the transformed data into the Silver layer.
 
 <details>
-<summary><strong style="color:#0969DA;">🥈 View 02_silver_transform – Silver Package Execution</strong></summary>
+<summary><strong style="color:#0969DA;"> View 02_silver_transform – Silver Package Execution</strong></summary>
 
 <br>
 
@@ -398,7 +398,7 @@ The Gold implementation is divided into two packages. The 03_gold_dimensions.dts
 The customer dimension also implements Slowly Changing Dimension Type 2 (SCD Type 2) to preserve historical changes to selected customer attributes.
 
 <details>
-<summary><strong style="color:#0969DA;">🥇 View 03_gold_dimensions – Dimension Package Execution</strong></summary>
+<summary><strong style="color:#0969DA;"> View 03_gold_dimensions – Dimension Package Execution</strong></summary>
 
 <br>
 
@@ -407,7 +407,7 @@ The customer dimension also implements Slowly Changing Dimension Type 2 (SCD Typ
 </details>
 
 <details>
-<summary><strong style="color:#0969DA;">📊 View 04_gold_facts – Fact Package Execution</strong></summary>
+<summary><strong style="color:#0969DA;"> View 04_gold_facts – Fact Package Execution</strong></summary>
 
 <br>
 
@@ -443,3 +443,142 @@ Each dimension contains an Unknown record with a surrogate key of `-1`. This ens
 ##### Shared Geography Dimension
 
 A shared dim_geography was implemented to represent geographical information for both customers and sellers. This reduces duplication and promotes consistency in geographical analysis.
+
+
+## 🧪 11. Data Quality & Validation
+
+---
+
+Data quality tests were implemented to verify data completeness, consistency and integrity across the Bronze, Silver and Gold layers. The validation queries are maintained in 05_tests/data_quality_checks.sql, with execution screenshots stored in 06_assets/.
+
+##### 1 Bronze Layer – Row Count Validation
+
+Verified that all nine Bronze tables matched their expected source CSV record counts.
+
+**Result:** All nine tables matched their expected record counts, with zero discrepancies.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Test 01 – Bronze Row Count Validation</span></strong></summary>
+
+<br>
+
+![Test 01 - Bronze Row Count Validation](06_assets/test_01_bronze_row_count_validation.png)
+
+</details>
+
+##### 2 Silver Layer – Duplicate Review Validation
+
+Checked for duplicate review_id values in the Silver order reviews table.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Test 02 – Silver Duplicate Review Validation</span></strong></summary>
+
+<br>
+
+![Test 02 - Silver Duplicate Review Validation](06_assets/test_02_silver_duplicate_review_validation.png)
+
+</details>
+
+##### 3 Silver Layer – Geolocation Validation
+
+Verified that each ZIP code prefix appears only once in the cleansed Silver geolocation table.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Test 03 – Silver Geolocation ZIP Validation</span></strong></summary>
+
+<br>
+
+![Test 03 - Silver Geolocation ZIP Validation](06_assets/test_03_silver_geolocation_zip_validation.png)
+
+</details>
+
+##### 4 Gold Layer – Business Key Validation
+
+Checked Gold dimension tables for NULL business keys to ensure dimension records are correctly identified.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Test 04 – Gold Dimension Business Key Validation</span></strong></summary>
+
+<br>
+
+![Test 04 - Gold Dimension Business Key Validation](06_assets/test_04_gold_dimension_business_key_validation.png)
+
+</details>
+
+##### 5 Gold Layer – Surrogate Key Validation
+
+Verified that surrogate keys are unique and contain no NULL values across the seven Gold dimensions.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Test 05 – Gold Dimension Surrogate Key Validation</span></strong></summary>
+
+<br>
+
+![Test 05 - Gold Dimension Surrogate Key Validation](06_assets/test_05_gold_dimension_surrogate_key_validation.png)
+
+</details>
+
+##### 6 Gold Layer – Foreign Key Validation
+
+Checked fact table foreign key relationships to ensure referenced dimension records exist.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Test 06 – Gold Fact Foreign Key Validation</span></strong></summary>
+
+<br>
+
+![Test 06 - Gold Fact Foreign Key Validation](06_assets/test_06_gold_fact_foreign_key_validation.png)
+
+</details>
+
+##### 7 Gold Layer – Sales Reconciliation
+
+Compared the total sales price in gold.fact_sales against silver.order_items.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Test 07 – Gold Sales Total Reconciliation</span></strong></summary>
+
+<br>
+
+![Test 07 - Gold Sales Total Reconciliation](06_assets/test_07_gold_sales_total_reconciliation.png)
+
+</details>
+
+##### 8 Gold Layer – Payment Reconciliation
+
+Compared the total payment value in gold.fact_payments against silver.order_payments.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Test 08 – Gold Payment Total Reconciliation</span></strong></summary>
+
+<br>
+
+![Test 08 - Gold Payment Total Reconciliation](06_assets/test_08_payment_total_reconciliation.png)
+
+</details>
+
+##### 9 Gold Layer – SCD Type 2 Validation
+
+Verified that each customer_unique_id has no more than one current record in gold.dim_customer.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Test 09 – Gold Customer SCD Type 2 Validation</span></strong></summary>
+
+<br>
+
+![Test 09 - Gold Customer SCD Type 2 Validation](06_assets/test_09_gold_customer_scd_type_2_validation.png)
+
+</details>
+
+##### 10 Silver Layer – Negative Value Validation
+
+Checked for negative prices and freight values in Silver order items.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Test 10 – Silver Negative Price & Freight Validation</span></strong></summary>
+
+<br>
+
+![Test 10 - Silver Negative Price & Freight Validation](06_assets/test_10_silver_negative_price_freight_validation.png)
+
+</details>
