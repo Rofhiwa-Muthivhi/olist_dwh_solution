@@ -2,7 +2,7 @@
     olist data warehouse - data quality checks
 
     purpose:
-    these checks help me confirm that data is loaded correctly,
+    these checks help confirm that data is loaded correctly,
     cleaned properly and modelled correctly.
 
     how to use:
@@ -10,26 +10,17 @@
     - a test that returns no rows has passed.
     - a test that returns rows needs investigation.
 
-    database names:
-    - bronze: olist_dwh
-    - silver and gold: olist_dwh
-
-  
-*/
-
-
-/* ============================================================
-   test 1: bronze row count must match the csv row count
-   ============================================================
-
-   i want to make sure that every record from each csv file
-   was loaded into its bronze table.
-
-   the expected counts below exclude the csv header row.
+    database:
+    - olist_dwh
 */
 
 USE [olist_dwh];
 GO
+
+
+/* ============================================================
+   test 1: bronze row count must match the csv row count
+   ============================================================ */
 
 SELECT
     'customers' AS table_name,
@@ -114,11 +105,7 @@ GO
 
 /* ============================================================
    test 2: no duplicate review_id in silver
-   ============================================================
-
-   each review should have one record in the silver table.
-   duplicates could cause review counts to be overstated.
-*/
+   ============================================================ */
 
 SELECT
     review_id,
@@ -131,12 +118,7 @@ GO
 
 /* ============================================================
    test 3: one row per zip_code_prefix in silver geolocation
-   ============================================================
-
-   the source geolocation file has multiple records for some
-   zip code prefixes. in silver, i want one prepared record
-   for each zip code prefix.
-*/
+   ============================================================ */
 
 SELECT
     geolocation_zip_code_prefix,
@@ -149,11 +131,7 @@ GO
 
 /* ============================================================
    test 4: no null business keys in gold dimensions
-   ============================================================
-
-   a business key identifies the real-world record represented
-   by a dimension row. it should not be null.
-*/
+   ============================================================ */
 
 SELECT *
 FROM [gold].[dim_customer]
@@ -183,11 +161,7 @@ GO
 
 /* ============================================================
    test 5: every dimension surrogate key must be unique
-   ============================================================
-
-   the surrogate key is the key used to connect a fact table
-   to its dimension. i do not want duplicate or null keys.
-*/
+   ============================================================ */
 
 SELECT customer_key, COUNT(*) AS number_of_records
 FROM [gold].[dim_customer]
@@ -228,15 +202,7 @@ GO
 
 /* ============================================================
    test 6: no orphan foreign keys in gold fact tables
-   ============================================================
-
-   i want to make sure that every foreign key in a fact table
-   has a matching surrogate key in the correct dimension.
-
-   these checks assume the fact tables use the foreign key
-   columns listed below. if my actual column names differ,
-   i must update the query to match them.
-*/
+   ============================================================ */
 
 -- fact_sales: check the product dimension
 SELECT f.product_key
@@ -260,13 +226,12 @@ LEFT JOIN [gold].[dim_customer] AS d
 WHERE d.customer_key IS NULL;
 
 -- fact_sales: check the date dimension
-SELECT
-    f.order_date_key
+SELECT f.order_date_key
 FROM [gold].[fact_sales] AS f
 LEFT JOIN [gold].[dim_date] AS d
     ON f.order_date_key = d.date_key
 WHERE d.date_key IS NULL;
-GO
+
 -- fact_payments: check the payment type dimension
 SELECT f.payment_type_key
 FROM [gold].[fact_payments] AS f
@@ -285,11 +250,7 @@ GO
 
 /* ============================================================
    test 7: sales price total must match silver order_items
-   ============================================================
-
-   fact_sales is loaded from silver.order_items.
-   the total price should remain the same after the gold load.
-*/
+   ============================================================ */
 
 SELECT
     SUM(price) AS total_price
@@ -303,12 +264,7 @@ GO
 
 /* ============================================================
    test 8: payment total must match silver order_payments
-   ============================================================
-
-   fact_payments is loaded from silver.order_payments.
-   the total payment value should remain the same after the
-   gold load.
-*/
+   ============================================================ */
 
 SELECT
     SUM(payment_value) AS total_payment_value
@@ -322,12 +278,7 @@ GO
 
 /* ============================================================
    test 9: only one current customer record per customer_unique_id
-   ============================================================
-
-   dim_customer uses scd type 2.
-   a customer can have historical records, but only one record
-   should be marked as the current record.
-*/
+   ============================================================ */
 
 SELECT
     customer_unique_id,
@@ -341,16 +292,10 @@ GO
 
 /* ============================================================
    test 10: no negative prices or freight values in silver
-   ============================================================
-
-   prices and freight values should not be negative.
-   negative values could affect sales and freight reporting.
-*/
+   ============================================================ */
 
 SELECT *
 FROM [silver].[order_items]
 WHERE price < 0
    OR freight_value < 0;
 GO
-
-
