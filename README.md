@@ -445,7 +445,7 @@ Each dimension contains an Unknown record with a surrogate key of `-1`. This ens
 A shared dim_geography was implemented to represent geographical information for both customers and sellers. This reduces duplication and promotes consistency in geographical analysis.
 
 
-## 🧪 11. Data Quality & Validation
+## 11. Data Quality & Validation 🧪
 
 ---
 
@@ -580,5 +580,130 @@ Checked for negative prices and freight values in Silver order items.
 <br>
 
 ![Test 10 - Silver Negative Price & Freight Validation](06_assets/test_10_silver_negative_price_freight_validation.png)
+
+</details>
+
+
+## 12. Analytics & Business Insights 📊
+
+---
+
+SQL analytical queries were developed using the Gold layer to answer eight business questions covering sales performance, product categories, seller performance, customer behaviour, payments and delivery operations.
+
+The queries are maintained in 05_analytics_queries/analytics_queries.sql, with execution evidence stored in 06_assets/.
+
+##### 1 Monthly Revenue and Order Count Trend
+
+Analysed monthly revenue and order volumes between 2017 and 2018 to understand sales performance over time.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Q1 – Monthly Revenue and Order Count</span></strong></summary>
+
+<br>
+
+![Q1 - Monthly Revenue and Order Count](06_assets/analytics_q01_monthly_revenue_order_count.png)
+
+</details>
+
+##### 2 Top 10 Product Categories by Revenue
+
+Identified the ten highest-revenue English product categories using sales data and the product dimension.
+
+**Key finding:** Health & Beauty generated the highest revenue among the categories analysed.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Q2 – Top 10 Product Categories</span></strong></summary>
+
+<br>
+
+![Q2 - Top 10 Product Categories](06_assets/analytics_q02_top_10_product_categories.png)
+
+</details>
+
+##### 3 Seller Revenue and Review Performance
+
+Ranked the top ten sellers by revenue and compared their performance using average customer review scores. Distinct order-seller pairs were used to prevent review duplication.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Q3 – Top 10 Sellers by Revenue and Reviews</span></strong></summary>
+
+<br>
+
+![Q3 - Top 10 Sellers](06_assets/analytics_q03_top_10_sellers_revenue_reviews.png)
+
+</details>
+
+##### 4 Late Deliveries by Customer State
+
+Calculated the percentage of late deliveries across customer states to identify geographical differences in delivery performance.
+
+**Key finding:** AL recorded the highest late delivery percentage at 23.93%.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Q4 – Late Deliveries by Customer State</span></strong></summary>
+
+<br>
+
+![Q4 - Late Deliveries by Customer State](06_assets/analytics_q04_late_deliveries_by_customer_state.png)
+
+</details>
+
+##### 5 Average Delivery Days by State Route
+
+Examined the top ten seller-to-customer state routes by order volume and calculated their average delivery times.
+
+**Key finding:** The SP-to-SP route recorded 30,829 orders, with an average delivery time of approximately 7.86 days.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Q5 – Average Delivery Days by State Route</span></strong></summary>
+
+<br>
+
+![Q5 - Average Delivery Days by State Route](06_assets/analytics_q05_average_delivery_days_by_state_route.png)
+
+</details>
+
+##### 6 Payment Type Analysis
+
+Analysed payment value distribution, revenue contribution and average installments across payment types.
+
+**Key finding:** Credit cards contributed approximately 78.34% of total payment value.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Q6 – Payment Type Revenue and Installments</span></strong></summary>
+
+<br>
+
+![Q6 - Payment Type Analysis](06_assets/analytics_q06_payment_type_revenue_installments.png)
+
+</details>
+
+##### 7 Repeat Customer Rate
+
+Calculated the percentage of customers who placed more than one order using customer_unique_id to identify repeat purchasing behaviour.
+
+**Key finding:** 2,913 out of 95,420 customers were repeat customers, representing 3.05%.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Q7 – Repeat Customer Rate</span></strong></summary>
+
+<br>
+
+![Q7 - Repeat Customer Rate](06_assets/analytics_q07_repeat_customer_rate.png)
+
+</details>
+
+##### 8 Late Delivery Impact on Review Scores
+
+Compared average customer review scores between late deliveries and on-time or early deliveries using order-level review records.
+
+**Key finding:** Late deliveries received an average review score of 2.57, compared with 4.30 for on-time or early deliveries.
+
+<details>
+<summary><strong><span style="color:#0969DA;"> View Q8 – Late Delivery and Review Scores</span></strong></summary>
+
+<br>
+
+![Q8 - Late Delivery and Review Scores](06_assets/analytics_q08_late_delivery_review_scores.png)
 
 </details>
