@@ -10,6 +10,7 @@ Using SQL Server and SQL Server Integration Services (SSIS), I build an ETL pipe
 
 The overall goal is to develop a reliable data warehouse that brings together information from different areas of the business, improves data quality, and makes it easier to analyze business performance and generate meaningful insights.
 
+
 ---
 ## 2. Business Context 🏢
 
@@ -23,8 +24,9 @@ This information is important because it helps the business understand how diffe
 
 Bringing these different sources of information together creates an opportunity to gain a better understanding of the business as a whole and support informed decision-making.
 
+
 ---
-## 3. Business Problem ⚠️
+## 3. Business Problem 🎯
 
 Olist generates a large amount of transactional data through its e-commerce operations between 2016 and 2018. However, turning this information into meaningful business insights presents several challenges.
 
@@ -43,6 +45,7 @@ As a result, management faces challenges in understanding important areas of bus
 
 The challenge, therefore, is to bring these different datasets together, address the data quality issues, and develop a centralized data warehouse that provides reliable information for business analysis and reporting.
 
+
 ---
 ## 4. Datasets 📂
 
@@ -54,7 +57,7 @@ The dataset provides the source information used to build the data warehouse and
 
 The original datasets were obtained from Kaggle and serve as the source data for the ETL pipeline.
 
-**Dataset:** Brazilian E-Commerce Public Dataset by Olist  
+**Dataset:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)  
 **Platform:** Kaggle
 
 ##### Source Datasets
@@ -85,6 +88,7 @@ During the initial review of the source datasets, I identified several character
 
 These characteristics influence the data preparation, transformation, and modelling decisions implemented throughout the Bronze, Silver, and Gold layers.
 
+
 ---
 ## 5. Technology Stack 🧰
 
@@ -113,8 +117,6 @@ The project was developed using a combination of database management, ETL develo
 | GitHub                                 | Used to host the project repository and maintain project documentation.                               |
 | draw\.io                               | Used to create architecture, Star Schema, and SSIS workflow diagrams.                                 |
 | Mermaid                                | Used to create diagrams directly within the README.                                                   |
-
-
 
 ## 6. Solution Architecture 🏗️
 
@@ -166,8 +168,9 @@ flowchart LR
 
 </details>
 
+
 ---
-## 7. Repository Structure 📁 
+## 7. Repository Structure 📁
 
 The project repository is organized into clearly defined directories to separate the source datasets, technical documentation, SQL development, SSIS implementation, data quality testing, and supporting assets.
 
@@ -227,6 +230,7 @@ olist_dwh_solution/
 ```
 
 </details>
+
 
 ---
 ## 8. Data Warehouse Design 🗄️
@@ -347,6 +351,7 @@ The Gold Layer uses a Star Schema to organise business measurements around descr
 
 </details>
 
+
 ---
 ## 9. ETL Implementation ⚙️
 
@@ -415,6 +420,7 @@ The customer dimension also implements Slowly Changing Dimension Type 2 (SCD Typ
 
 </details>
 
+
 ---
 ## 10. Design Decisions 🧠
 
@@ -444,11 +450,10 @@ Each dimension contains an Unknown record with a surrogate key of `-1`. This ens
 
 A shared dim_geography was implemented to represent geographical information for both customers and sellers. This reduces duplication and promotes consistency in geographical analysis.
 
-
 ## 11. Data Quality & Validation 🧪
 
----
 
+---
 Data quality tests were implemented to verify data completeness, consistency and integrity across the Bronze, Silver and Gold layers. The validation queries are maintained in 05_tests/data_quality_checks.sql, with execution screenshots stored in 06_assets/.
 
 ##### 1 Bronze Layer – Row Count Validation
@@ -583,14 +588,13 @@ Checked for negative prices and freight values in Silver order items.
 
 </details>
 
-
 ## 12. Analytics & Business Insights 📊
 
----
 
+---
 SQL analytical queries were developed using the Gold layer to answer eight business questions covering sales performance, product categories, seller performance, customer behaviour, payments and delivery operations.
 
-The queries are maintained in 05_analytics_queries/analytics_queries.sql, with execution evidence stored in 06_assets/.
+The analytical SQL scripts are maintained in `03_sql/05_analytics_queries/`, with execution evidence stored in `06_assets/`.
 
 ##### 1 Monthly Revenue and Order Count Trend
 
@@ -707,3 +711,24 @@ Compared average customer review scores between late deliveries and on-time or e
 ![Q8 - Late Delivery and Review Scores](06_assets/analytics_q08_late_delivery_review_scores.png)
 
 </details>
+
+---
+
+## 13. What I Learned 📚
+
+Building this project has given me a much better understanding of what goes into developing a data warehouse beyond simply writing SQL queries. I had to think about how data moves through each layer, how to handle data quality issues, and how to design fact and dimension tables around clearly defined business processes.
+
+One of the biggest lessons for me was understanding why grain matters. Keeping sales, payments and reviews in separate fact tables helped me avoid double-counting and made the analytical results more reliable. Implementing customer history with SCD Type 2 also helped me understand how a data warehouse can preserve changes over time instead of only keeping the latest version.
+
+Working with SSIS taught me the importance of orchestration, logging and being able to monitor each stage of an ETL process. I also learned that testing and documentation are not tasks to leave until the end. They are part of building a solution that can be understood, checked and maintained.
+
+There were challenges along the way, but working through them helped me become more confident in breaking a larger engineering problem into smaller steps, validating the results, and improving the solution as I went.
+
+---
+
+## 14. Closing
+
+This project brought together the concepts I have been learning in SQL Server, SSIS, data warehousing and analytical modelling. It has been a valuable step in my journey towards becoming a Data Engineer, and a practical example of how raw business data can be transformed into a structured foundation for analysis.
+
+Thank you for taking the time to explore my work.
+
